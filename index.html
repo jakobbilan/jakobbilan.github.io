@@ -109,63 +109,120 @@
     </script>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Home page only: the name in the header is also the page heading, so it keeps the header's size */
-        .home-name {
-            margin: 0;
-            font-size: inherit;
-            font-weight: inherit;
-            line-height: inherit;
+        /* Home page only. The header shows just the menu here, because the name is the page heading below */
+        header {
+            justify-content: flex-end;
         }
 
-        /* Portrait, right-hand side. Phones: floats beside the opening lines, text wraps around it */
-        main.home {
-            display: flow-root;
+        /* Portrait beside the name, greeting and links. The portrait sits on the column's left edge;
+           its top lines up with the capitals of the name, its foot with the baseline of the links */
+        .profile {
+            display: grid;
+            grid-template-columns: 9.5rem minmax(0, 1fr);
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas:
+                "photo name"
+                "photo greeting"
+                "photo links";
+            column-gap: 1.75rem;
+            margin-bottom: 2.75rem;
         }
 
-        .portrait {
-            float: right;
-            width: 36%;
-            max-width: 9.5rem;
-            margin: 1.55rem 0 0.75rem 1.25rem;
-        }
-
-        .portrait img {
+        /* The browser crops the photo to 4:5, head and shoulders; the image file is unchanged */
+        .profile img {
+            grid-area: photo;
             display: block;
             width: 100%;
             height: auto;
-            border-radius: 3px;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: 50% 20%;
         }
 
-        /* Tablets and computers: text in the left column, portrait in its own column on the right */
-        @media (min-width: 40rem) {
-            main.home {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr) 12rem;
-                column-gap: 2.75rem;
-                align-items: start;
+        /* The negative margins remove the space the typeface leaves above capitals and below the baseline */
+        .profile h1 {
+            grid-area: name;
+            margin: -0.19em 0 0;
+        }
+
+        .profile .greeting {
+            grid-area: greeting;
+            margin: 0.75rem 0 0;
+            font-size: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .profile .links {
+            grid-area: links;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1.25rem;
+            margin: 0 0 -0.6em;
+            padding: 0;
+            list-style: none;
+            font-size: 1rem;
+        }
+
+        /* Section headings in small caps over a rule, as on the Research, CV and Projects pages */
+        .home h2 {
+            font-size: 1.0625rem;
+            font-weight: bold;
+            font-variant-caps: small-caps;
+            letter-spacing: 0.05em;
+            padding-bottom: 0.15rem;
+            border-bottom: 1px solid #7a7a7a;
+            margin: 2.75rem 0 1.25rem;
+        }
+
+        /* Recent work: each title with a grey line on what it is, as on the Projects page (.works in style.css) */
+        .home .works {
+            font-size: 1rem;
+            line-height: 1.55;
+        }
+
+        .home .works li + li {
+            margin-top: 1rem;
+        }
+
+        /* Phones: a smaller portrait beside the name; greeting and links run full width beneath,
+           so no line has to squeeze in next to the photo */
+        @media (max-width: 36rem) {
+            header {
+                justify-content: flex-start;
             }
 
-            main.home > .intro {
-                grid-column: 1;
-                grid-row: 1;
+            .profile {
+                grid-template-columns: 6.5rem minmax(0, 1fr);
+                grid-template-rows: auto auto auto;
+                grid-template-areas:
+                    "photo name"
+                    "greeting greeting"
+                    "links links";
+                column-gap: 1.25rem;
+                margin-bottom: 2.25rem;
             }
 
-            main.home > .portrait {
-                grid-column: 2;
-                grid-row: 1;
-                float: none;
-                width: auto;
-                max-width: none;
-                margin: 1.6rem 0 0;
+            .profile h1 {
+                align-self: center;
+                margin: 0;
+                font-size: 1.75rem;
+            }
+
+            .profile .greeting {
+                margin-top: 1rem;
+            }
+
+            .profile .links {
+                margin: 0.5rem 0 0;
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- Site header, same on every page; on this page the name is also the main heading -->
+    <!-- Site header, as on every page but without the name, which is this page's heading;
+         aria-current marks this page in the menu -->
     <header>
-        <h1 class="home-name"><a class="site-name" href="index.html">Jakob Kilian Bilan</a></h1>
         <nav>
             <a href="index.html" aria-current="page">Home</a>
             <a href="research.html">Research</a>
@@ -176,16 +233,34 @@
     </header>
 
     <main class="home">
-        <figure class="portrait">
+        <!-- Portrait with name, greeting and links -->
+        <div class="profile">
             <img src="Jakob_Bilan_LSE.jpg" alt="Portrait of Jakob Kilian Bilan" width="668" height="1001" fetchpriority="high" decoding="async">
-        </figure>
-        <div class="intro">
-            <p class="lede">Welcome to my page! I'm glad you're here.</p>
-            <p>I'm a master’s student in the LSE-Sciences Po double degree in Public Administration (MPA, Economic Policy) and Public Policy (MPP, Economics).</p>
-            <p>I currently work as a research assistant at the LSE Growth Lab and at Sciences Po’s European Chair for Sustainable Development and Climate Transition. My research spans economic and fiscal policy, climate change, development, trade and more.</p>
-            <p>My latest data science project <a href="project.html">England’s council tax is stuck in 1991</a> (work in progress) presents an interactive comparison of what every small area in England pays with what its homes are worth today. Feel free to explore!</p>
-            <p>Also have a look at this passion project of mine (and my team’s): <a href="https://jakobbilan.github.io/clean-field-contract/">The Clean Field Contract</a>, a proposal to pay Punjab’s farmers for paddy fields left unburnt.</p>
+            <h1>Jakob Kilian Bilan</h1>
+            <p class="greeting">Welcome to my page!<br>I’m glad you’re here.</p>
+            <ul class="links">
+                <li><a href="mailto:jakob.bilan@gmail.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/jakob-kilian-bilan-1225412a6/">LinkedIn</a></li>
+                <li><a href="https://github.com/jakobbilan">GitHub</a></li>
+            </ul>
         </div>
+
+        <p>I’m a master’s student in the LSE–Sciences Po double degree in Public Administration (MPA, Economic Policy) and Public Policy (MPP, Economics).</p>
+        <p>I currently work as a research assistant at the LSE Growth Lab and at Sciences Po’s European Chair for Sustainable Development and Climate Transition. My research spans economic and fiscal policy, climate change, development, trade and more.</p>
+
+        <section>
+            <h2>Recent work</h2>
+            <ul class="works">
+                <li>
+                    <a href="project.html">England’s council tax is stuck in 1991</a>
+                    <span>Data science project, work in progress: an interactive comparison of what every small area in England pays with what its homes are worth today</span>
+                </li>
+                <li>
+                    <a href="https://jakobbilan.github.io/clean-field-contract/">The Clean Field Contract</a>
+                    <span>A team proposal to pay Punjab’s farmers for paddy fields left unburnt</span>
+                </li>
+            </ul>
+        </section>
     </main>
 </body>
 </html>
