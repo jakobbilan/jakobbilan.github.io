@@ -210,10 +210,13 @@ a:focus-visible {
     overflow-wrap: anywhere;
 }
 
+/* Baseline alignment keeps each label on the first line of its details,
+   also where that line is set larger (.works below) */
 .fields {
     font-size: 1rem;
     line-height: 1.55;
     row-gap: 0.45rem;
+    align-items: baseline;
 }
 
 /* CV page */
@@ -289,47 +292,24 @@ a:focus-visible {
     line-height: 1.55;
 }
 
-/* Projects page, PP434 entry: the portfolio and the project as picture links
-   inside the Link field, side by side when the field is wide enough */
-.tiles {
+/* Projects page: pages a project produced, listed first in its Link field.
+   The title is set a step larger than the field text, with a grey line on what the page is */
+.works {
     list-style: none;
-    margin: 0.35rem 0 0.9rem;
+    margin: 0 0 0.65rem;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 1.25rem 1.5rem;
 }
 
-.tile {
-    position: relative;
-    display: flex;
-    flex-direction: column;
+.works li + li {
+    margin-top: 0.55rem;
 }
 
-/* Picture above its link on screen; the link stays first for screen readers */
-.tile img {
-    order: -1;
+.works a {
+    font-size: 1.125rem;
+}
+
+.works span {
     display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 3px;
-    margin-bottom: 0.45rem;
-}
-
-/* The link covers the whole tile, so the picture is clickable too */
-.tile a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 3px;
-}
-
-/* Keyboard focus outlines the whole tile, not just its link text */
-.tile a:focus-visible {
-    outline: none;
-}
-
-.tile a:focus-visible::after {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+    color: #595959;
+    text-wrap: pretty;
 }
