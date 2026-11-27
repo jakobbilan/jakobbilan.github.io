@@ -109,58 +109,46 @@
     </script>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Home page only. The header shows just the menu here, because the name is the page heading below */
-        header {
-            justify-content: flex-end;
+        /* Home page only: the name in the header is also the page heading, so it keeps the header's size */
+        .home-name {
+            margin: 0;
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: inherit;
         }
 
-        /* Portrait beside the name, greeting and links. The portrait sits on the column's left edge;
-           its top lines up with the capitals of the name, its foot with the baseline of the links */
-        .profile {
+        /* Introduction: text and portrait side by side, the same height. The portrait's top lines up
+           with the tallest letters of the first line, its foot with the baseline of the last line */
+        .intro {
             display: grid;
-            grid-template-columns: 9.5rem minmax(0, 1fr);
-            grid-template-rows: auto 1fr auto;
-            grid-template-areas:
-                "photo name"
-                "photo greeting"
-                "photo links";
-            column-gap: 1.75rem;
-            margin-bottom: 2.75rem;
+            grid-template-columns: minmax(0, 1fr) 9.7rem;
+            column-gap: 2.5rem;
+            align-items: start;
         }
 
-        /* The browser crops the photo to 4:5, head and shoulders; the image file is unchanged */
-        .profile img {
-            grid-area: photo;
+        .intro .text > p:first-child {
+            margin-top: 0;
+        }
+
+        .intro .text > p:last-child {
+            margin-bottom: 0;
+        }
+
+        .portrait {
+            grid-column: 2;
+            grid-row: 1;
             display: block;
             width: 100%;
             height: auto;
-            aspect-ratio: 4 / 5;
-            object-fit: cover;
-            object-position: 50% 20%;
+            margin-top: 0.375rem;
         }
 
-        /* The negative margins remove the space the typeface leaves above capitals and below the baseline */
-        .profile h1 {
-            grid-area: name;
-            margin: -0.19em 0 0;
-        }
-
-        .profile .greeting {
-            grid-area: greeting;
-            margin: 0.75rem 0 0;
-            font-size: 1.25rem;
-            line-height: 1.5;
-        }
-
-        .profile .links {
-            grid-area: links;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.25rem 1.25rem;
-            margin: 0 0 -0.6em;
-            padding: 0;
-            list-style: none;
-            font-size: 1rem;
+        /* Line length kept mid-way in the range where the paragraphs wrap to 3 and 5 lines,
+           so small differences in the typeface or browser do not change the height */
+        .intro .text {
+            grid-column: 1;
+            grid-row: 1;
+            max-width: 29rem;
         }
 
         /* Section headings in small caps over a rule, as on the Research, CV and Projects pages */
@@ -171,7 +159,7 @@
             letter-spacing: 0.05em;
             padding-bottom: 0.15rem;
             border-bottom: 1px solid #7a7a7a;
-            margin: 2.75rem 0 1.25rem;
+            margin: 3rem 0 1.25rem;
         }
 
         /* Recent work: each title with a grey line on what it is, as on the Projects page (.works in style.css) */
@@ -184,45 +172,71 @@
             margin-top: 1rem;
         }
 
-        /* Phones: a smaller portrait beside the name; greeting and links run full width beneath,
-           so no line has to squeeze in next to the photo */
-        @media (max-width: 36rem) {
-            header {
-                justify-content: flex-start;
+        /* Bottom note: copyright left, contacts right, mirroring the header */
+        .page-note {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem 2rem;
+            margin-top: 4.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #dcdcdc;
+            font-size: 1rem;
+            color: #595959;
+        }
+
+        .page-note p {
+            margin: 0;
+        }
+
+        .page-note ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1.25rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .page-note a {
+            color: inherit;
+            text-decoration-color: #a6a6a6;
+            text-underline-offset: 0.18em;
+        }
+
+        .page-note a:hover {
+            text-decoration-color: currentColor;
+        }
+
+        /* Narrower screens: portrait above the text, on the left edge like the name */
+        @media (max-width: 44rem) {
+            .intro {
+                grid-template-columns: minmax(0, 1fr);
             }
 
-            .profile {
-                grid-template-columns: 6.5rem minmax(0, 1fr);
-                grid-template-rows: auto auto auto;
-                grid-template-areas:
-                    "photo name"
-                    "greeting greeting"
-                    "links links";
-                column-gap: 1.25rem;
-                margin-bottom: 2.25rem;
+            .portrait,
+            .intro .text {
+                grid-column: 1;
+                grid-row: auto;
             }
 
-            .profile h1 {
-                align-self: center;
-                margin: 0;
-                font-size: 1.75rem;
+            .portrait {
+                width: 9rem;
+                margin: 0 0 1.75rem;
             }
 
-            .profile .greeting {
-                margin-top: 1rem;
-            }
-
-            .profile .links {
-                margin: 0.5rem 0 0;
+            .intro .text {
+                max-width: none;
             }
         }
     </style>
 </head>
 
 <body>
-    <!-- Site header, as on every page but without the name, which is this page's heading;
-         aria-current marks this page in the menu -->
+    <!-- Site header, same on every page; on this page the name is also the main heading -->
     <header>
+        <h1 class="home-name"><a class="site-name" href="index.html">Jakob Kilian Bilan</a></h1>
         <nav>
             <a href="index.html" aria-current="page">Home</a>
             <a href="research.html">Research</a>
@@ -233,20 +247,13 @@
     </header>
 
     <main class="home">
-        <!-- Portrait with name, greeting and links -->
-        <div class="profile">
-            <img src="Jakob_Bilan_LSE.jpg" alt="Portrait of Jakob Kilian Bilan" width="668" height="1001" fetchpriority="high" decoding="async">
-            <h1>Jakob Kilian Bilan</h1>
-            <p class="greeting">Welcome to my page!<br>I’m glad you’re here.</p>
-            <ul class="links">
-                <li><a href="mailto:jakob.bilan@gmail.com">Email</a></li>
-                <li><a href="https://www.linkedin.com/in/jakob-kilian-bilan-1225412a6/">LinkedIn</a></li>
-                <li><a href="https://github.com/jakobbilan">GitHub</a></li>
-            </ul>
+        <div class="intro">
+            <img class="portrait" src="Jakob_Bilan_LSE.jpg" alt="Portrait of Jakob Kilian Bilan" width="668" height="1001" fetchpriority="high" decoding="async">
+            <div class="text">
+                <p>I’m a master’s student in the LSE–Sciences Po double degree in Public Administration (MPA, Economic Policy) and Public Policy (MPP, Economics).</p>
+                <p>I currently work as a research assistant at the LSE Growth Lab and at Sciences Po’s European Chair for Sustainable Development and Climate Transition. My research spans economic and fiscal policy, climate change, development, trade and more.</p>
+            </div>
         </div>
-
-        <p>I’m a master’s student in the LSE–Sciences Po double degree in Public Administration (MPA, Economic Policy) and Public Policy (MPP, Economics).</p>
-        <p>I currently work as a research assistant at the LSE Growth Lab and at Sciences Po’s European Chair for Sustainable Development and Climate Transition. My research spans economic and fiscal policy, climate change, development, trade and more.</p>
 
         <section>
             <h2>Recent work</h2>
@@ -262,5 +269,15 @@
             </ul>
         </section>
     </main>
+
+    <!-- Bottom note: copyright and contacts -->
+    <footer class="page-note">
+        <p>© 2026 Jakob Kilian Bilan</p>
+        <ul>
+            <li><a href="mailto:jakob.bilan@gmail.com">jakob.bilan@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/jakob-kilian-bilan-1225412a6/">LinkedIn</a></li>
+            <li><a href="https://github.com/jakobbilan">GitHub</a></li>
+        </ul>
+    </footer>
 </body>
 </html>
