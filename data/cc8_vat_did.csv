@@ -1,0 +1,5 @@
+order,period,did,lo,hi,benchmark,food_change,alcohol_change,food_pairs,alcohol_pairs,pubs,share_passed_on
+0,No tax change (placebo),-1.94,-4.0,0.0,0.0,0.0,1.94,3299,507,392,
+1,VAT at 5%,-1.01,-3.04,1.08,-12.5,0.0,1.01,1813,317,307,0.08
+2,VAT at 12.5%,1.32,-3.09,4.99,-6.25,6.9,5.58,1531,204,263,-0.21
+3,VAT back at 20%,4.38,1.14,6.67,0.0,12.5,8.12,2702,420,427,

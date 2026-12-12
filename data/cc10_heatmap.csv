@@ -1,0 +1,41 @@
+region,band,band_order,region_order,rate,areas,dwellings
+East Midlands,Under £150k,0,3,1.332,18,91690
+East Midlands,£150k–250k,1,3,0.919,283,1115420
+East Midlands,£250k–400k,2,3,0.758,251,969820
+East Midlands,£400k–600k,3,3,0.651,23,77840
+East of England,Under £150k,0,5,1.208,7,32700
+East of England,£150k–250k,1,5,0.865,100,428350
+East of England,£250k–400k,2,5,0.676,372,1462810
+East of England,£400k–600k,3,5,0.547,204,767080
+East of England,£600k–1m,4,5,0.429,58,184630
+East of England,Over £1m,5,5,0.308,5,15430
+London,£250k–400k,2,6,0.551,154,589130
+London,£400k–600k,3,6,0.437,506,1916940
+London,£600k–1m,4,6,0.322,293,1158090
+London,Over £1m,5,6,0.194,47,190870
+North East,Under £150k,0,0,1.422,110,407290
+North East,£150k–250k,1,0,1.081,179,678850
+North East,£250k–400k,2,0,0.828,45,183500
+North East,£400k–600k,3,0,0.64,8,27220
+North West,Under £150k,0,1,1.353,104,424860
+North West,£150k–250k,1,1,0.961,457,1739290
+North West,£250k–400k,2,1,0.788,303,1102580
+North West,£400k–600k,3,1,0.613,59,195690
+North West,£600k–1m,4,1,0.489,9,31940
+South East,£150k–250k,1,7,0.88,95,386460
+South East,£250k–400k,2,7,0.687,470,1804570
+South East,£400k–600k,3,7,0.579,414,1543420
+South East,£600k–1m,4,7,0.463,133,448410
+South East,Over £1m,5,7,0.349,6,19740
+South West,£150k–250k,1,8,0.932,124,495650
+South West,£250k–400k,2,8,0.747,445,1715820
+South West,£400k–600k,3,8,0.595,128,462220
+South West,£600k–1m,4,8,0.461,11,38850
+West Midlands,Under £150k,0,4,1.25,20,83740
+West Midlands,£150k–250k,1,4,0.906,357,1268160
+West Midlands,£250k–400k,2,4,0.749,302,1095470
+West Midlands,£400k–600k,3,4,0.625,53,197020
+Yorkshire and The Humber,Under £150k,0,2,1.277,113,417480
+Yorkshire and The Humber,£150k–250k,1,2,0.959,336,1246810
+Yorkshire and The Humber,£250k–400k,2,2,0.769,214,793870
+Yorkshire and The Humber,£400k–600k,3,2,0.602,30,104030

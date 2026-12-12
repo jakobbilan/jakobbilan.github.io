@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Line chart of the share of pre-tax national income received by the top 1% in the United States, the United Kingdom and France since 1900 (World Inequality Database via Our World in Data). Labels sit at the latest year of each line.",
+  "description": "Line chart of the share of pre-tax national income received by the top 1% in the United States, the United Kingdom and France since 1900 (World Inequality Database via Our World in Data). Labels sit at the latest year of each line. A scroll position can draw it year by year (cut).",
   "width": "container",
   "height": 300,
   "data": {
@@ -63,10 +63,43 @@
   },
   "layer": [
     {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "x": 6,
+        "y": 0,
+        "fontSize": 56,
+        "fontWeight": 600,
+        "color": "#e7eaee",
+        "text": {
+          "expr": "format(cut, 'd')"
+        },
+        "opacity": {
+          "expr": "cut < 2500 ? 1 : 0"
+        }
+      },
+      "encoding": {
+        "x": null,
+        "y": null,
+        "color": null
+      }
+    },
+    {
       "mark": {
         "type": "line",
         "strokeWidth": 2.6
-      }
+      },
+      "transform": [
+        {
+          "filter": "datum.year <= cut"
+        }
+      ]
     },
     {
       "mark": {
@@ -83,10 +116,18 @@
           },
           "value": 0
         }
-      }
+      },
+      "transform": [
+        {
+          "filter": "datum.year <= cut"
+        }
+      ]
     },
     {
       "transform": [
+        {
+          "filter": "datum.year <= cut"
+        },
         {
           "pivot": "country",
           "value": "share",
@@ -139,6 +180,9 @@
     {
       "transform": [
         {
+          "filter": "datum.year <= cut"
+        },
+        {
           "filter": "datum.country == 'United States'"
         }
       ],
@@ -173,6 +217,9 @@
     },
     {
       "transform": [
+        {
+          "filter": "datum.year <= cut"
+        },
         {
           "filter": "datum.country == 'United Kingdom'"
         }
@@ -209,6 +256,9 @@
     {
       "transform": [
         {
+          "filter": "datum.year <= cut"
+        },
+        {
           "filter": "datum.country == 'France'"
         }
       ],
@@ -240,13 +290,124 @@
           }
         }
       }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'United States'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": 0,
+        "fontWeight": 600,
+        "fontSize": 12.5,
+        "opacity": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "aggregate": "max",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "share",
+          "aggregate": {
+            "argmax": "year"
+          },
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country",
+          "aggregate": {
+            "argmax": "year"
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -6,
+        "fontWeight": 600,
+        "fontSize": 12.5,
+        "opacity": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "aggregate": "max",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "share",
+          "aggregate": {
+            "argmax": "year"
+          },
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country",
+          "aggregate": {
+            "argmax": "year"
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'France'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": 7,
+        "fontWeight": 600,
+        "fontSize": 12.5,
+        "opacity": 0
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "aggregate": "max",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "share",
+          "aggregate": {
+            "argmax": "year"
+          },
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "country",
+          "aggregate": {
+            "argmax": "year"
+          }
+        }
+      }
     }
   ],
   "usermeta": {
     "compactDropLayers": [
-      3,
       4,
-      5
+      5,
+      6,
+      7,
+      8,
+      9
     ],
     "compactSet": [
       [
@@ -259,5 +420,11 @@
         }
       ]
     ]
-  }
+  },
+  "params": [
+    {
+      "name": "cut",
+      "value": 3000
+    }
+  ]
 }

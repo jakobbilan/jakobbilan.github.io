@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://jakobbilan.github.io/assets/social/project-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="England’s council tax is stuck in 1991: hexagon map of council tax as a share of home value">
+    <meta property="og:image:alt" content="England’s council tax is stuck in 1991: England at night, drawn as its 6,856 small areas, each a light sized by its number of homes">
     <meta property="og:locale" content="en_GB">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -127,15 +127,21 @@
       ]
     }
     </script>
-    <link rel="preload" href="project/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="project/img/ridge-row-burnley.jpg" as="image" fetchpriority="high">
+    <link rel="preload" href="project/img/eaton-square-westminster.jpg" as="image" fetchpriority="high">
+    <link rel="preload" href="project/fonts/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="project/fonts/charis-sil-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="project/css/project.css">
+    <link rel="stylesheet" href="project/css/film.css">
+    <link rel="stylesheet" href="project/css/movie.css">
 
-    <!-- Vega, Vega-Lite and vega-embed, pinned and served from this repository -->
-    <script src="project/vendor/vega-5.33.1.min.js" defer></script>
-    <script src="project/vendor/vega-lite-5.23.0.min.js" defer></script>
-    <script src="project/vendor/vega-embed-6.29.0.min.js" defer></script>
+    <!-- Vega, Vega-Lite and vega-embed are pinned, served from this repository and loaded by the page script -->
+    <script src="project/vendor/d3-7.9.0.min.js" defer></script>
     <script src="project/js/project.js" defer></script>
+    <script src="project/js/film.js" defer></script>
+    <script src="project/js/movie.js" defer></script>
+    <script src="project/js/words.js" defer></script>
 </head>
 
 <body class="project-page">
@@ -154,178 +160,293 @@
     </header>
 
     <main class="project" id="top">
-        <!-- Opening: kicker, headline, standfirst, byline -->
-        <div class="hero">
-            <p class="breadcrumb"><a href="projects.html">Projects</a> / Project</p>
-            <p class="kicker">PP434 data project · 2026/27</p>
-            <h1>England’s council tax is stuck in 1991</h1>
-            <p class="standfirst">England’s council tax still rests on what homes were worth in April 1991. Using <span data-stat="facts.data.sales" data-format="millions">1.8m</span> recent sales, this project compares what homes in <span data-stat="facts.data.areas" data-format="int">6,856</span> small areas pay with what they are worth today, and makes the case for revaluation.</p>
-            <p class="byline">Data updated <time data-stat="built" data-format="date">5 November 2026</time> ·
-                <a href="https://github.com/jakobbilan/jakobbilan.github.io/tree/main/pipeline">Code and data on GitHub</a></p>
-        </div>
+        
 
-        <!-- Lead photographs: an ordinary terrace in Burnley and a stucco terrace in Westminster. Both CC BY-SA 2.0
-             via Geograph; the page crops them to one shape on screen, and the files themselves are unaltered -->
-        <figure class="lead-photos wide">
-            <div class="pair">
-                <img src="project/img/ridge-row-burnley.jpg" width="640" height="427"
-                    alt="A terrace of stone houses on Ridge Row, Burnley">
-                <img src="project/img/eaton-square-westminster.jpg" width="640" height="493"
-                    alt="The white stucco terrace at 103–118 Eaton Square, Belgravia, in the City of Westminster">
-            </div>
-            <figcaption>Ridge Row, Burnley (left), and 103–118 Eaton Square, Westminster (right). Photos:
-                <a href="https://www.geograph.org.uk/photo/553489">Dr Neil Clifton</a> and
-                <a href="https://www.geograph.org.uk/photo/4751908">Stephen Richards</a>, via Geograph,
-                <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</figcaption>
-        </figure>
 
         <!-- Section links, pinned to the top while reading -->
         <nav class="contents full" aria-label="Sections">
             <ol>
                 <li><a href="#aims">Aims</a></li>
-                <li><a class="figure-link" href="#figure-1">Figure 1</a></li>
-                <li><a class="figure-link" href="#figure-2">2</a></li>
-                <li><a class="figure-link" href="#figure-3">3</a></li>
-                <li><a class="figure-link" href="#figure-4">4</a></li>
-                <li><a class="figure-link" href="#figure-5">5</a></li>
-                <li><a class="figure-link" href="#figure-6">6</a></li>
+                <li><a href="#figure-1">Figure 1</a></li>
+                <li><a href="#figure-2">2</a></li>
+                <li><a href="#figure-3">3</a></li>
+                <li><a href="#figure-4">4</a></li>
+                <li><a href="#figure-5">5</a></li>
+                <li><a href="#figure-6">6</a></li>
+                <li><a href="#conclusions">Conclusions</a></li>
                 <li><a href="#data">Data</a></li>
                 <li><a href="#tools">Tools</a></li>
-                <li><a href="#conclusions">Conclusions</a></li>
             </ol>
         </nav>
-
-        <section id="aims" aria-labelledby="aims-title">
-            <h2 id="aims-title">Aims</h2>
-<p>England’s council tax bands are fixed by law at 1 April 1991 values and have never been revalued (<a href="https://www.legislation.gov.uk/ukpga/1992/14/section/5/data.html">Local Government Finance Act 1992</a>; <a href="https://ifs.org.uk/sites/default/files/output_url_files/Summary-Revaluation-and-reform-bringing-council-tax-in-England-into-the-21st-century.pdf">IFS 2020</a>). Since then, prices in London have risen faster than in any other English region, especially compared to the North East (<a href="#figure-1">figure 1</a>). Thus, bills have drifted from what homes are worth. In this project, I investigate and visualise whether a property’s bill still rises with its value, for each of <span data-stat="england.msoas" data-format="int">6,856</span> small areas in <span data-stat="sources.levels.year">2026-27</span> (<a href="#figure-2">figure 2</a>); earlier studies have found it does not (<a href="https://ifs.org.uk/sites/default/files/output_url_files/Summary-Revaluation-and-reform-bringing-council-tax-in-England-into-the-21st-century.pdf">IFS 2020</a>; <a href="https://www.resolutionfoundation.org/press-releases/its-time-to-properly-abolish-the-poll-tax-by-scrapping-council-tax/">Resolution Foundation 2018</a>; <a href="https://trustforlondon.org.uk/research/poor-tax-council-tax-london-time-reform/">IPPR 2018</a>). Further, I test four recent claims. Mortgage Introducer found council tax, relative to home values, “roughly 15 times larger” in Burnley than in Westminster (<a href="https://www.mpamag.com/uk/news/general/council-tax-by-town-full-2026-rankings-vs-house-value/583878">Mortgage Introducer 2026</a>; <a href="#figure-3">figure 3</a>). HM Treasury says its 2028 surcharge on £2m homes is “designed to address the largest inequalities” (<a href="https://www.gov.uk/government/publications/high-value-council-tax-surcharge/high-value-council-tax-surcharge">HM Treasury 2026</a>; <a href="#figure-4">figure 4</a>). The energy department says its £100 payment to Bands A–D reaches “an estimated 83% of fuel stressed households” (<a href="https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills">DESNZ 2026</a>; <a href="#figure-5">figure 5</a>). And Fairer Share says that if an annual tax of 0.48% of current values replaced council tax and stamp duty, “77% of households would pay less” (<a href="https://www.lbc.co.uk/article/mansion-tax-broken-property-tax-system-budget-opinion-5HjdkRL_2/">Fairer Share 2026</a>; <a href="#figure-6">figure 6</a>).</p>
-        </section>
-
-        <!-- Figure 1: regional prices since the valuation date -->
-        <section aria-label="Figure 1">
-            <figure class="chart wide" id="figure-1" aria-labelledby="title-1">
-                <div class="chart-head">
+        <!-- The film: title, aims and figures 1 to 3 on one night stage (movie.js draws it from project/data/movie.json) -->
+        <section class="movie" id="film" aria-label="Figures 1 to 3, with the aims">
+            <div class="movie-stage">
+                <canvas class="movie-canvas" role="img" aria-label="England at night, drawn as its small areas."></canvas>
+                <div class="movie-overlay" aria-hidden="true">
+                    <p class="movie-figure"></p>
+                    <p class="movie-year"></p>
+                    <div class="movie-labels"></div>
+                    <div class="movie-legend"></div>
+                    <p class="scroll-cue">Scroll</p>
+                <div class="movie-ladder" aria-hidden="true">
+                    <p class="ladder-title">The eight bands, valued on 1 April 1991</p>
+                    <table>
+                        <thead><tr><th>Band</th><th>Value in 1991</th><th>Bill, Band D = 1</th></tr></thead>
+                        <tbody>
+                            <tr><th>A</th><td>up to £40,000</td><td><span style="--r:0.667"></span>0.67</td></tr>
+                            <tr><th>B</th><td>£40,001 to £52,000</td><td><span style="--r:0.778"></span>0.78</td></tr>
+                            <tr><th>C</th><td>£52,001 to £68,000</td><td><span style="--r:0.889"></span>0.89</td></tr>
+                            <tr><th>D</th><td>£68,001 to £88,000</td><td><span style="--r:1"></span>1.00</td></tr>
+                            <tr><th>E</th><td>£88,001 to £120,000</td><td><span style="--r:1.222"></span>1.22</td></tr>
+                            <tr><th>F</th><td>£120,001 to £160,000</td><td><span style="--r:1.444"></span>1.44</td></tr>
+                            <tr><th>G</th><td>£160,001 to £320,000</td><td><span style="--r:1.667"></span>1.67</td></tr>
+                            <tr><th>H</th><td>over £320,000</td><td><span style="--r:2"></span>2.00</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="ladder-source">Local Government Finance Act 1992, section 5</p>
+                </div>
+                </div>
+                <figure class="movie-photo" data-photo="burnley"><img alt="A terrace of stone houses on Ridge Row, Burnley" height="427" src="project/img/ridge-row-burnley.jpg" width="640" fetchpriority="high" decoding="async"/><figcaption>Ridge Row, Burnley<span class="photo-stats"><span><b data-stat="facts.pair.a_value" data-format="gbp100">–</b> average home</span><span><b data-stat="facts.pair.a_bill" data-format="gbp">–</b> a year</span><span><b data-stat="facts.pair.a_rate" data-format="pct2">–</b> of its value</span><span class="photo-flat"><b data-flat-bill="E07000117">–</b> a year at one rate for all England, <span data-stat="england.revenue_neutral_rate" data-format="pct2">0.64%</span></span></span></figcaption></figure>
+                <figure class="movie-photo" data-photo="westminster"><img alt="The white stucco terrace at 103–118 Eaton Square, Belgravia, in the City of Westminster" height="493" src="project/img/eaton-square-westminster.jpg" width="640" fetchpriority="high" decoding="async"/><figcaption>Eaton Square, Westminster<span class="photo-stats"><span><b data-stat="facts.pair.b_value" data-format="gbp100">–</b> average home</span><span><b data-stat="facts.pair.b_bill" data-format="gbp">–</b> a year</span><span><b data-stat="facts.pair.b_rate" data-format="pct2">–</b> of its value</span><span class="photo-flat"><b data-flat-bill="E09000033">–</b> a year at one rate for all England, <span data-stat="england.revenue_neutral_rate" data-format="pct2">0.64%</span></span></span></figcaption></figure>
+            </div>
+            <div class="movie-script">
+            <div class="movie-beat movie-title" data-beat="title" data-alt="England at night, drawn as its 6,856 small areas: each light is one area, sized by its number of homes.">
+                <div class="hero beat-card">
+            <p class="breadcrumb"><a href="projects.html">Projects</a> / Project</p>
+            <h1>England’s council tax is stuck in 1991</h1>
+            <p class="standfirst">England’s council tax still rests on what homes were worth in April 1991. Using <span data-stat="facts.data.sales" data-format="millions">1.8m</span> recent sales, this project compares what homes in <span data-stat="facts.data.areas" data-format="int">6,856</span> small areas pay with what they are worth today, and makes the case for revaluation.</p>
+            <div class="byline">
+                <p>PP434 data project, 2026/27</p>
+                <p>Data updated <time data-stat="built" data-format="date">2 December 2026</time></p>
+                <p><a href="https://github.com/jakobbilan/jakobbilan.github.io/tree/main/pipeline">Code and data on GitHub</a></p>
+            </div>
+        </div>
+            </div>
+            <section class="movie-beat" id="aims" data-beat="night" data-span="2.4" aria-labelledby="aims-title" data-cap="200" data-cap-label="Aims" data-alt="England at night, drawn as its 6,856 small areas: each light is one area, sized by its number of homes.">
+                <div class="beat-card">
+                    <h2 id="aims-title">Aims</h2>
+                    <p>England’s council tax bands are fixed by law at 1 April 1991 values and have never been revalued (<a href="https://www.legislation.gov.uk/ukpga/1992/14/section/5/data.html">Local Government Finance Act 1992</a>; <a href="https://ifs.org.uk/sites/default/files/output_url_files/Summary-Revaluation-and-reform-bringing-council-tax-in-England-into-the-21st-century.pdf">IFS 2020</a>). Since then, prices in London have risen faster than in any other English region, especially compared to the North East (<a href="#figure-1">figure 1</a>). Thus, bills have drifted from what homes are worth. In this project, I investigate and visualise whether a property’s bill still rises with its value, for each of <span data-format="int" data-stat="england.msoas">6,856</span> small areas in <span data-stat="sources.levels.year">2026-27</span> (<a href="#figure-3">figure 3</a>); earlier studies have found it does not (<a href="https://ifs.org.uk/sites/default/files/output_url_files/Summary-Revaluation-and-reform-bringing-council-tax-in-England-into-the-21st-century.pdf">IFS 2020</a>; <a href="https://www.resolutionfoundation.org/press-releases/its-time-to-properly-abolish-the-poll-tax-by-scrapping-council-tax/">Resolution Foundation 2018</a>; <a href="https://trustforlondon.org.uk/research/poor-tax-council-tax-london-time-reform/">IPPR 2018</a>). Further, I test four recent claims. Mortgage Introducer found council tax, relative to home values, “roughly 15 times larger” in Burnley than in Westminster (<a href="https://www.mpamag.com/uk/news/general/council-tax-by-town-full-2026-rankings-vs-house-value/583878">Mortgage Introducer 2026</a>; <a href="#figure-2">figure 2</a>). HM Treasury says its 2028 surcharge on £2m homes is “designed to address the largest inequalities” (<a href="https://www.gov.uk/government/consultations/high-value-council-tax-surcharge/outcome/high-value-council-tax-surcharge-summary-of-responses-and-government-response">HM Treasury 2026</a>; <a href="#figure-4">figure 4</a>). The energy department says its £100 payment to Bands A–D reaches “an estimated 83% of fuel stressed households” (<a href="https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills">DESNZ 2026</a>; <a href="#figure-5">figure 5</a>). And Fairer Share says that if an annual tax of 0.48% of current values replaced council tax and stamp duty, “77% of households would pay less” (<a href="https://www.lbc.co.uk/article/mansion-tax-broken-property-tax-system-budget-opinion-5HjdkRL_2/">Fairer Share 2026</a>; <a href="#figure-6">figure 6</a>).</p>
+                </div>
+            </section>
+            <div class="movie-beat" data-beat="valued" data-alt="The same lights of England, dated 1 April 1991, the day every home was valued for council tax.">
+                <div class="beat-card">
+                    <p class="draft">[Your note on the 1991 valuation]</p>
+                    <table class="facts">
+                        <caption>The valuation behind every bill</caption>
+                        <tbody>
+                            <tr><th scope="row">Valuation date</th><td>1 April 1991</td></tr>
+                            <tr><th scope="row">Bands</th><td>A to H</td></tr>
+                            <tr><th scope="row">Band H bill ÷ Band A bill</th><td>3×</td></tr>
+                            <tr><th scope="row">Lowest Band H value ÷ highest Band A value</th><td>8×</td></tr>
+                            <tr><th scope="row">Homes in England, 2026</th><td><span data-stat="england.dwellings" data-format="millions">25.9m</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="p1995" data-alt="Map of England’s nine regions coloured by average house price as a multiple of January 1995, with a line chart of the ten series, at January 1995." id="figure-1">
+                <div class="beat-card">
                     <p class="chart-number">Figure 1</p>
-                    <h3 class="chart-title" id="title-1">Since 1995, London prices have surged sevenfold, the North East’s fourfold.</h3>
-                    <p class="chart-subtitle">Average house price by region, as a multiple of <span data-stat="regions_base" data-format="month">January 1995</span></p>
+                    <h3 class="chart-title" id="title-2">Since 1995, London prices have surged sevenfold, the North East’s fourfold.</h3>
+                    <p class="chart-subtitle">Average house price by region, as a multiple of <span data-format="month" data-stat="regions_base">January 1995</span></p>
+                    <table class="facts">
+<caption>Average price, January 1995</caption>
+<tr><th scope="row">London</th><td><span data-kind="price" data-month="1995-01" data-region="London">–</span></td></tr>
+<tr><th scope="row">North East</th><td><span data-kind="price" data-month="1995-01" data-region="North East">–</span></td></tr>
+<tr><th scope="row">England</th><td><span data-kind="price" data-month="1995-01" data-region="England">–</span></td></tr>
+</table>
                 </div>
-                <div class="controls">
-                    <div class="segmented" role="group" aria-label="Measure" data-chart="chart-2" data-signal="measure">
-                        <button type="button" data-value="multiple" aria-pressed="true">Multiple of <span data-stat="regions_base" data-format="year">1995</span> price</button>
-                        <button type="button" data-value="price" aria-pressed="false">Average price</button>
-                    </div>
+            </div>
+            <div class="movie-beat" data-beat="p2007" data-span="1.6" data-alt="The regional map and line chart at April 2007, when the revaluation was due.">
+                <div class="beat-card">
+                    <table class="facts">
+<caption>Multiple of 1995 price, April 2007</caption>
+<tr><th scope="row">London</th><td><span data-kind="multiple" data-month="2007-04" data-region="London">–</span></td></tr>
+<tr><th scope="row">North East</th><td><span data-kind="multiple" data-month="2007-04" data-region="North East">–</span></td></tr>
+<tr><th scope="row">England</th><td><span data-kind="multiple" data-month="2007-04" data-region="England">–</span></td></tr>
+</table>
+                    <table class="facts facts-text">
+                        <caption>Council tax revaluations in Great Britain</caption>
+                        <tbody>
+                            <tr><th scope="row">England</th><td>None: due April 2007, cancelled in 2006</td></tr>
+                            <tr><th scope="row">Scotland</th><td>None: still 1991 values</td></tr>
+                            <tr><th scope="row">Wales</th><td>April 2005, on 2003 values, adding Band I</td></tr>
+                            <tr><th scope="row">Wales, next</th><td>Due April 2028 by law; postponement to 2032 proposed in October 2026</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="chart-source">Sources: Council Tax (New Valuation Lists for England) Act 2006; <a href="https://www.gov.wales/council-tax-reform">Welsh Government</a>; <a href="https://ifs.org.uk/publications/how-would-going-ahead-welsh-governments-council-tax-reforms-affect-different-places">IFS (2026)</a>.</p>
+                    <p class="chart-key">The series starts in <span data-format="month" data-stat="regions_base">January 1995</span>, the first month every region covers; council tax bands date from April 1991. <span class="draft">[Your note on the dotted line. Facts to check first: revaluation due April 2007; postponed by the <a href="https://www.legislation.gov.uk/ukpga/2006/7/contents">Council Tax (New Valuation Lists for England) Act 2006</a>]</span></p>
                 </div>
-                <div class="chart-body" id="chart-2" data-spec="project/charts/02-regions.vl.json" data-height="400 300"
-                    role="img" aria-label="Line chart of average house prices by English region, as multiples of their starting level, London highlighted against the North East."></div>
-                <footer class="chart-foot">
-                    <p class="chart-key">The series starts in <span data-stat="regions_base" data-format="month">January 1995</span>, the first month every region covers; council tax bands date from April 1991.</p>
-                    <p>Source: HM Land Registry, UK House Price Index (to <span data-stat="price_month" data-format="month">August 2026</span>).</p>
-                    <p class="chart-actions">
-                        <a href="project/data/regions.csv" download>Data (CSV)</a>
-                        <a href="project/charts/02-regions.vl.json">Chart specification</a>
-                        <button type="button" data-save="chart-2">Save image</button>
-                    </p>
+            </div>
+            <div class="movie-beat" data-beat="pnow" data-span="1.6" data-alt="The regional map and line chart at the latest month: London’s prices have risen most, the North East’s least.">
+                <div class="beat-card">
+                    <table class="facts">
+<caption>Multiple of 1995 price, <span data-format="month" data-stat="price_month">September 2026</span></caption>
+<tr><th scope="row">London</th><td><span data-kind="multiple" data-month="latest" data-region="London">–</span></td></tr>
+<tr><th scope="row">North East</th><td><span data-kind="multiple" data-month="latest" data-region="North East">–</span></td></tr>
+<tr><th scope="row">England</th><td><span data-kind="multiple" data-month="latest" data-region="England">–</span></td></tr>
+</table>
+                    <p class="chart-source">Source: HM Land Registry, UK House Price Index (to <span data-format="month" data-stat="price_month">August 2026</span>).</p>
+                    <p class="chart-actions"><a href="project/data/regions.csv">Data (CSV)</a> <a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/project/js/movie.js">Code</a> <button type="button" data-movie-save>Save this frame</button></p>
                     <details class="chart-notes">
-                        <summary>Notes and method</summary>
-                        <p>Prices: UK House Price Index average prices for England and its nine regions, monthly (HM Land Registry). The index adjusts for the mix of homes sold, so it corrects for changes in what was sold to track actual price change; its averages are geometric means, which sit below the simple average of sale prices. Each line divides a region’s price by its own price in <span data-stat="regions_base" data-format="month">January 1995</span>; grey lines represent the other seven regions.</p>
-                    </details>
-                </footer>
-            </figure>
-        </section>
-
-        <!-- Figure 2: the chart stays in view while three short notes scroll past and switch its layers.
-             Only .scrolly-body pins the chart, so the footer below never slides over it. -->
-        <section aria-label="Figure 2">
-            <figure class="chart scrolly wide" id="figure-2" data-scrolly="chart-1" aria-labelledby="title-2">
-                <div class="scrolly-body">
-                    <div class="scrolly-graphic">
-                        <div class="chart-head">
-                            <p class="chart-number">Figure 2</p>
-<h3 class="chart-title" id="title-2">In the cheapest areas, council tax stands at <span data-stat="facts.fig1.cheap_rate" data-format="pct2">1.49%</span> of home value a year. In the most expensive, it is just <span data-stat="facts.fig1.dear_rate" data-format="pct2">0.25%</span>.</h3>                            <p class="chart-subtitle">Bill as % of home value, <span data-stat="england.msoas" data-format="int">6,856</span> small areas, 2026-27; log scales</p>
-                        </div>
-                        <div class="controls">
-                            <div class="segmented" role="group" aria-label="Layers" data-chart="chart-1" data-signal="step" data-type="number">
-                                <button type="button" data-value="0" aria-pressed="false">Every area</button>
-                                <button type="button" data-value="1" aria-pressed="false">Burnley and Westminster</button>
-                                <button type="button" data-value="2" aria-pressed="true">Flat-tax lines</button>
-                            </div>
-                            <label class="field">
-                                <span class="visually-hidden">Highlight a council</span>
-                                <input type="search" list="council-list" placeholder="Highlight a council" autocomplete="off" data-council-search data-chart="chart-1">
-                            </label>
-                        </div>
-                        <div class="chart-body" id="chart-1" data-spec="project/charts/01-staircase.vl.json" data-height="460 340" data-fit="scrolly" data-renderer="canvas"
-                            role="img" aria-label="Scatter plot of council tax as a share of home value against home value for every small area in England, with the median, which falls as values rise."></div>
-                    </div>
-
-                    <div class="steps">
-                        <div class="step" data-step="0"><div><p>Each point represents one of 6,856 small areas. The line runs along the median. Thus, the more expensive the area, the smaller the share of the value that property owners must pay.</p></div></div>
-                        <div class="step" data-step="1"><div><p>In Burnley, the property tax for an average home valued at £157,600 is £1,955 per year, which is 1.24% of its value. In Westminster, the average home is valued at £974,600 and pays £1,399 per year: 0.14%, or less than one-eighth of the rate in Burnley.</p></div></div>
-                        <div class="step" data-step="2"><div><p>A flat rate of 0.64% of the current value would yield the same total as today. The 0.48% rate proposed by “Fairer Share” would raise three-quarters of that amount.</p></div></div>
-                    </div>
+<summary>Notes and method</summary>
+<p>Prices: UK House Price Index average prices for England and its nine regions, monthly (HM Land Registry). The index adjusts for the mix of homes sold, so it corrects for changes in what was sold to track actual price change; its averages are geometric means, which sit below the simple average of sale prices. Each line divides a region’s price by its own price in <span data-format="month" data-stat="regions_base">January 1995</span>; grey lines represent the other seven regions.</p>
+</details>
                 </div>
-
-                <footer class="chart-foot">
-                    <p class="chart-key">Dots: small areas. Line: median by home value; shading: middle half of areas. Bills before discounts.</p>
-                    <p>Sources: Valuation Office (Council Tax stock of properties, 2026); MHCLG (Council Tax levels 2026-27, Table 9); HM Land Registry (Price Paid Data, UK House Price Index); ONS (postcode lookup).</p>
-                    <p class="chart-actions">
-                        <a href="project/data/msoa.csv" download>Data (CSV)</a>
-                        <a href="project/charts/01-staircase.vl.json">Chart specification</a>
-                        <button type="button" data-save="chart-1">Save image</button>
-                    </p>
-                    <details class="chart-notes">
-                        <summary>Notes and method</summary>
-                        <p>Bills: each council’s <span data-stat="sources.levels.year">2026-27</span> Band D (MHCLG) times the statutory band ratios (Local Government Finance Act 1992), averaged over the area’s homes by band (Valuation Office), before discounts and council tax support. Values: median prices of standard sales, <span data-stat="sales_window.0" data-format="month">January 2024</span> to <span data-stat="sales_window.1" data-format="month">July 2026</span>, brought to <span data-stat="price_month" data-format="month">August 2026</span> prices by council and property type (HM Land Registry), weighted by the area’s mix of types. Line: median across 40 groups of areas with equal numbers of homes; shading: the middle half.</p>                    </details>
-                </footer>
-            </figure>
-        </section>
-
-        <!-- Figure 3: hexagon map, switching between two ways of measuring the burden -->
-        <section aria-label="Figure 3">
-            <figure class="chart wide" id="figure-3" aria-labelledby="title-3">
-                <div class="chart-head">
-                    <p class="chart-number">Figure 3</p>
+            </div>
+            <div class="movie-beat" data-beat="claim" data-alt="The regional map, dimmed while the claim is read.">
+                <aside aria-label="Claim tested in figure 2" class="claim">
+<blockquote cite="https://www.mpamag.com/uk/news/general/council-tax-by-town-full-2026-rankings-vs-house-value/583878"><p>“roughly 15 times larger”</p></blockquote>
+<p class="who"><a href="https://www.mpamag.com/uk/news/general/council-tax-by-town-full-2026-rankings-vs-house-value/583878">Mortgage Introducer, 2026</a><br/>Tested in <a href="#figure-2">figure 2</a></p>
+</aside>
+            </div>
+            <div class="movie-beat" data-beat="councils" data-alt="Map of England’s 296 councils coloured by the average bill as a share of average home value." id="figure-2">
+                <div class="beat-card">
+                    <p class="chart-number">Figure 2</p>
                     <h3 class="chart-title draft" id="title-3">[Headline]</h3>
                     <p class="chart-subtitle">Bill as % of home value, by council, <span data-stat="sources.levels.year">2026-27</span></p>
+                    <table class="facts">
+<caption>Highest and lowest, actual bills</caption>
+<tr><th scope="row"><span data-stat="facts.fig3.high_mix_name">Blackpool</span></th><td><span data-format="pct2" data-stat="facts.fig3.high_mix_rate">–</span></td></tr>
+<tr><th scope="row"><span data-stat="facts.fig3.low_mix_name">Westminster</span></th><td><span data-format="pct2" data-stat="facts.fig3.low_mix_rate">–</span></td></tr>
+<tr><th scope="row">Highest ÷ lowest</th><td><span data-format="times" data-stat="facts.fig3.gap_mix">–</span></td></tr>
+</table>
                 </div>
-                <div class="controls">
-                    <div class="segmented" role="group" aria-label="Measure" data-chart="chart-3" data-signal="method">
-                        <button type="button" data-value="mix" aria-pressed="true">Actual bills</button>
-                        <button type="button" data-value="press" aria-pressed="false">Band D ÷ price</button>
-                    </div>
-                    <div class="segmented" role="group" aria-label="View" data-chart="chart-3" data-signal="shape">
-                        <button type="button" data-value="hex" aria-pressed="true">Hexagons</button>
-                        <button type="button" data-value="map" aria-pressed="false">Map</button>
-                    </div>
-                    <label class="field">
-                        <span class="visually-hidden">Find your council</span>
-                        <input type="search" list="council-list" placeholder="Find your council" autocomplete="off" data-council-search data-chart="chart-3 chart-6">
-                    </label>
-                    <button type="button" class="locate" data-locate>Use my location</button>
+            </div>
+            <div class="movie-beat" data-beat="burnley" data-span="1.3" data-alt="The map flies to Burnley, in Lancashire.">
+                <div class="beat-card">
+                    <table class="facts">
+<caption>Burnley</caption>
+<tr><th scope="row">Actual bills</th><td><span data-format="pct2" data-stat="facts.pair.a_rate">–</span></td></tr>
+<tr><th scope="row">Band D ÷ price</th><td><span data-format="pct2" data-stat="facts.pair.a_rate_press">–</span></td></tr>
+</table>
                 </div>
-                <p class="locate-note">Your location stays in your browser: it is not stored or sent anywhere.</p>
-                <p class="chart-readout" data-gap-readout aria-live="polite"></p>
-                <div class="chart-body" id="chart-3" data-spec="project/charts/03-map-rates.vl.json" data-height="640 420" data-fit="screen"
-                    role="img" aria-label="Map of English councils, as equal hexagons or real boundaries, shaded by council tax as a share of home value."></div>
-                <p class="council-readout" data-readout="rate" aria-live="polite" hidden></p>
-                <footer class="chart-foot">
+            </div>
+            <div class="movie-beat" data-beat="westminster" data-span="1.4" data-alt="The map flies to Westminster, in central London.">
+                <div class="beat-card">
+                    <table class="facts">
+<caption>Westminster</caption>
+<tr><th scope="row">Actual bills</th><td><span data-format="pct2" data-stat="facts.pair.b_rate">–</span></td></tr>
+<tr><th scope="row">Band D ÷ price</th><td><span data-format="pct2" data-stat="facts.pair.b_rate_press">–</span></td></tr>
+</table>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="press" data-span="1.2" data-alt="Map of councils coloured by the Band D bill divided by the average house price, with Burnley and Westminster outlined.">
+                <div class="beat-card">
+                    <table class="facts">
+<caption>Burnley ÷ Westminster</caption>
+<tr><th scope="row">Actual bills</th><td><span data-format="times" data-stat="facts.pair.gap_mix">–</span></td></tr>
+<tr><th scope="row">Band D ÷ price</th><td><span data-format="times" data-stat="facts.pair.gap_press">–</span></td></tr>
+<tr><th scope="row">Mortgage Introducer’s figure</th><td>roughly 15×</td></tr></table>
                     <p class="chart-key">Actual bills: each council’s average bill, across its mix of bands, ÷ its average home value. Band D ÷ price: the Band D bill ÷ the average house price, the measure Mortgage Introducer used.</p>
-                    <p>Sources: as figure 2. Hexagon layout: Open Innovations. Boundaries: ONS, December 2024.</p>
-                    <p class="chart-actions">
-                        <a href="project/data/councils.csv" download>Data (CSV)</a>
-                        <a href="project/charts/03-map-rates.vl.json">Chart specification</a>
-                        <button type="button" data-save="chart-3">Save image</button>
-                    </p>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="yours" data-alt="Map of England’s councils: choose a council to fly to it.">
+                <div class="beat-card">
+                    <label class="field" for="movie-council">Find your council</label>
+                    <div class="field-row">
+                        <input id="movie-council" type="search" list="council-list" autocomplete="off" data-movie-council placeholder="Council name">
+                        <button type="button" class="locate" data-movie-locate hidden>Use my location</button>
+                    </div>
+                    <p class="locate-note movie-locate-note">Your location stays in your browser: it is not stored or sent anywhere.</p>
+                    <div class="movie-result" aria-live="polite"></div>
+                    <p class="chart-source">Sources: Valuation Office (Council Tax stock of properties, 2026); MHCLG (Council Tax levels 2026-27, Table 9); HM Land Registry (Price Paid Data, UK House Price Index); ONS (postcode lookup).</p>
+                    <p>Boundaries: ONS, December 2024.</p>
+                    <p class="chart-actions"><a href="project/data/councils.csv">Data (CSV)</a> <a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/project/js/movie.js">Code</a> <button type="button" data-movie-save>Save this frame</button></p>
                     <details class="chart-notes">
-                        <summary>Notes and method</summary>
-                        <p class="draft">[Notes: why the two measures differ]</p>
-                    </details>
-                </footer>
-            </figure>
+<summary>Notes and method</summary>
+<p class="draft">[Notes: why the two measures differ]</p>
+</details>
+                </div>
+            </div>
+            <div class="movie-beat" id="figure-3" data-beat="areas" data-alt="England’s 6,856 small areas as points, coloured by the bill as a share of home value.">
+                <div class="beat-card">
+                    <p class="chart-number">Figure 3</p>
+                    <h3 class="chart-title" id="title-1">In the cheapest areas, council tax stands at <span data-format="pct2" data-stat="facts.fig1.cheap_rate">1.49%</span> of home value a year. In the most expensive, it is just <span data-format="pct2" data-stat="facts.fig1.dear_rate">0.25%</span>.</h3>
+                    <p class="chart-subtitle">Bill as % of home value, <span data-format="int" data-stat="england.msoas">6,856</span> small areas, 2026-27; log scales</p>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="stairs" data-span="2.2" data-alt="The small areas as a scatter: average home value against the bill as a share of value, both on log scales, with the median line and the middle half of areas shaded.">
+                <div class="beat-card">
+                    <p>Each point represents one of 6,856 small areas. The line runs along the median. Thus, the more expensive the area, the smaller the share of the value that property owners must pay.</p>
+                    <p class="chart-key">Dots: small areas. Line: median by home value; shading: middle half of areas. Bills before discounts.</p>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="pair" data-alt="The same scatter with Burnley’s and Westminster’s small areas lit.">
+                <div class="beat-card">
+                    <p>In Burnley, the property tax for an average home valued at <span data-format="gbp100" data-stat="facts.pair.a_value">£158,300</span> is <span data-format="gbp" data-stat="facts.pair.a_bill">£1,955</span> per year, which is <span data-format="pct2" data-stat="facts.pair.a_rate">1.23%</span> of its value. In Westminster, the average home is valued at <span data-format="gbp100" data-stat="facts.pair.b_value">£948,400</span> and pays <span data-format="gbp" data-stat="facts.pair.b_bill">£1,399</span> per year: <span data-format="pct2" data-stat="facts.pair.b_rate">0.15%</span>, or less than one-eighth of the rate in Burnley.</p>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="collapse" data-alt="The same chart with every small area folded into its council's point: most of the staircase remains, so most of the gap lies between councils.">
+                <div class="beat-card">
+                    <p class="draft">[Your note on councils and bands]</p>
+                    <table class="facts">
+                        <caption>A home worth twice as much has a bill</caption>
+                        <tbody>
+                            <tr><th scope="row">in the same council</th><td><span data-stat="facts.places.more_within" data-format="pct0">33%</span> higher</td></tr>
+                            <tr><th scope="row">in a council of dearer homes</th><td><span data-stat="facts.places.more_between" data-format="pct0">13%</span> higher</td></tr>
+                            <tr><th scope="row">across all small areas</th><td><span data-stat="facts.places.more_all" data-format="pct0">18%</span> higher</td></tr>
+                            <tr><th scope="row">if bills followed value</th><td>100% higher</td></tr>
+                        </tbody>
+                    </table>
+                    <table class="facts">
+                        <caption>Band D, 2026-27</caption>
+                        <tbody>
+                            <tr><th scope="row">Burnley</th><td><span data-stat="facts.places.a_band_d" data-format="gbp">£2,549</span></td></tr>
+                            <tr><th scope="row">Westminster</th><td><span data-stat="facts.places.b_band_d" data-format="gbp">£1,050</span></td></tr>
+                            <tr><th scope="row">Variation in bill ÷ value lying between councils</th><td><span data-stat="facts.places.share_between" data-format="pct0">84%</span></td></tr>
+                        </tbody>
+                    </table>
+                    <p class="chart-key">Weighted by homes. Within a council: areas compared with others in the same council. Between councils: each council’s average bill against its average home value.</p>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="flat" data-alt="The same scatter with two flat-rate lines: the rate that raises today’s total, and the Fairer Share proposal.">
+                <div class="beat-card">
+                    <p>A flat rate of <span data-format="pct2" data-stat="england.revenue_neutral_rate">0.64%</span> of the current value would yield the same total as today. The 0.48% rate proposed by “Fairer Share” would raise three-quarters of that amount.</p>
+                    <p class="chart-source">Sources: Valuation Office (Council Tax stock of properties, 2026); MHCLG (Council Tax levels 2026-27, Table 9); HM Land Registry (Price Paid Data, UK House Price Index); ONS (postcode lookup).</p>
+                    <p class="chart-actions"><a href="project/data/msoa.csv">Data (CSV)</a> <a href="project/data/msoa_bins.csv">Median line (CSV)</a> <a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/project/js/movie.js">Code</a> <button type="button" data-movie-save>Save this frame</button></p>
+                    <details class="chart-notes">
+<summary>Notes and method</summary>
+<p>Bills: each council’s <span data-stat="sources.levels.year">2026-27</span> Band D (MHCLG) times the statutory band ratios (Local Government Finance Act 1992), averaged over the area’s homes by band (Valuation Office), before discounts and council tax support. Values: median prices of standard sales, <span data-format="month" data-stat="sales_window.0">January 2024</span> to <span data-format="month" data-stat="sales_window.1">July 2026</span>, brought to <span data-format="month" data-stat="price_month">August 2026</span> prices by council and property type (HM Land Registry), weighted by the area’s mix of types. Line: median across 40 groups of areas with equal numbers of homes; shading: the middle half.</p> </details>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="model" data-alt="Models of Ridge Row in Burnley and Eaton Square in Westminster, side by side at the same scale, built from OpenStreetMap outlines and Environment Agency LiDAR heights; the buildings facing each street are lit.">
+                <div class="beat-card">
+                    <p class="draft">[Your note on the two models]</p>
+                    <p class="chart-key">Models: every building within about 140 m of each street, at one scale; lit, the buildings facing the street. Outlines © OpenStreetMap contributors (ODbL). Heights: Environment Agency LiDAR Composite, 1 m (Open Government Licence). <span data-model-sources></span></p>
+                    <p class="chart-actions"><a href="project/data/streets.json">Data (JSON)</a> <a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/pipeline/streets.py">Code</a> <button type="button" data-movie-save>Save this frame</button></p>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="street-burnley" data-alt="Photograph of Ridge Row, Burnley: a terrace of stone houses.">
+                <div class="beat-card">
+                    <p class="place">Burnley<span>Ridge Row</span><span class="mini"><span data-format="gbp100" data-stat="facts.pair.a_value">–</span> home, <span data-format="gbp" data-stat="facts.pair.a_bill">–</span> a year, <span data-format="pct2" data-stat="facts.pair.a_rate">–</span></span><span class="place-flat">At one rate for all England, <span data-stat="england.revenue_neutral_rate" data-format="pct2">0.64%</span> of value: <b data-flat-bill="E07000117">–</b> a year</span></p>
+                </div>
+            </div>
+            <div class="movie-beat" data-beat="street-westminster" data-alt="Photograph of Eaton Square, Westminster: a white stucco terrace.">
+                <div class="beat-card">
+                    <p class="place">Westminster<span>Eaton Square</span><span class="mini"><span data-format="gbp100" data-stat="facts.pair.b_value">–</span> home, <span data-format="gbp" data-stat="facts.pair.b_bill">–</span> a year, <span data-format="pct2" data-stat="facts.pair.b_rate">–</span></span><span class="place-flat">At one rate for all England, <span data-stat="england.revenue_neutral_rate" data-format="pct2">0.64%</span> of value: <b data-flat-bill="E09000033">–</b> a year</span></p>
+                    <p class="credit">Photos: <a href="https://www.geograph.org.uk/photo/553489">Dr Neil Clifton</a> and <a href="https://www.geograph.org.uk/photo/4751908">Stephen Richards</a>, via Geograph, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></p>
+                </div>
+            </div>
+
+            <div class="movie-beat movie-outro" data-beat="outro" aria-hidden="true" data-alt="">
+                <div class="beat-card"></div>
+            </div>
+            </div>
         </section>
 
+
+
+
+
         <!-- Figure 4: the 2028 surcharge, and where the homes it reaches are sold -->
-        <section aria-label="Figure 4">
-            <figure class="chart wide" id="figure-4" aria-labelledby="title-4">
+        <section class="act" aria-label="Figure 4">
+            <aside class="claim" aria-label="Claim tested in figure 4">
+                <blockquote cite="https://www.gov.uk/government/consultations/high-value-council-tax-surcharge/outcome/high-value-council-tax-surcharge-summary-of-responses-and-government-response"><p>“designed to address the largest inequalities”</p></blockquote>
+                <p class="who"><a href="https://www.gov.uk/government/consultations/high-value-council-tax-surcharge/outcome/high-value-council-tax-surcharge-summary-of-responses-and-government-response">HM Treasury, 2026</a><br>Tested in <a href="#figure-4">figure 4</a></p>
+            </aside>
+            <div class="act-scroll">
+            <div class="act-stage">
+                <figure class="chart wide" id="figure-4" aria-labelledby="title-4">
                 <div class="chart-head">
                     <p class="chart-number">Figure 4</p>
                     <h3 class="chart-title draft" id="title-4">[Headline]</h3>
@@ -351,7 +472,28 @@
                             role="img" aria-label="Bar chart of home sales at two million pounds or more: the twelve councils with the most, the chosen council, and all other councils together."></div>
                     </div>
                 </div>
-                <footer class="chart-foot">
+
+            </figure>
+            </div>
+            <div class="act-script">
+                <div class="act-step" data-set="chart-4a:surcharge=0" data-select="council=E09000033;compare=E07000117">
+                    <div class="beat-card">
+                        <table class="facts"><caption>A Band H home in Westminster, council tax only</caption><tbody><tr><th scope="row">Band H bill, 2026-27</th><td><span data-stat="facts.fig4.band_h" data-format="gbp">–</span></td></tr><tr><th scope="row">Share of a £2m home’s value</th><td><span data-stat="facts.fig4.rate_2m_now" data-format="pct2">–</span></td></tr><tr><th scope="row">Share of a £10m home’s value</th><td><span data-stat="facts.fig4.rate_10m_now" data-format="pct2">–</span></td></tr><tr><th scope="row">Burnley’s average home</th><td><span data-stat="facts.fig4.compare_rate" data-format="pct2">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step" data-set="chart-4a:surcharge=1">
+                    <div class="beat-card">
+                        <table class="facts"><caption>With the 2028 surcharge</caption><tbody><tr><th scope="row">Surcharge on a £2m home</th><td><span data-stat="facts.fig4.charge_2m" data-format="gbp">–</span></td></tr><tr><th scope="row">Surcharge from £5m</th><td><span data-stat="facts.fig4.charge_5m" data-format="gbp">–</span></td></tr><tr><th scope="row">Share of a £2m home’s value</th><td><span data-stat="facts.fig4.rate_2m_with" data-format="pct2">–</span></td></tr><tr><th scope="row">Share of a £10m home’s value</th><td><span data-stat="facts.fig4.rate_10m_with" data-format="pct2">–</span></td></tr><tr><th scope="row">Burnley’s average home ÷ a £10m home</th><td><span data-stat="facts.fig4.compare_vs_top" data-format="times">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step" data-set="chart-4b:council=E09000033">
+                    <div class="beat-card">
+                        <table class="facts"><caption>Sales at £2 million or more, January 2024 onwards</caption><tbody><tr><th scope="row">England</th><td><span data-stat="facts.fig4.sales_2m" data-format="int">–</span></td></tr><tr><th scope="row">Share of all sales in England</th><td><span data-stat="facts.fig4.share_of_sales" data-format="pct1">–</span></td></tr><tr><th scope="row">In London</th><td><span data-stat="facts.fig4.london_share" data-format="pct0">–</span></td></tr><tr><th scope="row">Westminster</th><td><span data-stat="facts.fig4.top_sales" data-format="int">–</span></td></tr><tr><th scope="row">Westminster’s share</th><td><span data-stat="facts.fig4.top_share" data-format="pct0">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step act-last">
+                    <div class="beat-card">
+                        <footer class="chart-foot">
                     <p class="chart-key">Sales: homes only, including purchases by companies; the last row adds up all other councils, so the rows cover every such sale in England.</p>
                     <p>Sources: HM Treasury (High Value Council Tax Surcharge, 28 October 2026); MHCLG (Table 9); HM Land Registry (Price Paid Data).</p>
                     <p class="chart-actions">
@@ -362,12 +504,21 @@
                         <button type="button" data-save="chart-4b">Save sales chart</button>
                     </p>
                 </footer>
-            </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
         </section>
 
         <!-- Figure 5: the £100 energy payment by band against fuel poverty -->
-        <section aria-label="Figure 5">
-            <figure class="chart wide" id="figure-5" aria-labelledby="title-5">
+        <section class="act" aria-label="Figure 5">
+            <aside class="claim" aria-label="Claim tested in figure 5">
+                <blockquote cite="https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills"><p>“an estimated 83% of fuel stressed households”</p></blockquote>
+                <p class="who"><a href="https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills">Department for Energy Security and Net Zero, 2026</a><br>Tested in <a href="#figure-5">figure 5</a></p>
+            </aside>
+            <div class="act-scroll">
+            <div class="act-stage">
+                <figure class="chart wide" id="figure-5" aria-labelledby="title-5">
                 <div class="chart-head">
                     <p class="chart-number">Figure 5</p>
                     <h3 class="chart-title draft" id="title-5">[Headline]</h3>
@@ -390,7 +541,28 @@
                 </div>
                 <div class="chart-body" id="chart-5" data-spec="project/charts/05-energy-payment.vl.json" data-height="440 340"
                     role="img" aria-label="Scatter plot of councils: share of homes in Bands A to D against the fuel poverty rate."></div>
-                <footer class="chart-foot">
+
+            </figure>
+            </div>
+            <div class="act-script">
+                <div class="act-step" data-select="region=North East">
+                    <div class="beat-card">
+                        <table class="facts"><caption>England</caption><tbody><tr><th scope="row">Homes in Bands A–D</th><td><span data-stat="facts.fig5.share_ad" data-format="pct0">–</span></td></tr><tr><th scope="row">Households in fuel poverty</th><td><span data-stat="facts.fig5.fuel_poor" data-format="millions2">–</span></td></tr><tr><th scope="row">Share of households</th><td><span data-stat="facts.fig5.fp_rate" data-format="pct1">–</span></td></tr><tr><th scope="row">Fuel-poor households in Bands A–D, the department’s figure</th><td>83%</td></tr><tr><th scope="row">Fuel-poor households in Bands A–D, this estimate</th><td><span data-stat="facts.fig5.inside_share_est" data-format="pct0">–</span></td></tr><tr><th scope="row">Lowest and highest estimate</th><td><span data-stat="facts.fig5.inside_share_min" data-format="pct0">–</span> to <span data-stat="facts.fig5.inside_share_max" data-format="pct1">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step" data-select="region=London">
+                    <div class="beat-card">
+                        <table class="facts"><caption><span data-stat="facts.fig5.lab1_name">–</span></caption><tbody><tr><th scope="row">Homes in Bands A–D</th><td><span data-stat="facts.fig5.lab1_share_ad" data-format="pct0">–</span></td></tr><tr><th scope="row">Households in fuel poverty</th><td><span data-stat="facts.fig5.lab1_fp_rate" data-format="pct1">–</span></td></tr><tr><th scope="row">Fuel-poor households the payment misses (outside Bands A–D), estimate</th><td><span data-stat="facts.fig5.lab1_miss_est" data-format="pct0">–</span></td></tr><tr><th scope="row">Lowest and highest estimate</th><td><span data-stat="facts.fig5.lab1_miss_min" data-format="pct0">–</span> to <span data-stat="facts.fig5.lab1_miss_max" data-format="pct0">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step" data-select="region=South East">
+                    <div class="beat-card">
+                        <table class="facts"><caption>Most fuel-poor households outside Bands A–D, estimate</caption><tbody><tr><th scope="row"><span data-stat="facts.fig5.top1_name">–</span></th><td><span data-stat="facts.fig5.top1_outside" data-format="int">–</span> (<span data-stat="facts.fig5.top1_share" data-format="pct0">–</span>)</td></tr><tr><th scope="row"><span data-stat="facts.fig5.top2_name">–</span></th><td><span data-stat="facts.fig5.top2_outside" data-format="int">–</span> (<span data-stat="facts.fig5.top2_share" data-format="pct0">–</span>)</td></tr><tr><th scope="row"><span data-stat="facts.fig5.top3_name">–</span></th><td><span data-stat="facts.fig5.top3_outside" data-format="int">–</span> (<span data-stat="facts.fig5.top3_share" data-format="pct0">–</span>)</td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step act-last">
+                    <div class="beat-card">
+                        <footer class="chart-foot">
                     <p class="chart-key">Circles sized by fuel-poor households; dashed lines: England. Labelled: in each quarter of the chart, the council furthest into it on both measures, among councils with at least 1,000 fuel-poor households, with the estimated share of its fuel-poor households outside Bands A–D (“missed”).</p>
                     <p>Sources: DESNZ (Sub-regional fuel poverty, 2026, 2024 data; Household Energy Payment, 28 October 2026); Valuation Office (Council Tax stock of properties, 2026).</p>
                     <p class="chart-actions">
@@ -403,12 +575,21 @@
                         <p class="draft">[Notes: how fuel-poor households outside Bands A–D are estimated, range around that estimate]</p>
                     </details>
                 </footer>
-            </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
         </section>
 
         <!-- Figure 6: what a flat tax on current values would do, at a rate the reader picks -->
-        <section aria-label="Figure 6">
-            <figure class="chart wide" id="figure-6" aria-labelledby="title-6">
+        <section class="act" aria-label="Figure 6">
+            <aside class="claim" aria-label="Claim tested in figure 6">
+                <blockquote cite="https://www.lbc.co.uk/article/mansion-tax-broken-property-tax-system-budget-opinion-5HjdkRL_2/"><p>“77% of households would pay less”</p></blockquote>
+                <p class="who"><a href="https://www.lbc.co.uk/article/mansion-tax-broken-property-tax-system-budget-opinion-5HjdkRL_2/">Fairer Share, 2026</a><br>Tested in <a href="#figure-6">figure 6</a></p>
+            </aside>
+            <div class="act-scroll">
+            <div class="act-stage">
+                <figure class="chart wide" id="figure-6" aria-labelledby="title-6">
                 <div class="chart-head">
                     <p class="chart-number">Figure 6</p>
                     <h3 class="chart-title draft" id="title-6">[Headline]</h3>
@@ -443,7 +624,7 @@
                 <div class="chart-pair">
                     <div>
                         <p class="panel-title">By council</p>
-                        <div class="chart-body" id="chart-6" data-spec="project/charts/06-flat-tax.vl.json" data-height="640 420" data-fit="screen"
+                        <div class="chart-body" id="chart-6" data-spec="project/charts/06-flat-tax.vl.json" data-height="640 420" data-fit="stage"
                             role="img" aria-label="Hexagon map of English councils shaded by the share of homes that would pay less under a flat tax on current value."></div>
                         <p class="council-readout" data-readout="flat" aria-live="polite" hidden></p>
                     </div>
@@ -453,9 +634,52 @@
                             role="img" aria-label="Dot chart: council tax as a share of household income for each fifth of areas ranked by income, today and under the chosen flat tax."></div>
                     </div>
                 </div>
-                <footer class="chart-foot">
+
+            </figure>
+            </div>
+            <div class="act-script">
+                <div class="act-step" data-slide="today" data-click="[data-value=&quot;national&quot;]">
+                    <div class="beat-card">
+                        <table class="facts"><caption>Bill as a share of household income, today</caption><tbody><tr><th scope="row">Poorest fifth of areas</th><td><span data-stat="facts.fig6.income1_burden_today" data-format="pct1">–</span></td></tr><tr><th scope="row">Richest fifth of areas</th><td><span data-stat="facts.fig6.income5_burden_today" data-format="pct1">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step" data-slide="1" data-click="[data-value=&quot;national&quot;]">
+                    <div class="beat-card">
+                        <table class="facts"><caption>A bill in proportion to value, raising today’s total</caption><tbody><tr><th scope="row">Rate</th><td><span data-stat="facts.fig6.neutral_rate" data-format="pct2">–</span></td></tr><tr><th scope="row">Homes in areas paying less</th><td><span data-stat="facts.fig6.neutral_less" data-format="pct0">–</span></td></tr><tr><th scope="row">Councils where most homes would pay more</th><td><span data-stat="facts.fig6.neutral_councils_more" data-format="int">–</span> of <span data-stat="facts.fig6.councils" data-format="int">–</span></td></tr><tr><th scope="row">Poorest fifth of areas, share of income</th><td><span data-stat="facts.fig6.income1_burden_neutral" data-format="pct1">–</span></td></tr><tr><th scope="row">Richest fifth of areas, share of income</th><td><span data-stat="facts.fig6.income5_burden_neutral" data-format="pct1">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step" data-slide="1" data-click="[data-value=&quot;national&quot;]">
+                    <div class="beat-card">
+                        <table class="facts facts-3">
+                            <caption>One rate for all of England: the average change in a home’s bill, a year</caption>
+                            <thead><tr><th scope="col">Region</th><th scope="col">Change</th><th scope="col">Homes in areas paying less</th></tr></thead>
+                            <tbody><tr><th scope="row">North East</th><td><span data-stat="facts.reform.change_north_east" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_north_east" data-format="pct0">–</span></td></tr><tr><th scope="row">Yorkshire and The Humber</th><td><span data-stat="facts.reform.change_yorkshire_and_the_humber" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_yorkshire_and_the_humber" data-format="pct0">–</span></td></tr><tr><th scope="row">North West</th><td><span data-stat="facts.reform.change_north_west" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_north_west" data-format="pct0">–</span></td></tr><tr><th scope="row">East Midlands</th><td><span data-stat="facts.reform.change_east_midlands" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_east_midlands" data-format="pct0">–</span></td></tr><tr><th scope="row">West Midlands</th><td><span data-stat="facts.reform.change_west_midlands" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_west_midlands" data-format="pct0">–</span></td></tr><tr><th scope="row">South West</th><td><span data-stat="facts.reform.change_south_west" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_south_west" data-format="pct0">–</span></td></tr><tr><th scope="row">East of England</th><td><span data-stat="facts.reform.change_east_of_england" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_east_of_england" data-format="pct0">–</span></td></tr><tr><th scope="row">South East</th><td><span data-stat="facts.reform.change_south_east" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_south_east" data-format="pct0">–</span></td></tr><tr><th scope="row">London</th><td><span data-stat="facts.reform.change_london" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.less_london" data-format="pct0">–</span></td></tr></tbody>
+                        </table>
+                        <table class="facts">
+                            <caption>Homes in areas whose average bill would rise</caption>
+                            <tbody>
+                                <tr><th scope="row">by more than £1,000 a year</th><td><span data-stat="facts.reform.rise_1000" data-format="pct0">–</span></td></tr>
+                                <tr><th scope="row">by more than £2,000 a year</th><td><span data-stat="facts.reform.rise_2000" data-format="pct0">–</span></td></tr>
+                            </tbody>
+                        </table>
+                        <p class="chart-key">Each area’s average home at 0.64% of its value, against its average bill today; weighted by homes. Before discounts and council tax support.</p>
+                    </div>
+                </div>
+                <div class="act-step" data-slide="1" data-click="[data-value=&quot;fairer&quot;]">
+                    <div class="beat-card">
+                        <table class="facts"><caption>Fairer Share’s 0.48%</caption><tbody><tr><th scope="row">Raises, share of today’s total</th><td><span data-stat="facts.fig6.fs_revenue" data-format="pct0">–</span></td></tr><tr><th scope="row">Fairer Share’s figure, which also replaces stamp duty</th><td>77% of households</td></tr><tr><th scope="row">This estimate, council tax alone: homes in areas paying less</th><td><span data-stat="facts.fig6.fs_less" data-format="pct0">–</span></td></tr><tr><th scope="row">Councils where most homes would pay more</th><td><span data-stat="facts.fig6.fs_councils_more" data-format="int">–</span></td></tr><tr><th scope="row">Poorest fifth of areas, share of income</th><td><span data-stat="facts.fig6.income1_burden_fs" data-format="pct1">–</span></td></tr><tr><th scope="row">Richest fifth of areas, share of income</th><td><span data-stat="facts.fig6.income5_burden_fs" data-format="pct1">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step" data-slide="1" data-click="[data-value=&quot;local&quot;]">
+                    <div class="beat-card">
+                        <table class="facts"><caption>Each council raising its own total</caption><tbody><tr><th scope="row">Homes in areas paying less</th><td><span data-stat="facts.fig6.local_less" data-format="pct0">–</span></td></tr><tr><th scope="row">Councils where most homes would pay more</th><td><span data-stat="facts.fig6.local_councils_more" data-format="int">–</span></td></tr></tbody></table>
+                    </div>
+                </div>
+                <div class="act-step act-last">
+                    <div class="beat-card">
+                        <footer class="chart-foot">
                     <p class="chart-key">Income groups: fifths of areas by mean equivalised household income before housing costs, each holding a fifth of homes. Share of income: average bill ÷ average net household income. Bills before discounts and support. Slider: the bill for a home worth twice as much, as a multiple, with the total raised unchanged. Marks: today’s slope; the slope at which the bill takes the same share of income in the poorest and richest fifths of areas; a bill in proportion to value. Fairer Share: 0.48% of value.</p>
-                    <p>Sources: as figures 2 and 3; ONS (Income estimates for small areas, <span data-stat="sources.income.year">financial year ending 2023</span>).</p>
+                    <p>Sources: as figures 1 and 3; ONS (Income estimates for small areas, <span data-stat="sources.income.year">financial year ending 2023</span>).</p>
                     <p class="chart-actions">
                         <a href="project/data/msoa.csv" download>Data (CSV)</a>
                         <a href="project/charts/06-flat-tax.vl.json">Map specification</a>
@@ -468,10 +692,26 @@
                         <p class="draft">[Notes: area averages, grants, what simulator leaves out]</p>
                     </details>
                 </footer>
-            </figure>
+                    </div>
+                </div>
+            </div>
+        </div>
         </section>
 
-        <section id="data" aria-labelledby="data-title">
+        <section id="conclusions" aria-labelledby="conclusions-title" data-cap="200" data-cap-label="Conclusions">
+            <h2 id="conclusions-title">Conclusions</h2>
+            <div class="options-wrap wide" role="region" aria-label="The options side by side" tabindex="0">
+                <table class="facts options">
+                    <caption>The options side by side</caption>
+                    <thead><tr><th scope="col">Bills set</th><th scope="col">Homes in areas paying less</th><th scope="col">Councils where most homes pay more</th><th scope="col">Bill ÷ income, poorest fifth of areas</th><th scope="col">Bill ÷ income, richest fifth of areas</th><th scope="col">London, change a home</th><th scope="col">North East, change a home</th></tr></thead>
+                    <tbody><tr><th scope="row">Today</th><td>–</td><td>–</td><td><span data-stat="facts.reform.today_poorest" data-format="pct1">–</span></td><td><span data-stat="facts.reform.today_richest" data-format="pct1">–</span></td><td>£0</td><td>£0</td></tr><tr><th scope="row">In proportion to value, each council raising its own total</th><td><span data-stat="facts.fig6.local_less" data-format="pct0">–</span></td><td><span data-stat="facts.fig6.local_councils_more" data-format="int">–</span></td><td><span data-stat="facts.reform.local_poorest" data-format="pct1">–</span></td><td><span data-stat="facts.reform.local_richest" data-format="pct1">–</span></td><td><span data-stat="facts.reform.local_london" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.local_north_east" data-format="gbpsigned">–</span></td></tr><tr><th scope="row">In proportion to value, one rate for all England, 0.64%</th><td><span data-stat="facts.fig6.neutral_less" data-format="pct0">–</span></td><td><span data-stat="facts.fig6.neutral_councils_more" data-format="int">–</span></td><td><span data-stat="facts.reform.national_poorest" data-format="pct1">–</span></td><td><span data-stat="facts.reform.national_richest" data-format="pct1">–</span></td><td><span data-stat="facts.reform.national_london" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.national_north_east" data-format="gbpsigned">–</span></td></tr><tr><th scope="row">Fairer Share, 0.48%</th><td><span data-stat="facts.fig6.fs_less" data-format="pct0">–</span></td><td><span data-stat="facts.fig6.fs_councils_more" data-format="int">–</span></td><td><span data-stat="facts.reform.fairer_poorest" data-format="pct1">–</span></td><td><span data-stat="facts.reform.fairer_richest" data-format="pct1">–</span></td><td><span data-stat="facts.reform.fairer_london" data-format="gbpsigned">–</span></td><td><span data-stat="facts.reform.fairer_north_east" data-format="gbpsigned">–</span></td></tr></tbody>
+                </table>
+            </div>
+            <p class="chart-key">From figure 6. Each area’s average home; weighted by homes; before discounts and council tax support. Fairer Share’s rate raises <span data-stat="facts.fig6.fs_revenue" data-format="pct0">75%</span> of today’s total; the other options raise all of it.</p>
+            <p class="draft">[Conclusions]</p>
+        </section>
+
+        <section id="data" aria-labelledby="data-title" data-cap="200" data-cap-label="Data">
             <h2 id="data-title">Data</h2>
             <p class="draft">[Data]</p>
 
@@ -489,16 +729,16 @@
                             <tr><td><a href="https://www.gov.uk/government/collections/uk-house-price-index-reports">UK House Price Index</a></td><td>HM Land Registry, ONS</td><td>Bringing sales to one month; regional prices</td><td>OGL v3.0</td></tr>
                             <tr><td><a href="https://geoportal.statistics.gov.uk/">Postcode to OA, LSOA, MSOA and LAD lookup</a></td><td>ONS</td><td>Placing sales in small areas</td><td>OGL v3.0; OS and Royal Mail rights</td></tr>
                             <tr><td><a href="https://www.gov.uk/government/collections/fuel-poverty-sub-regional-statistics">Sub-regional fuel poverty</a></td><td>DESNZ</td><td>Fuel poverty by council and small area</td><td>OGL v3.0</td></tr>
+<tr><td><a href="https://www.data.gov.uk/dataset/2df7f028-d232-46b2-ad29-86efc5aed8b0/middle-layer-super-output-areas-december-2021-ew-population-weighted-centroids-v2">MSOA (December 2021) population-weighted centroids</a></td><td>ONS</td><td>Where each small area sits in the film</td><td>OGL v3.0; OS rights</td></tr>
+<tr><td><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></td><td>OpenStreetMap contributors</td><td>Building outlines and roads of the two street models</td><td>ODbL 1.0</td></tr>
+<tr><td><a href="https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178">LIDAR Composite DSM and DTM, 1 m</a></td><td>Environment Agency</td><td>Building heights in the two street models</td><td>OGL v3.0</td></tr>
                             <tr><td><a href="https://github.com/odileeds/hexmaps">Hexmaps: local authority districts 2025</a></td><td>Open Innovations</td><td>Hexagon map layout</td><td>MIT</td></tr>
                             <tr><td><a href="https://geoportal.statistics.gov.uk/">Local authority district boundaries</a> (December 2024), generalised</td><td>ONS, via Open Innovations</td><td>Real map in figure 3</td><td>OGL v3.0; OS rights</td></tr>
                             <tr><td><a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/smallareaincomeestimatesformiddlelayersuperoutputareasenglandandwales">Income estimates for small areas</a> (<span data-stat="sources.income.year">financial year ending 2023</span>)</td><td>ONS</td><td>Income groups in figure 6</td><td>OGL v3.0</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p>Built files: <a href="project/data/msoa.csv" download>msoa.csv</a> · <a href="project/data/councils.csv" download>councils.csv</a> ·
-                    <a href="project/data/regions.csv" download>regions.csv</a> · <a href="project/data/summary.json">summary.json</a> ·
-                    <a href="project/geo/hex-lad-2025.geojson">hex-lad-2025.geojson</a> ·
-                    <a href="project/geo/lad-2025-map.geojson">lad-2025-map.geojson</a></p>
+                <p>Built files: <a href="project/data/msoa.csv" download>msoa.csv</a>, <a href="project/data/councils.csv" download>councils.csv</a>, <a href="project/data/regions.csv" download>regions.csv</a>, <a href="project/data/summary.json">summary.json</a>, <a href="project/geo/hex-lad-2025.geojson">hex-lad-2025.geojson</a>, <a href="project/geo/lad-2025-map.geojson">lad-2025-map.geojson</a></p>
                 <pre><code>git clone https://github.com/jakobbilan/jakobbilan.github.io
 cd jakobbilan.github.io
 pip install -r requirements.txt
@@ -506,21 +746,22 @@ python -m pipeline.build</code></pre>
             </details>
         </section>
 
-        <section id="tools" aria-labelledby="tools-title">
+        <section id="tools" aria-labelledby="tools-title" data-cap="200" data-cap-label="Tools">
             <h2 id="tools-title">Tools</h2>
             <p class="draft">[Tools]</p>
         </section>
 
-        <section id="conclusions" aria-labelledby="conclusions-title">
-            <h2 id="conclusions-title">Conclusions</h2>
-            <p class="draft">[Conclusions]</p>
-        </section>
 
+
+        <section id="ai-use" aria-labelledby="ai-use-title">
+            <h2 id="ai-use-title">Use of AI</h2>
+            <p class="draft">[AI-use statement, as the PP434 policy requires]</p>
+        </section>
         <footer class="page-foot">
             <p>Contains HM Land Registry data © Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>
             <p>Contains Valuation Office, MHCLG, DESNZ and ONS data © Crown copyright and database right 2026, licensed under the Open Government Licence v3.0.
                 Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026.</p>
-            <p>Hexagon layout © Open Innovations (MIT licence). Council boundaries: Office for National Statistics. Charts drawn with Vega-Lite (BSD-3-Clause). Typeface Inter (SIL Open Font Licence).</p>
+            <p>Hexagon layout © Open Innovations (MIT licence). Council boundaries: Office for National Statistics. Charts drawn with Vega-Lite (BSD-3-Clause). Typefaces Charis SIL and Fira Sans (SIL Open Font Licence).</p>
         </footer>
 
         <datalist id="council-list"></datalist>

@@ -24,6 +24,60 @@
     let summary = null;
     let councils = [];
 
+    // read by scenes.js, which moves the opening photographs and draws figure 2 as the reader scrolls
+    window.ProjectCharts = {
+        views: views,
+        setSignal: function (id, name, value) { return setSignal(id, name, value, false); },
+        summary: function () { return summary; },
+        refit: function () { refit(); },
+        toNationalGrid: function (lat, lon) { return toNationalGrid(lat, lon); }
+    };
+
+    // Vega, Vega-Lite and vega-embed load after the first view has painted, and in time for the first chart
+    const VEGA = ["project/vendor/vega-5.33.1.min.js", "project/vendor/vega-lite-5.23.0.min.js", "project/vendor/vega-embed-6.29.0.min.js"];
+    let vegaLoading = null;
+
+    function loadVega() {
+        if (window.vegaEmbed) return Promise.resolve();
+        if (!vegaLoading) {
+            vegaLoading = VEGA.reduce(function (chain, src) {
+                return chain.then(function () {
+                    return new Promise(function (resolve, reject) {
+                        const script = document.createElement("script");
+                        script.src = src;
+                        script.onload = resolve;
+                        script.onerror = function () { reject(new Error("could not load " + src)); };
+                        document.head.appendChild(script);
+                    });
+                });
+            }, Promise.resolve());
+        }
+        return vegaLoading;
+    }
+
+    // Figures 4 to 6 sit on the film's night stage: the same charts, with each colour of the day palette
+    // swapped for its night counterpart (strong colours brighter, quiet ones darker, halos the stage's own colour)
+    const NIGHT = {
+        "#16191d": "#e9eef6", "#5b636d": "#a9b6c9", "#5b6068": "#a9b6c9", "#9aa3ad": "#7f8ca2", "#c9cdd2": "#46546b",
+        "#e6e8eb": "#22304a", "#eef0f2": "#26344b", "#ffffff": "#0b1320", "white": "#0b1320", "black": "#e9eef6",
+        "#1f4e8c": "#6fb1ff", "#2f5a99": "#8cc4ff", "#6b8fc4": "#4f86c9", "#a9bfdf": "#2f4a70", "#bccbe0": "#3a5a86",
+        "#c4532d": "#ff9a62", "#b8431f": "#ff9a62", "#d9785a": "#c8683f", "#f0b9a5": "#6e3b33",
+        "#b7a57a": "#d6c28e", "#7f8fa6": "#9fb0c8", "#5e8c6a": "#7fbf8f"
+    };
+    function night(value) {
+        if (typeof value === "string") {
+            const swap = NIGHT[value.toLowerCase()];
+            return swap || value;
+        }
+        if (Array.isArray(value)) return value.map(night);
+        if (value && typeof value === "object") {
+            const out = {};
+            Object.keys(value).forEach(function (key) { out[key] = night(value[key]); });
+            return out;
+        }
+        return value;
+    }
+
     function fetchJSON(url) {
         return fetch(url).then(function (response) {
             if (!response.ok) throw new Error(url + " " + response.status);
@@ -37,8 +91,11 @@
         const number = Number(value);
         switch (kind) {
             case "pct0": return (100 * number).toFixed(0) + "%";
+            case "gbpsigned": return Math.round(number) === 0 ? "£0"
+                : (number < 0 ? "−£" : "+£") + Math.abs(Math.round(number)).toLocaleString("en-GB");
             case "pct1": return (100 * number).toFixed(1) + "%";
             case "pct2": return (100 * number).toFixed(2) + "%";
+            case "gbp100": return "£" + (Math.round(number / 100) * 100).toLocaleString("en-GB");
             case "gbp": return "£" + Math.round(number).toLocaleString("en-GB");
             case "gbpk": return number >= 1e6
                 ? "£" + Number((number / 1e6).toFixed(2)) + "m"
@@ -78,7 +135,9 @@
                 missing.push(element.dataset.stat);
                 return;
             }
-            element.textContent = formatValue(value, element.dataset.format);
+            // rewriting an unchanged number would repaint the text for nothing
+            const text = formatValue(value, element.dataset.format);
+            if (element.textContent !== text) element.textContent = text;
             if (element.tagName === "TIME") element.dateTime = String(value);
         });
         if (missing.length) console.warn("No value in summary.json for: " + missing.join(", "));
@@ -96,6 +155,11 @@
     function baseHeight(element) {
         const heights = (element.dataset.height || "").split(/\s+/).map(Number).filter(Boolean);
         return narrow.matches && heights[1] ? heights[1] : heights[0];
+    }
+
+    // a figure placed above the section links is not covered by them
+    function navFor(section) {
+        return section && section.dataset.nav === "none" ? 0 : navHeight();
     }
 
     function navHeight() {
@@ -119,7 +183,7 @@
         const top = graphic.getBoundingClientRect().top;
         const headPart = controls.getBoundingClientRect().top - top;
         const chartTop = chart.getBoundingClientRect().top - top;
-        const room = window.innerHeight - navHeight() - 28;
+        const room = window.innerHeight - navFor(section) - 28;
         let height = room - chartTop - extraFor(chart);
         const titleScrolls = narrow.matches || height < 320;
         if (titleScrolls) height = room - (chartTop - headPart) - extraFor(chart);
@@ -135,6 +199,16 @@
         let height = baseHeight(element);
         if (element.dataset.fit === "screen") {
             height = Math.max(300, Math.min(height, window.innerHeight - navHeight() - 90));
+        }
+        if (element.dataset.fit === "stage") {
+            // pinned beside its steps, the chart takes the height left below the figure's title and controls
+            const stage = element.closest(".act-stage");
+            if (stage && getComputedStyle(stage).position === "sticky") {
+                const above = element.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+                height = Math.max(300, Math.min(height, stage.clientHeight - above - 72));
+            } else {
+                height = Math.max(300, Math.min(height, window.innerHeight - navHeight() - 90));
+            }
         }
         return height;
     }
@@ -152,8 +226,9 @@
         const reserve = heightFor(element);
         if (reserve) element.style.minHeight = reserve + extraFor(element) + "px";
         showStatus(element, "Loading chart…");
-        return fetchJSON(element.dataset.spec)
-            .then(function (spec) {
+        return Promise.all([fetchJSON(element.dataset.spec), loadVega()])
+            .then(function (loaded) {
+                const spec = loaded[0];
                 const height = heightFor(element);
                 if (height && typeof spec.height === "number") spec.height = height;
                 if (supplied.has(id)) spec.datasets = Object.assign({}, spec.datasets, supplied.get(id));
@@ -163,10 +238,11 @@
                         if (Object.prototype.hasOwnProperty.call(waiting, param.name)) param.value = waiting[param.name];
                     });
                 }
-                return vegaEmbed(element, spec, {
+                const dark = !!element.closest(".act");
+                return vegaEmbed(element, dark ? night(spec) : spec, {
                     renderer: element.dataset.renderer || "svg",
                     actions: false,
-                    config: theme,
+                    config: dark ? night(theme) : theme,
                     formatLocale: numberLocale,
                     timeFormatLocale: timeLocale,
                     tooltip: { theme: "custom" }
@@ -177,6 +253,7 @@
                 // finishes loading while the reader jumps past it does not move the page
                 if (element.dataset.fit === "scrolly") element.style.minHeight = "";
                 views.set(id, result.view);
+                document.dispatchEvent(new CustomEvent("chart:ready", { detail: { id: id } }));
                 // a tap on a chart's empty space hides an open tooltip
                 result.view.addEventListener("touchstart", function (event, item) {
                     if (!item || item.tooltip == null) hideTooltips();
@@ -252,21 +329,59 @@
 
     function lazyLoad() {
         reserveSpace();
-        const charts = Array.from(document.querySelectorAll(".chart-body[data-spec]"));
+        const all = Array.from(document.querySelectorAll(".chart-body[data-spec]"));
+        // a chart hidden behind the opening photographs is drawn at the first scroll, so it never delays the
+        // first view
+        all.filter(function (chart) { return chart.dataset.defer === "idle"; }).forEach(function (chart) {
+            const go = function () {
+                if (chart.dataset.started) return;
+                chart.dataset.started = "1";
+                embed(chart);
+            };
+            // the reader's first scroll starts it, well before the photographs give way to the chart;
+            // a reader who does not scroll gets it a few seconds later anyway
+            setTimeout(go, 6000);
+            window.addEventListener("scroll", go, { once: true, passive: true });
+        });
+        const charts = all.filter(function (chart) { return chart.dataset.defer !== "idle"; });
         if (!("IntersectionObserver" in window)) {
             charts.forEach(embed);
             return;
         }
         const observer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-                if (!entry.isIntersecting) return;
+                if (!entry.isIntersecting || entry.target.dataset.started) return;
                 observer.unobserve(entry.target);
+                entry.target.dataset.started = "1";
                 embed(entry.target);
             });
         }, { rootMargin: "700px 0px" });
         charts.forEach(function (chart) {
             observer.observe(chart);
         });
+        // once the page is quiet, the charts the reader has not reached yet are drawn one at a time, so a page that
+        // is printed or saved without being scrolled has every chart; printing starts this at once
+        let started = false;
+        const rest = function () {
+            if (started) return;
+            started = true;
+            charts.reduce(function (chain, chart) {
+                return chain.then(function () {
+                    if (chart.dataset.started) return null;
+                    observer.unobserve(chart);
+                    chart.dataset.started = "1";
+                    return embed(chart);
+                });
+            }, Promise.resolve());
+        };
+        const later = function () {
+            setTimeout(function () {
+                if ("requestIdleCallback" in window) window.requestIdleCallback(rest, { timeout: 4000 }); else rest();
+            }, 9000);
+        };
+        // the charts are set up after the page has loaded, so the load event may already be past
+        if (document.readyState === "complete") later(); else window.addEventListener("load", later);
+        window.addEventListener("beforeprint", rest);
     }
 
     function refit() {
@@ -373,7 +488,12 @@
                 return response.text();
             })
             .then(function (text) {
-                return vega.read(text, { type: "csv", parse: "auto" })
+                // D3 is already on the page for the film, so the council list does not wait for Vega
+                if (window.d3) return window.d3.csvParse(text, window.d3.autoType);
+                return loadVega().then(function () { return vega.read(text, { type: "csv", parse: "auto" }); });
+            })
+            .then(function (rows) {
+                return rows
                     .filter(function (row) { return row.lad && row.name; })
                     .sort(function (a, b) { return a.name.localeCompare(b.name, "en-GB"); });
             });
@@ -667,7 +787,7 @@
         if (!areaRows) {
             areaRows = fetch("project/data/msoa.csv")
                 .then(function (response) { return response.text(); })
-                .then(function (text) { return vega.read(text, { type: "csv", parse: "auto" }); });
+                .then(function (text) { return loadVega().then(function () { return vega.read(text, { type: "csv", parse: "auto" }); }); });
         }
         return areaRows;
     }
@@ -789,14 +909,23 @@
             });
         });
 
-        // without income data in a build, the income chart is hidden rather than left empty
-        loadAreas().then(function (rows) {
+        // without income data in a build, the income chart is hidden rather than left empty; the check reads the
+        // small-area table, so it waits until the figure comes near
+        const checkIncome = function () { loadAreas().then(function (rows) {
             const panel = document.getElementById("chart-6b");
             if (panel && rows.length && (rows[0].income_group == null || rows[0].net_income == null)) {
                 panel.parentElement.hidden = true;
                 panel.closest(".chart-pair").classList.add("is-single");
             }
-        });
+        }); };
+        if ("IntersectionObserver" in window) {
+            const near = new IntersectionObserver(function (entries) {
+                if (entries.some(function (entry) { return entry.isIntersecting; })) { near.disconnect(); checkIncome(); }
+            }, { rootMargin: "2000px 0px" });
+            near.observe(group);
+        } else {
+            checkIncome();
+        }
 
         // a mark's meaning shows only when the slider sits on it, so the text does not flicker while dragging past
         function describe(theta) {
@@ -817,6 +946,23 @@
             return mode === "fairer" ? 1 : pinned !== null && Math.abs(pinned - value) < 0.006 ? pinned : value;
         }
 
+        let shownShares = null, shownGroups = null, shownMode = null, morphFrame = 0;
+        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function mixRow(from, to, t) {
+            const out = {};
+            Object.keys(to).forEach(function (key) {
+                out[key] = from && typeof to[key] === "number" && typeof from[key] === "number"
+                    ? from[key] + (to[key] - from[key]) * t : to[key];
+            });
+            return out;
+        }
+        function show(shares, groups) {
+            return Promise.all(charts.map(function (id) {
+                return id === "chart-6b" ? setData(id, "groups", groups)
+                    : Promise.resolve(setSignal(id, "shares", shares, false));
+            }));
+        }
+
         function redraw() {
             if (busy) {
                 again = true;
@@ -835,10 +981,24 @@
                 }
                 const shares = {};
                 result.councils.forEach(function (row) { shares[row.lad] = row; });
-                return Promise.all(charts.map(function (id) {
-                    return id === "chart-6b" ? setData(id, "groups", result.groups)
-                        : Promise.resolve(setSignal(id, "shares", shares, false));
-                }));
+                // a change of reform (not of the slider) morphs the map's colours and the income chart's dots over
+                // half a second, rather than switching at once
+                const morph = !still && shownShares && shownMode !== null && shownMode !== mode;
+                const fromShares = shownShares, fromGroups = shownGroups;
+                shownShares = shares; shownGroups = result.groups; shownMode = mode;
+                if (!morph) return show(shares, result.groups);
+                cancelAnimationFrame(morphFrame);
+                const begin = performance.now(), duration = 500;
+                return new Promise(function (resolve) {
+                    (function step(now) {
+                        const t = Math.min(1, (now - begin) / duration);
+                        const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                        const mixed = {};
+                        Object.keys(shares).forEach(function (lad) { mixed[lad] = mixRow(fromShares[lad], shares[lad], e); });
+                        show(mixed, result.groups.map(function (g, i) { return mixRow(fromGroups && fromGroups[i], g, e); }));
+                        if (t < 1) morphFrame = requestAnimationFrame(step); else resolve();
+                    })(begin);
+                });
             }).catch(function (error) {
                 console.error("figure 6", error);
             }).then(function () {
@@ -880,7 +1040,20 @@
             }
             update();
         });
-        update();
+        // a chart that finishes drawing after the reform was computed is given it again: a reader who jumps straight
+        // to figure 6 would otherwise see an empty income chart
+        document.addEventListener("chart:ready", function (event) {
+            if (event.detail && (event.detail.id === "chart-6" || event.detail.id === "chart-6b")) update();
+        });
+        // the first reform reads the small-area table, so it is drawn when the figure comes near
+        if ("IntersectionObserver" in window) {
+            const soon = new IntersectionObserver(function (entries) {
+                if (entries.some(function (entry) { return entry.isIntersecting; })) { soon.disconnect(); update(); }
+            }, { rootMargin: "2000px 0px" });
+            soon.observe(group);
+        } else {
+            update();
+        }
     }
 
     // Scroll-driven steps -----------------------------------------------------------------
@@ -893,7 +1066,7 @@
             return "-50% 0px -40% 0px";
         }
         const pinned = section.querySelector(".scrolly-graphic").getBoundingClientRect();
-        const below = Math.min(height - 40, navHeight() + 12 + pinned.height - outerHeight(section.querySelector(".chart-head")));
+        const below = Math.min(height - 40, navFor(section) + 12 + pinned.height - outerHeight(section.querySelector(".chart-head")));
         const top = Math.round(below + 0.2 * (height - below));
         const bottom = Math.round(below + 0.6 * (height - below));
         section.dataset.band = top + " " + bottom;
@@ -1018,7 +1191,26 @@
         });
     }
 
+    // charts measure their labels when drawn, so they wait for the page fonts
+    function fontsReady() {
+        if (!document.fonts || !document.fonts.load) return Promise.resolve();
+        return Promise.all([
+            document.fonts.load("400 12px \"Fira Sans\""),
+            document.fonts.load("600 12px \"Fira Sans\"")
+        ]).catch(function () {});
+    }
+
     function init() {
+        // the chart library loads as the first Vega chart comes within a few screens, not during the film's opening
+        const firstChart = document.querySelector(".chart-body[data-spec]");
+        if (firstChart && "IntersectionObserver" in window) {
+            const near = new IntersectionObserver(function (entries) {
+                if (entries.some(function (entry) { return entry.isIntersecting; })) { near.disconnect(); loadVega(); }
+            }, { rootMargin: "3000px 0px" });
+            near.observe(firstChart);
+        } else {
+            window.addEventListener("load", function () { setTimeout(loadVega, 600); });
+        }
         trackProgress();
         trackSections();
         wireControls();
@@ -1039,6 +1231,7 @@
                 return;
             }
             fillStats();
+            document.dispatchEvent(new CustomEvent("summary:ready"));
             // live numbers can change a headline's length, so the pinned figure is laid out again
             refit();
             document.querySelectorAll("[data-scrolly]").forEach(wireScrolly);
@@ -1054,7 +1247,7 @@
                 .then(function () {
                     document.querySelectorAll("[data-scenarios]").forEach(wireReform);
                     wireGapReadout();
-                    lazyLoad();
+                    return fontsReady().then(lazyLoad);
                 });
         });
     }

@@ -1,0 +1,291 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Like-for-like menu prices in London pubs, July 2019 to December 2023: food and soft drinks, whose VAT was cut from 20% to 5% in July 2020, against the same pubs' alcohol, whose VAT stayed at 20%, and the path food would have taken had the cut been passed on in full. Index: each item's median price from July 2019 to mid-March 2020 = 100; quarters with fewer than 60 matched prices are left out; each point is a quarter.",
+  "width": "container",
+  "height": 360,
+  "padding": {
+    "top": 8,
+    "right": 8,
+    "bottom": 4,
+    "left": 4
+  },
+  "encoding": {
+    "x": {
+      "field": "month",
+      "type": "temporal",
+      "title": null,
+      "axis": {
+        "format": "%Y",
+        "tickCount": 5
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "start": "2020-07-15",
+            "end": "2021-09-30",
+            "label": "VAT on food 5%"
+          },
+          {
+            "start": "2021-10-01",
+            "end": "2022-03-31",
+            "label": "12.5%"
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "color": "#eef1f4"
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "temporal"
+        },
+        "x2": {
+          "field": "end"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "start": "2020-07-15",
+            "end": "2021-09-30",
+            "label": "VAT on food 5%"
+          },
+          {
+            "start": "2021-10-01",
+            "end": "2022-03-31",
+            "label": "12.5%"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 4,
+        "dy": 4,
+        "fontSize": 11,
+        "color": "#5b636d"
+      },
+      "encoding": {
+        "x": {
+          "field": "start",
+          "type": "temporal"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "data/cc8_vat_monthly.csv",
+        "format": {
+          "parse": {
+            "month": "date:'%Y-%m'",
+            "index": "number",
+            "n": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.series == 'Full pass-through of the VAT cut'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1.8,
+        "strokeDash": [
+          5,
+          4
+        ],
+        "interpolate": "linear"
+      },
+      "encoding": {
+        "y": {
+          "field": "index",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              84,
+              124
+            ],
+            "zero": false
+          }
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Food and soft drinks (VAT cut)",
+              "Alcohol (VAT unchanged)",
+              "Full pass-through of the VAT cut"
+            ],
+            "range": [
+              "#c4532d",
+              "#1f4e8c",
+              "#c4532d"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "vertical",
+            "title": null,
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 2.5,
+            "labelLimit": 320
+          }
+        },
+        "detail": {
+          "field": "segment"
+        },
+        "tooltip": [
+          {
+            "field": "month",
+            "type": "temporal",
+            "title": "Quarter",
+            "format": "%Y Q%q"
+          },
+          {
+            "field": "series",
+            "title": "Series"
+          },
+          {
+            "field": "index",
+            "type": "quantitative",
+            "title": "Index (July 2019 to March 2020 = 100)",
+            "format": ".1f"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Prices matched",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/cc8_vat_monthly.csv",
+        "format": {
+          "parse": {
+            "month": "date:'%Y-%m'",
+            "index": "number",
+            "n": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.series != 'Full pass-through of the VAT cut'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.4,
+        "interpolate": "linear",
+        "point": {
+          "filled": true,
+          "size": 30
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "index",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Food and soft drinks (VAT cut)",
+              "Alcohol (VAT unchanged)",
+              "Full pass-through of the VAT cut"
+            ],
+            "range": [
+              "#c4532d",
+              "#1f4e8c",
+              "#c4532d"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "vertical",
+            "title": null,
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 2.5,
+            "labelLimit": 320
+          }
+        },
+        "detail": {
+          "field": "segment"
+        },
+        "tooltip": [
+          {
+            "field": "month",
+            "type": "temporal",
+            "title": "Quarter",
+            "format": "%Y Q%q"
+          },
+          {
+            "field": "series",
+            "title": "Series"
+          },
+          {
+            "field": "index",
+            "type": "quantitative",
+            "title": "Index (July 2019 to March 2020 = 100)",
+            "format": ".1f"
+          },
+          {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Prices matched",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 100
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#16191d",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "x": null
+      }
+    }
+  ],
+  "config": {
+    "axisY": {
+      "tickCount": 5
+    }
+  }
+}

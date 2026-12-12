@@ -1,0 +1,126 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "England's 296 councils in two groups found by k-means on five standardised measures (bill as a share of value, log home value, share of homes in Bands A–D, fuel poverty, net household income); k = 2 has the highest silhouette score of k = 2 to 8.",
+  "width": "container",
+  "height": 520,
+  "padding": {
+    "top": 4,
+    "right": 4,
+    "bottom": 4,
+    "left": 4
+  },
+  "projection": {
+    "type": "identity",
+    "reflectY": true
+  },
+  "data": {
+    "url": "data/cc10_clusters.csv",
+    "format": {
+      "parse": {
+        "group": "number",
+        "rate_mix": "number",
+        "value": "number",
+        "share_ad": "number",
+        "fp_rate": "number",
+        "income": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "lookup": "lad",
+      "from": {
+        "data": {
+          "url": "project/geo/hex-lad-2025.geojson",
+          "format": {
+            "type": "json",
+            "property": "features"
+          }
+        },
+        "key": "properties.lad"
+      },
+      "as": "hex"
+    },
+    {
+      "filter": "isValid(datum.hex)"
+    },
+    {
+      "calculate": "'Group ' + datum.group",
+      "as": "label"
+    }
+  ],
+  "mark": {
+    "type": "geoshape",
+    "stroke": "#ffffff",
+    "strokeWidth": 0.8
+  },
+  "encoding": {
+    "shape": {
+      "field": "hex",
+      "type": "geojson"
+    },
+    "color": {
+      "field": "label",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Group 1",
+          "Group 2"
+        ],
+        "range": [
+          "#c4532d",
+          "#1f4e8c"
+        ]
+      },
+      "legend": {
+        "orient": "top",
+        "title": null,
+        "symbolType": "square"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "name",
+        "title": "Council"
+      },
+      {
+        "field": "region",
+        "title": "Region"
+      },
+      {
+        "field": "group",
+        "title": "Group"
+      },
+      {
+        "field": "rate_mix",
+        "type": "quantitative",
+        "title": "Bill as share of value",
+        "format": ".2%"
+      },
+      {
+        "field": "value",
+        "type": "quantitative",
+        "title": "Average home value",
+        "format": "$,.0f"
+      },
+      {
+        "field": "share_ad",
+        "type": "quantitative",
+        "title": "Homes in Bands A–D",
+        "format": ".0%"
+      },
+      {
+        "field": "fp_rate",
+        "type": "quantitative",
+        "title": "Households in fuel poverty",
+        "format": ".1%"
+      },
+      {
+        "field": "income",
+        "type": "quantitative",
+        "title": "Net household income",
+        "format": "$,.0f"
+      }
+    ]
+  }
+}

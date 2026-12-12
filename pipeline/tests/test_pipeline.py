@@ -138,7 +138,8 @@ def test_regions_fall_back_to_1995():
 def test_facts_for_the_text(built):
     (tables, summary, results, geo), truth = built
     f = summary["facts"]
-    assert set(f) == {"data", "policy", "fig1", "pair", "fig2", "fig3", "fig4", "fig5", "fig6"}
+    assert set(f) == {"data", "policy", "fig1", "pair", "fig2", "fig3", "fig4", "fig5", "fig6", "places", "reform"}
+    assert 0 < f["places"]["share_between"] < 1 and f["places"]["twice_within"] > 1
     assert f["fig1"]["cheap_rate"] > f["fig1"]["dear_rate"] and f["fig1"]["ratio"] > 1
     assert f["pair"]["a_name"] == "Burnley" and f["pair"]["b_name"] == "Westminster"
     assert f["fig4"]["rate_10m_with"] > f["fig4"]["rate_10m_now"]
@@ -240,3 +241,46 @@ def test_two_million_sales_count_homes_only(built):
                  & (rows[2].str[:10] <= end) & ~rows[3].str.startswith("CF")]
     assert "{COMMERC1}" not in set(homes[0]) and "{MANSION1}" in set(homes[0])
     assert tables["councils"].sales_2m.sum() == len(homes)             # commercial sales left out, company purchases in
+
+
+def test_places_splits_between_and_within_councils():
+    """Two councils with the same values inside each, one dearer: all the spread is between them, and within each
+    council bills rise with value at the band ratios."""
+    import pandas as pd
+    from pipeline import facts
+    msoa = pd.DataFrame({"lad": ["A", "A", "B", "B"], "dwellings": [100, 100, 100, 100],
+                         "value": [100_000, 200_000, 400_000, 800_000], "bill": [1000, 1300, 1100, 1430]})
+    councils = pd.DataFrame({"lad": ["A", "B"], "dwellings": [200, 200], "value": [150_000, 600_000],
+                             "bill": [1150, 1265], "band_d": [2000, 1000]})
+    out = facts.places(msoa, councils, codes=("A", "B"))
+    assert abs(out["twice_within"] - 1.3) < 1e-9
+    assert out["band_d_slope"] < 0 and out["band_d_ratio"] == 2.0
+    assert 0 < out["share_between"] < 1
+
+
+def test_winners_balance_to_zero():
+    """One rate raising today's total: the changes, weighted by homes, sum to nothing across England."""
+    import numpy as np
+    import pandas as pd
+    from pipeline import facts
+    msoa = pd.DataFrame({"region": ["North", "North", "South"], "dwellings": [100, 100, 200],
+                         "value": [100_000, 150_000, 500_000], "bill": [1500, 1600, 1700]})
+    neutral = (msoa.bill * msoa.dwellings).sum() / (msoa.value * msoa.dwellings).sum()
+    out = facts.winners(msoa, neutral)
+    total = out["change_north"] * 200 + out["change_south"] * 200
+    assert abs(total) < 1e-6 and out["change_north"] < 0 < out["change_south"]
+
+
+def test_options_keep_local_totals():
+    """Each council keeping its own total leaves a region's average bill unchanged when the region is one council."""
+    import pandas as pd
+    from pipeline import facts
+    msoa = pd.DataFrame({"region": ["London", "London", "North East", "North East"], "dwellings": [100] * 4,
+                         "value": [500_000, 900_000, 100_000, 200_000], "bill": [1500, 1700, 1400, 1600],
+                         "income_group": [5, 5, 1, 1], "net_income": [60_000, 70_000, 25_000, 28_000]})
+    msoa["r_local"] = msoa.groupby("region").apply(lambda d: (d.bill * d.dwellings).sum() / (d.value * d.dwellings).sum(),
+                                                   include_groups=False).reindex(msoa.region).to_numpy()
+    out = facts.options(msoa, 0.003)
+    assert abs(out["local_london"]) < 1e-6 and abs(out["local_north_east"]) < 1e-6
+    assert out["national_london"] > 0 > out["national_north_east"]
+    assert out["today_poorest"] > out["national_poorest"]

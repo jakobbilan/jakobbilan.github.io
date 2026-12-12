@@ -1,0 +1,99 @@
+/* Word counts, shown only when the address ends in ?words. Each element marked data-cap is counted against
+   its cap; chart text, quotations and placeholders are tallied separately, as the syllabus does not say
+   which of them count. */
+(function () {
+    "use strict";
+
+    if (!/[?&]words(=|&|$)/.test(window.location.search)) return;
+
+    function count(text) {
+        return text.replace(/\[[^\]]*\]/g, " ").split(/\s+/).filter(function (word) {
+            return /[A-Za-z0-9]/.test(word);
+        }).length;
+    }
+
+    function textOf(elements) {
+        return elements.map(function (element) {
+            return element.textContent;
+        }).join(" ");
+    }
+
+    function prose(root) {
+        return Array.from(root.querySelectorAll("p, li")).filter(function (element) {
+            return !element.closest("table, pre, figure, .claim, details, .facts, .word-count");
+        });
+    }
+
+    function build() {
+        const main = document.querySelector("main") || document.body;
+        const rows = [];
+        let capped = 0;
+        main.querySelectorAll("[data-cap], [data-maxwords]").forEach(function (element) {
+            const words = count(textOf(prose(element).length ? prose(element) : [element]));
+            const cap = Number(element.dataset.cap || element.dataset.maxwords);
+            capped += words;
+            const section = element.closest("section[id]");
+            rows.push([element.dataset.capLabel || (section ? section.id.toUpperCase() + " " : "") + (element.className || "text").split(" ")[0], words, cap]);
+        });
+        // chart text: titles, keys and the notes that step through each figure, including the film's steps;
+        // never the capped sections themselves, and never sources, links or controls
+        const chartParts = Array.from(main.querySelectorAll(
+            ".chart-title, .chart-subtitle, .chart-key, .step p, .chart-notes p, .movie-beat .beat-card > p"))
+            .filter(function (element, i, all) {
+                return all.indexOf(element) === i && !element.closest("[data-cap], .hero") &&
+                    !element.matches(".chart-number, .chart-actions, .chart-source, .locate-note, .field, .place, .credit");
+            });
+        const chartText = count(textOf(chartParts));
+
+        // the same chart text, figure by figure: in the film a figure runs from its first step to the next figure's
+        let figure = "Film, before figure 1";
+        const ofBeat = new Map();
+        main.querySelectorAll(".movie-beat").forEach(function (beat) {
+            if (/^figure-\d+$/.test(beat.id)) figure = "Figure " + beat.id.split("-")[1];
+            ofBeat.set(beat, figure);
+        });
+        const byFigure = new Map();
+        chartParts.forEach(function (element) {
+            const beat = element.closest(".movie-beat");
+            const act = element.closest(".act");
+            const own = act && act.querySelector("figure[id^='figure-']");
+            const key = beat ? ofBeat.get(beat) : own ? "Figure " + own.id.split("-")[1] : "Other";
+            byFigure.set(key, (byFigure.get(key) || 0) + count(textOf([element])));
+        });
+        const quoted = count(textOf(Array.from(main.querySelectorAll(".claim blockquote"))));
+        const placeholders = (main.textContent.match(/\[[^\]\n]{2,}\]/g) || []).length;
+
+        const panel = document.createElement("aside");
+        panel.className = "word-count";
+        panel.setAttribute("aria-label", "Word counts");
+        const table = document.createElement("table");
+        function row(label, value, cap) {
+            const tr = table.insertRow();
+            tr.insertCell().textContent = label;
+            const cell = tr.insertCell();
+            cell.textContent = cap ? value + " / " + cap : String(value);
+            if (cap && value > cap) tr.className = "is-over";
+        }
+        rows.forEach(function (r) { row(r[0], r[1], r[2]); });
+        const standfirst = count(textOf(Array.from(main.querySelectorAll(".standfirst"))));
+        if (standfirst) row("Standfirst", standfirst, 0);
+        row("Capped text", capped, 0);
+        row("Chart text", chartText, 0);
+        Array.from(byFigure.keys()).sort().forEach(function (key) {
+            if (byFigure.get(key)) row("\u2003" + key, byFigure.get(key), 0);
+        });
+        row("Capped and chart text", capped + chartText, 800);
+        row("Quotations", quoted, 0);
+        row("Placeholders left", placeholders, 0);
+        panel.appendChild(table);
+        document.body.appendChild(panel);
+    }
+
+    if (document.readyState === "complete") {
+        build();
+    } else {
+        window.addEventListener("load", function () {
+            setTimeout(build, 300);
+        });
+    }
+})();

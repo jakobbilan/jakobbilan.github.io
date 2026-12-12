@@ -1,25 +1,75 @@
-/* Project page. Builds on style.css: same serif text and header, a wider grid for charts */
+/* Project page. Builds on style.css: the same serif (Charis SIL is Charter, embedded so every device shows it),
+   with Fira Sans for charts and interface text, and a wider grid for charts */
 
 @font-face {
-    font-family: "Inter";
-    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
-    font-weight: 100 900;
+    font-family: "Charis SIL";
+    src: url("../fonts/charis-sil-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Inter";
-    src: url("../fonts/inter-latin-wght-italic.woff2") format("woff2");
-    font-weight: 100 900;
+    font-family: "Charis SIL";
+    src: url("../fonts/charis-sil-latin-400-italic.woff2") format("woff2");
+    font-weight: 400;
     font-style: italic;
     font-display: swap;
 }
 
+@font-face {
+    font-family: "Charis SIL";
+    src: url("../fonts/charis-sil-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-latin-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-latin-500-normal.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fira Sans";
+    src: url("../fonts/fira-sans-latin-600-normal.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Charis SIL";
+    src: url("../fonts/charis-sil-latin-ext-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
 :root {
     color-scheme: light;
-    --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Charis SIL", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+    --sans: "Fira Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
     --ink: #16191d;
     --ink-2: #3d434b;
@@ -128,10 +178,8 @@ body.project-page > header {
 
 .kicker {
     margin: 0 0 0.9rem;
-    font: 600 0.8125rem/1.3 var(--sans);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--red);
+    color: var(--ink-3);
+    font: 500 0.9375rem/1.4 var(--sans);
 }
 
 .hero h1 {
@@ -1005,5 +1053,28 @@ body.project-page > header {
 
     .step {
         min-height: 0;
+    }
+}
+
+
+/* Charts fade in as they are drawn, rather than appearing at once */
+.chart-body.vega-embed {
+    animation: chart-in 0.7s ease-out both;
+}
+
+@keyframes chart-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chart-body.vega-embed {
+        animation: none;
+    }
+}
+
+@media print {
+    .chart-body.vega-embed {
+        animation: none;
     }
 }

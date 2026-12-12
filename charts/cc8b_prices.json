@@ -1,0 +1,328 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Change in London pub prices for food and soft drinks minus the change for alcohol, from July 2019 to mid-March 2020 to each VAT period (and, as a placebo, from the year before, when no tax changed), in percentage points, with 95% intervals from resampling pubs 2,000 times, against the change that full pass-through of the VAT cut implies.",
+  "width": "container",
+  "height": 250,
+  "padding": {
+    "top": 8,
+    "right": 12,
+    "bottom": 4,
+    "left": 4
+  },
+  "data": {
+    "url": "data/cc8_vat_did.csv",
+    "format": {
+      "parse": {
+        "order": "number",
+        "did": "number",
+        "lo": "number",
+        "hi": "number",
+        "benchmark": "number",
+        "food_change": "number",
+        "alcohol_change": "number",
+        "food_pairs": "number",
+        "alcohol_pairs": "number",
+        "pubs": "number"
+      }
+    }
+  },
+  "encoding": {
+    "y": {
+      "field": "period",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "order"
+      },
+      "axis": {
+        "labelFontSize": 12,
+        "labelPadding": 10,
+        "domain": false,
+        "ticks": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "x": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#16191d",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": null
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "color": "#c4532d",
+        "thickness": 2,
+        "size": 22
+      },
+      "encoding": {
+        "x": {
+          "field": "benchmark",
+          "type": "quantitative",
+          "title": "Food minus alcohol, percentage points",
+          "scale": {
+            "domain": [
+              -15,
+              10
+            ]
+          },
+          "axis": {
+            "values": [
+              -15,
+              -10,
+              -5,
+              0,
+              5,
+              10
+            ],
+            "format": "+d"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "period",
+            "title": "Period"
+          },
+          {
+            "field": "did",
+            "title": "Food minus alcohol (points)",
+            "format": "+.1f"
+          },
+          {
+            "field": "lo",
+            "title": "95% interval, low",
+            "format": "+.1f"
+          },
+          {
+            "field": "hi",
+            "title": "95% interval, high",
+            "format": "+.1f"
+          },
+          {
+            "field": "benchmark",
+            "title": "If passed on in full",
+            "format": "+.1f"
+          },
+          {
+            "field": "food_change",
+            "title": "Food and soft drinks, change (%)",
+            "format": "+.1f"
+          },
+          {
+            "field": "alcohol_change",
+            "title": "Alcohol, change (%)",
+            "format": "+.1f"
+          },
+          {
+            "field": "pubs",
+            "title": "Pubs",
+            "format": ","
+          },
+          {
+            "field": "food_pairs",
+            "title": "Food items matched",
+            "format": ","
+          },
+          {
+            "field": "alcohol_pairs",
+            "title": "Drinks matched",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2,
+        "color": "#3d434b"
+      },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "tooltip": [
+          {
+            "field": "period",
+            "title": "Period"
+          },
+          {
+            "field": "did",
+            "title": "Food minus alcohol (points)",
+            "format": "+.1f"
+          },
+          {
+            "field": "lo",
+            "title": "95% interval, low",
+            "format": "+.1f"
+          },
+          {
+            "field": "hi",
+            "title": "95% interval, high",
+            "format": "+.1f"
+          },
+          {
+            "field": "benchmark",
+            "title": "If passed on in full",
+            "format": "+.1f"
+          },
+          {
+            "field": "food_change",
+            "title": "Food and soft drinks, change (%)",
+            "format": "+.1f"
+          },
+          {
+            "field": "alcohol_change",
+            "title": "Alcohol, change (%)",
+            "format": "+.1f"
+          },
+          {
+            "field": "pubs",
+            "title": "Pubs",
+            "format": ","
+          },
+          {
+            "field": "food_pairs",
+            "title": "Food items matched",
+            "format": ","
+          },
+          {
+            "field": "alcohol_pairs",
+            "title": "Drinks matched",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "color": "#16191d",
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "did",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "period",
+            "title": "Period"
+          },
+          {
+            "field": "did",
+            "title": "Food minus alcohol (points)",
+            "format": "+.1f"
+          },
+          {
+            "field": "lo",
+            "title": "95% interval, low",
+            "format": "+.1f"
+          },
+          {
+            "field": "hi",
+            "title": "95% interval, high",
+            "format": "+.1f"
+          },
+          {
+            "field": "benchmark",
+            "title": "If passed on in full",
+            "format": "+.1f"
+          },
+          {
+            "field": "food_change",
+            "title": "Food and soft drinks, change (%)",
+            "format": "+.1f"
+          },
+          {
+            "field": "alcohol_change",
+            "title": "Alcohol, change (%)",
+            "format": "+.1f"
+          },
+          {
+            "field": "pubs",
+            "title": "Pubs",
+            "format": ","
+          },
+          {
+            "field": "food_pairs",
+            "title": "Food items matched",
+            "format": ","
+          },
+          {
+            "field": "alcohol_pairs",
+            "title": "Drinks matched",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "dy": -11,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#16191d"
+      },
+      "encoding": {
+        "x": {
+          "field": "did",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "did",
+          "format": "+.1f"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.order == 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dy": -17,
+        "fontSize": 11,
+        "color": "#c4532d"
+      },
+      "encoding": {
+        "x": {
+          "field": "benchmark",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "Full pass-through"
+        }
+      }
+    }
+  ]
+}

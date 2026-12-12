@@ -12,15 +12,18 @@
     <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <meta name="theme-color" content="#ffffff">
-    <link rel="preload" href="project/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="project/fonts/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="project/fonts/charis-sil-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Same design as the project page: site styles, project styles, then the portfolio's additions -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="project/css/project.css">
     <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="project/css/film.css">
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="project/vendor/vega-5.33.1.min.js" defer></script>
     <script src="project/vendor/vega-lite-5.23.0.min.js" defer></script>
     <script src="project/vendor/vega-embed-6.29.0.min.js" defer></script>
+    <script src="project/js/film.js"></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -38,64 +41,68 @@
     <main class="project portfolio" id="top">
         <div class="hero">
             <p class="breadcrumb"><a href="projects.html">Projects</a> / <a href="portfolio.html">Portfolio</a> / Devolution dashboard</p>
-            <p class="kicker">PP434 data portfolio · CC6</p>
+            <p class="kicker">PP434 data portfolio, CC6</p>
             <h1><span class="draft">[Headline]</span></h1>
             <p class="standfirst"><span class="draft">[Standfirst]</span></p>
-            <p class="byline"><a href="portfolio.html#cc6">Back to the portfolio</a> ·
+            <p class="byline"><a href="portfolio.html#cc6">Back to the portfolio</a><br>
                 <a href="https://colab.research.google.com/drive/1u_sDdEF_oGuNeZIoCYr9Q37NAkil97ks?usp=sharing" class="notebook">Colab notebook: downloading the six series with a loop</a></p>
         </div>
-        <figure class="chart wide dash" aria-label="Six indicators for England's strategic authorities">
+        <figure class="chart wide dash scene-dash" aria-label="Six indicators for England's strategic authorities">
+                <div class="dash-stage">
             <p class="dash-key">
                 <span><span class="swatch"></span>Greater Manchester</span>
                 <span><span class="swatch london"></span>Greater London</span>
                 <span><span class="swatch others"></span>Other strategic authorities</span>
                 <span><span class="swatch mayor"></span>2017: first Greater Manchester mayor elected</span>
             </p>
-            <!-- Six places for charts, c1 to c6, filled by the loop below -->
+            <p class="dash-year" aria-hidden="true"></p>
+                <!-- Six places for charts, c1 to c6, filled by the loop below -->
             <div class="dash-grid">
                 <div class="dash-cell">
                     <div class="chart-head">
-                        <h3 class="chart-title" id="title-c1"></h3>
+                        <h2 class="chart-title" id="title-c1"></h2>
                         <p class="chart-subtitle" id="unit-c1"></p>
                     </div>
                     <div class="chart-body" id="c1" data-height="220 220" role="img" aria-labelledby="title-c1"></div>
                 </div>
                 <div class="dash-cell">
                     <div class="chart-head">
-                        <h3 class="chart-title" id="title-c2"></h3>
+                        <h2 class="chart-title" id="title-c2"></h2>
                         <p class="chart-subtitle" id="unit-c2"></p>
                     </div>
                     <div class="chart-body" id="c2" data-height="220 220" role="img" aria-labelledby="title-c2"></div>
                 </div>
                 <div class="dash-cell">
                     <div class="chart-head">
-                        <h3 class="chart-title" id="title-c3"></h3>
+                        <h2 class="chart-title" id="title-c3"></h2>
                         <p class="chart-subtitle" id="unit-c3"></p>
                     </div>
                     <div class="chart-body" id="c3" data-height="220 220" role="img" aria-labelledby="title-c3"></div>
                 </div>
                 <div class="dash-cell">
                     <div class="chart-head">
-                        <h3 class="chart-title" id="title-c4"></h3>
+                        <h2 class="chart-title" id="title-c4"></h2>
                         <p class="chart-subtitle" id="unit-c4"></p>
                     </div>
                     <div class="chart-body" id="c4" data-height="220 220" role="img" aria-labelledby="title-c4"></div>
                 </div>
                 <div class="dash-cell">
                     <div class="chart-head">
-                        <h3 class="chart-title" id="title-c5"></h3>
+                        <h2 class="chart-title" id="title-c5"></h2>
                         <p class="chart-subtitle" id="unit-c5"></p>
                     </div>
                     <div class="chart-body" id="c5" data-height="220 220" role="img" aria-labelledby="title-c5"></div>
                 </div>
                 <div class="dash-cell">
                     <div class="chart-head">
-                        <h3 class="chart-title" id="title-c6"></h3>
+                        <h2 class="chart-title" id="title-c6"></h2>
                         <p class="chart-subtitle" id="unit-c6"></p>
                     </div>
                     <div class="chart-body" id="c6" data-height="220 220" role="img" aria-labelledby="title-c6"></div>
                 </div>
             </div>
+                </div>
+                <div class="dash-track" aria-hidden="true"></div>
             <footer class="chart-foot">
                 <p class="chart-key">Hover or tap a chart for Greater Manchester, Greater London and the median authority in that year. Life expectancy is a three-year average, plotted at the last year of each period.</p>
                 <p>Sources: PP434 course files (jhellingsdata/LSE-PP434, week 7, strategic authority data): ONS regional accounts, Annual Survey of Hours and Earnings, Annual Population Survey, life expectancy for local areas and mid-year population estimates; DESNZ local authority greenhouse gas emissions.</p>
@@ -105,6 +112,10 @@
                 </p>
             </footer>
         </figure>
+        <section id="ai-use" aria-labelledby="ai-use-title">
+            <h2 id="ai-use-title">Use of AI</h2>
+            <p class="draft">[AI-use statement, as the PP434 policy requires]</p>
+        </section>
     </main>
     <script>
         // 1. WHERE THE SIX JSON FILES ARE: raw GitHub links to the files saved by the Python loop,
@@ -137,17 +148,21 @@
                        "axis": { "labelExpr": "abs(datum.value) >= 10000 ? format(datum.value / 1000, ',.0f') + 'k' : format(datum.value, ',')",
                                  "tickCount": 5, "minExtent": 34 } }
             },
+            "params": [{ "name": "cut", "value": 3000 }],
             "layer": [
+                { "mark": { "type": "line", "opacity": 0 }, "encoding": { "detail": { "field": "geo_id" } } },
                 { "data": { "values": [{ "year": 2017 }] },
-                  "mark": { "type": "rule", "color": "#5b636d", "strokeDash": [2, 3], "strokeWidth": 1 },
+                  "mark": { "type": "rule", "color": "#5b636d", "strokeDash": [2, 3], "strokeWidth": 1, "opacity": { "expr": "cut >= 2017 ? 1 : 0" } },
                   "encoding": { "y": null } },
-                { "mark": { "type": "line", "color": "#c9ced4", "strokeWidth": 1.3 },
+                { "transform": [{ "filter": "datum.year <= cut" }],
+                  "mark": { "type": "line", "color": "#c9ced4", "strokeWidth": 1.3 },
                   "encoding": { "detail": { "field": "geo_id" } } },
-                { "transform": [{ "filter": "datum.geo_id == 'MSA022'" }],
+                { "transform": [{ "filter": "datum.year <= cut" }, { "filter": "datum.geo_id == 'MSA022'" }],
                   "mark": { "type": "line", "color": "#5b636d", "strokeWidth": 1.6, "strokeDash": [5, 3] } },
-                { "transform": [{ "filter": "datum.geo_id == 'MSA001'" }],
+                { "transform": [{ "filter": "datum.year <= cut" }, { "filter": "datum.geo_id == 'MSA001'" }],
                   "mark": { "type": "line", "color": "#c4532d", "strokeWidth": 2.6 } },
                 { "transform": [
+                    { "filter": "datum.year <= cut" },
                     { "joinaggregate": [{ "op": "median", "field": "value", "as": "median" }], "groupby": ["year"] },
                     { "filter": "datum.geo_id == 'MSA001' || datum.geo_id == 'MSA022'" },
                     { "pivot": "geo_id", "value": "value", "groupby": ["year", "date", "median"] },
@@ -163,6 +178,7 @@
         // Same embed options as the project page: no menu, £ number formats, the project's tooltip style
         const OPTIONS = {
             renderer: "svg",
+            logLevel: 1,                 // errors only: a chart drawn up to an early year has empty layers, which Vega would report
             actions: false,
             formatLocale: { decimal: ".", thousands: ",", grouping: [3], currency: ["£", ""] },
             tooltip: { theme: "custom" }
@@ -179,6 +195,7 @@
         }
 
         // 4. THE LOOP: one embed call, run once per series (six times)
+        const narrow = window.matchMedia("(max-width: 62rem)").matches;
         async function drawDashboard() {
             const base = await pickBase();
             const theme = await fetch("project/charts/theme.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -187,10 +204,47 @@
                 spec.data.url = base + SERIES[i].file;
                 document.getElementById(`title-c${i + 1}`).textContent = SERIES[i].title;
                 document.getElementById(`unit-c${i + 1}`).textContent = SERIES[i].unit;
-                vegaEmbed(`#c${i + 1}`, spec, Object.assign({ config: theme }, OPTIONS))
+                const draw = () => vegaEmbed(`#c${i + 1}`, spec, Object.assign({ config: theme }, OPTIONS))
+                    .then(result => { views[i] = result.view; years(base, SERIES[i].file); })
                     .catch(err => console.error(`chart ${i + 1}`, err));
+                // phones show one chart at a time, so each is drawn as it comes near; wide screens draw all six
+                if (narrow && "IntersectionObserver" in window) {
+                    const watch = new IntersectionObserver(entries => {
+                        if (entries.some(entry => entry.isIntersecting)) { watch.disconnect(); draw(); }
+                    }, { rootMargin: "600px 0px" });
+                    watch.observe(document.getElementById(`c${i + 1}`));
+                } else {
+                    draw();
+                    await new Promise(resolve => setTimeout(resolve, 60));   // keeps the page responsive between charts
+                }
             }
         }
+
+        // 5. ONE YEAR FOR ALL SIX: on wide screens the grid stays in view while the reader scrolls,
+        //    and every chart is drawn up to the same year (the parameter "cut" in the template)
+        const views = [];
+        let first = Infinity, last = -Infinity, shown = null;
+        function years(base, file) {
+            fetch(base + file).then(r => r.json()).then(json => {
+                json.data.forEach(row => { first = Math.min(first, row.year); last = Math.max(last, row.year); });
+                if (window.Film) Film.refresh();
+            }).catch(() => {});
+        }
+        function drawYear(progress, still) {
+            if (!isFinite(first) || !views.length) return;
+            const p = progress[0];
+            const year = still || p >= 1 ? 3000 : Math.round(first + (last - first) * p);
+            const label = document.querySelector(".dash-year");
+            if (label) label.textContent = year < 3000 && p > 0 ? year : "";
+            if (year === shown) return;
+            shown = year;
+            views.forEach(view => view && view.signal("cut", year).runAsync());
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.Film && window.matchMedia("(min-width: 62.01rem)").matches) {
+                Film.add(document.querySelector(".scene-dash"), { beats: ".dash-track", draw: drawYear });
+            }
+        });
 
         // Tooltips on touch screens close on scroll and with Escape, as on the project page
         function hideTooltips() {

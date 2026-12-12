@@ -190,7 +190,7 @@
         "color": {
           "condition": {
             "test": "datum.region == region",
-            "value": "#1f4e8c"
+            "value": "#16191d"
           },
           "value": "#9aa3ad"
         },

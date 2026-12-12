@@ -1,0 +1,23 @@
+{
+ "k": 2,
+ "silhouette": {
+  "2": 0.4397,
+  "3": 0.3481,
+  "4": 0.2602,
+  "5": 0.2793,
+  "6": 0.2765,
+  "7": 0.2548,
+  "8": 0.2597
+ },
+ "pca_variance": [
+  0.7775,
+  0.1369
+ ],
+ "features": {
+  "rate_mix": "Bill as share of value",
+  "log_value": "Average home value (log)",
+  "share_ad": "Homes in Bands A\u2013D",
+  "fp_rate": "Households in fuel poverty",
+  "income": "Net household income"
+ }
+}

@@ -1,0 +1,447 @@
+/* Title, scroll scenes and claims; loaded after project.css.
+   Without JavaScript the opening photographs sit above figure 1 as an ordinary picture; with it (html.film)
+   they lie over the chart and shrink into its points as the reader scrolls. */
+
+/* Title ------------------------------------------------------------------------------------ */
+
+.project .hero h1 {
+    max-width: 15ch;
+    margin: 0 0 1.4rem;
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 1.45rem + 3.7vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+}
+
+.project .hero .standfirst {
+    max-width: 35rem;
+    margin: 0 0 1.75rem;
+    color: var(--ink-2);
+    font-size: clamp(1.2rem, 1.06rem + 0.5vw, 1.4rem);
+    line-height: 1.45;
+}
+
+.project .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin: 0 0 3.5rem;
+    color: var(--ink-3);
+    font: 0.875rem/1.5 var(--sans);
+}
+
+.project .byline p {
+    margin: 0;
+}
+
+/* Notes beside a pinned chart: quiet until the reader reaches them ---------------------------- */
+
+/* Notes not being read are quieter, but their text keeps at least 4.5:1 contrast */
+.project .steps .step > div,
+.project .steps .beat > div {
+    padding: 0.15rem 0 0.15rem 1.1rem;
+    border: 0;
+    border-left: 2px solid var(--rule);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0.75;
+    transition: opacity 0.35s ease, border-color 0.35s ease;
+}
+
+.project .steps .step.is-active > div,
+.project .steps .step.is-on > div,
+.project .steps .beat.is-on > div {
+    border-left-color: var(--ink);
+    box-shadow: none;
+    opacity: 1;
+}
+
+.beat {
+    display: flex;
+    align-items: center;
+    min-height: 72vh;
+}
+
+.beat > div {
+    width: 100%;
+}
+
+.beat-pull {
+    min-height: 105vh;
+}
+
+.project .steps .beat-pull > div {
+    border: 0;
+}
+
+.place-name {
+    margin: 0 0 0.6rem;
+    font: 700 1.35rem/1.2 var(--serif);
+}
+
+.facts {
+    width: 100%;
+    border-collapse: collapse;
+    font: 0.95rem/1.35 var(--sans);
+}
+
+.facts caption {
+    padding: 0 0 0.45rem;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    text-align: left;
+    caption-side: top;
+}
+
+.facts th,
+.facts td {
+    padding: 0.42rem 0;
+    border-top: 1px solid var(--grid);
+    vertical-align: baseline;
+}
+
+.facts th {
+    padding-right: 1rem;
+    color: var(--ink-2);
+    font-weight: 400;
+    text-align: left;
+}
+
+.facts td {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums lining-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Figure labels: plain text, as in a report */
+
+.project .chart-number {
+    color: var(--ink-3);
+    font: 600 0.875rem/1.3 var(--sans);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Figure 1's opening -------------------------------------------------------------------------- */
+
+.opening {
+    margin: 0 0 1.5rem;
+}
+
+.opening .frame {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.shot {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--tint);
+    transform-origin: 50% 50%;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.opening .place {
+    margin: 0;
+    color: var(--ink);
+    font: 600 0.95rem/1.35 var(--sans);
+}
+
+.opening .place > span:not(.mini) {
+    display: block;
+    color: var(--ink-3);
+    font-weight: 400;
+}
+
+.opening .credit {
+    grid-column: 1 / -1;
+    margin: 0.2rem 0 0;
+    color: var(--ink-3);
+    font: 0.75rem/1.45 var(--sans);
+}
+
+.opening .credit a {
+    color: inherit;
+}
+
+html.film .scene-open .scrolly-graphic {
+    top: 0.75rem;
+}
+
+html.film .opening {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    align-content: center;
+    margin: 0;
+    pointer-events: none;
+}
+
+html.film .opening .credit a {
+    pointer-events: auto;
+}
+
+html.film .shot {
+    will-change: transform, clip-path;
+    transition: opacity 0.4s ease;
+}
+
+html.film .shot.is-back {
+    opacity: 0.3;
+}
+
+html.film .opening .place,
+html.film .opening .credit {
+    transition: opacity 0.3s ease;
+}
+
+html.film .opening.is-moving .place,
+html.film .opening.is-moving .credit,
+html.film .opening.is-landed .place,
+html.film .opening.is-landed .credit {
+    opacity: 0;
+}
+
+html.film .opening.is-landed .credit a {
+    pointer-events: none;
+}
+
+.opening .ring {
+    position: absolute;
+    top: -14px;
+    left: -14px;
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+html.film .opening.is-landed .ring {
+    opacity: 1;
+}
+
+html.film .opening.is-gone {
+    visibility: hidden;
+}
+
+html.film .scene-open .scrolly-graphic > :not(.opening) {
+    opacity: var(--reveal, 0);
+}
+
+html.film .scene-open .scrolly-graphic.is-veiled > :not(.opening) {
+    visibility: hidden;
+}
+
+/* CC6 dashboard: the six charts stay in view while one scroll sets the year for all of them */
+
+.dash-year {
+    min-height: 1.6em;
+    margin: 0.25rem 0 0.5rem;
+    color: var(--ink-3);
+    font: 600 1.5rem/1.2 var(--sans);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 62.01rem) {
+    .scene-dash .dash-stage {
+        position: sticky;
+        top: 0.5rem;
+        z-index: 2;
+        background: var(--paper);
+    }
+
+    .scene-dash .dash-track {
+        height: 130vh;
+    }
+}
+
+@media (max-width: 62rem) {
+    .dash-year {
+        display: none;
+    }
+}
+
+/* Claims put to the test ---------------------------------------------------------------------- */
+
+.claim {
+    margin: 5rem 0 1.5rem;
+    padding: 0 0 0 1.25rem;
+    border-left: 3px solid var(--ink);
+}
+
+.claim blockquote {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.28;
+}
+
+.claim blockquote p {
+    margin: 0;
+}
+
+.claim .who {
+    margin: 0.7rem 0 0;
+    color: var(--ink-3);
+    font: 0.9rem/1.5 var(--sans);
+}
+
+.claim .who a {
+    display: inline-block;
+    padding: 0.3rem 0;
+    color: inherit;
+}
+
+/* Word counts, shown with ?words ------------------------------------------------------------- */
+
+.word-count {
+    position: fixed;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    z-index: 60;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    font: 0.78rem/1.4 var(--sans);
+}
+
+.word-count td {
+    padding: 0.08rem 0.75rem 0.08rem 0;
+}
+
+.word-count td + td {
+    padding-right: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.word-count .is-over {
+    color: #a3261b;
+    font-weight: 600;
+}
+
+/* Tablets and phones: the chart is pinned at the top and the notes pass beneath it ------------- */
+
+@media (max-width: 62rem) {
+    .beat {
+        min-height: 60vh;
+    }
+
+    .beat-pull {
+        min-height: 85vh;
+    }
+
+    /* no section links above the opening: only the title scrolls away (--head-h, set by project.js) */
+    html.film .scene-open .scrolly-graphic {
+        top: calc(0.25rem - var(--head-h, 0px));
+    }
+
+    /* a note sits in the middle of its slot, so it is in the strip below the pinned chart while it is read */
+    .project .steps .step {
+        align-items: center;
+    }
+}
+
+/* Phones: the notes sit below a tall pinned chart, so each photograph carries its own numbers */
+.opening .mini {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    .opening .mini {
+        display: block;
+        margin-top: 0.2rem;
+        color: var(--ink);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .project .steps .beat > div {
+        visibility: hidden;
+    }
+
+    .beat {
+        min-height: 45vh;
+    }
+}
+
+/* Figure 3: the map's camera ---------------------------------------------------------------- */
+
+.scene-map .chart-body {
+    overflow: hidden;
+}
+
+.scene-map .chart-body .mark-shape path {
+    vector-effect: non-scaling-stroke;
+}
+
+.scene-map .chart-body .role-legend {
+    transition: opacity 0.3s ease;
+}
+
+.scene-map.is-zoomed .chart-body .role-legend {
+    opacity: 0;
+}
+
+/* On phones the map's controls take two rows, so the notes still have room below the pinned map */
+@media (max-width: 40rem) {
+    .scene-map .controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+    }
+
+    .scene-map .controls .segmented {
+        width: auto;
+    }
+
+    .scene-map .controls .segmented button {
+        padding: 0.4rem 0.25rem;
+        font-size: 0.8125rem;
+    }
+
+    .scene-map .controls .locate {
+        flex: none;
+        width: 100%;
+    }
+
+    .scene-map .locate-note {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@media print {
+    html.film .opening {
+        position: static;
+    }
+
+    html.film .scene-open .scrolly-graphic > :not(.opening) {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .beat {
+        display: none;
+    }
+}

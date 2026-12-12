@@ -177,7 +177,8 @@
       "london_share": 0.6720262947499334,
       "top_name": "Westminster",
       "top_sales": 1553,
-      "top_share": 0.13795860353557787
+      "top_share": 0.13795860353557787,
+      "share_of_sales": 0.005201111652717104
     },
     "fig5": {
       "share_ad": 0.8078817847942268,
@@ -230,7 +231,9 @@
       "lab5_miss_min": 0.02828017099638277,
       "lab5_miss_max": 0.9625123314699112,
       "top10_outside_share": 0.15102550367280212,
-      "london_outside_share": 0.24021491814014462
+      "london_outside_share": 0.24021491814014462,
+      "inside_share_min": 0.44564184963503417,
+      "inside_share_max": 0.9980902196267656
     },
     "fig6": {
       "theta_today": 0.23813787489670035,
@@ -275,6 +278,61 @@
       "local_less": 0.5566297666673217,
       "local_councils_more": 78,
       "councils": 296
+    },
+    "places": {
+      "theta_all": 0.23813619146209442,
+      "theta_within": 0.4123386504059929,
+      "theta_between": 0.17094847933540885,
+      "twice_all": 1.1794679296371402,
+      "twice_within": 1.3308413989076409,
+      "twice_between": 1.1257983815787325,
+      "band_d_slope": -0.12053917601060063,
+      "share_between": 0.8438253714636682,
+      "more_all": 0.1794679296371402,
+      "more_within": 0.33084139890764086,
+      "more_between": 0.12579838157873247,
+      "a_band_d": 2549.42,
+      "b_band_d": 1049.55,
+      "band_d_ratio": 2.4290600733647754
+    },
+    "reform": {
+      "change_east_midlands": -480.19729628259506,
+      "less_east_midlands": 0.9821800006209059,
+      "change_east_of_england": 98.62798152346207,
+      "less_east_of_england": 0.505544794188862,
+      "change_london": 1606.7414444608057,
+      "less_london": 0.027832883720569333,
+      "change_north_east": -813.3403537430636,
+      "less_north_east": 0.9794966303224713,
+      "change_north_west": -532.4058799725918,
+      "less_north_west": 0.9255858011195183,
+      "change_south_east": 158.1388362325339,
+      "less_south_east": 0.4553407939731474,
+      "change_south_west": -271.69065565607485,
+      "less_south_west": 0.8040170375266211,
+      "change_west_midlands": -395.39244978357146,
+      "less_west_midlands": 0.9253561146341004,
+      "change_yorkshire_and_the_humber": -535.5628541339825,
+      "less_yorkshire_and_the_humber": 0.9445089905338179,
+      "rise_1000": 0.1117599531169268,
+      "rise_2000": 0.04554724467546919,
+      "fall_500": 0.3221774120528182,
+      "today_poorest": 0.05824497300283094,
+      "today_richest": 0.047082905970178286,
+      "today_london": 1.5466836849168074e-15,
+      "today_north_east": -3.1628865914562146e-15,
+      "local_poorest": 0.05182963422942815,
+      "local_richest": 0.05018935161980891,
+      "local_london": -0.015348221680171794,
+      "local_north_east": 0.027069037521431125,
+      "national_poorest": 0.03723308662757609,
+      "national_richest": 0.06982212939402715,
+      "national_london": 1606.7414444608057,
+      "national_north_east": -813.3403537430636,
+      "fairer_poorest": 0.027876945823931115,
+      "fairer_richest": 0.052276829420508285,
+      "fairer_london": 654.209751570627,
+      "fairer_north_east": -1120.9189442191139
     }
   },
   "checks": [

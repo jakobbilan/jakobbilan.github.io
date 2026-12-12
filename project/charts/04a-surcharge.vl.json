@@ -17,6 +17,10 @@
     {
       "name": "compare",
       "value": "E07000117"
+    },
+    {
+      "name": "surcharge",
+      "value": 1
     }
   ],
   "encoding": {
@@ -205,7 +209,16 @@
                 "type": "quantitative",
                 "format": ".3%"
               }
-            ]
+            ],
+            "opacity": {
+              "condition": {
+                "test": "datum.series == 'With the 2028 surcharge'",
+                "value": {
+                  "expr": "surcharge"
+                }
+              },
+              "value": 1
+            }
           }
         },
         {
@@ -271,6 +284,15 @@
             },
             "text": {
               "field": "series"
+            },
+            "opacity": {
+              "condition": {
+                "test": "datum.series == 'With the 2028 surcharge'",
+                "value": {
+                  "expr": "surcharge"
+                }
+              },
+              "value": 1
             }
           }
         },
@@ -348,6 +370,15 @@
                 ]
               },
               "legend": null
+            },
+            "opacity": {
+              "condition": {
+                "test": "datum.series == 'With the 2028 surcharge'",
+                "value": {
+                  "expr": "surcharge"
+                }
+              },
+              "value": 1
             }
           }
         }

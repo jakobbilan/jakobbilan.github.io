@@ -5,6 +5,8 @@ stay in step with the charts after each rebuild. Values keep full precision here
 rounding happens on the page through data-format.
 """
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -77,6 +79,8 @@ def surcharge(councils, council=config.SURCHARGE_COUNCIL, compare=config.COMPARE
     leader = councils.sort_values("sales_2m").iloc[-1]
     out.update({"sales_2m": total, "london_share": councils[councils.region == "London"].sales_2m.sum() / total,
                 "top_name": leader["name"], "top_sales": leader.sales_2m, "top_share": leader.sales_2m / total})
+    if "sales_all" in councils:
+        out["share_of_sales"] = total / councils.sales_all.sum()       # how rare a sale at £2m or more is
     return out
 
 
@@ -89,6 +93,9 @@ def energy(councils, england):
             out[f"outside_share_{suffix}"] = england[key] / england["fuel_poor"]
     if "outside_share_est" in out:
         out["inside_share_est"] = 1 - out["outside_share_est"]
+    if "outside_share_min" in out and "outside_share_max" in out:
+        out["inside_share_min"] = 1 - out["outside_share_max"]
+        out["inside_share_max"] = 1 - out["outside_share_min"]
     known = councils.dropna(subset=["fp_outside_ad", "fuel_poor"])
     for rank, (_, row) in enumerate(known.nlargest(3, "fp_outside_ad").iterrows(), start=1):
         out.update({f"top{rank}_name": row["name"], f"top{rank}_outside": row.fp_outside_ad,
@@ -141,6 +148,84 @@ def flat_tax(msoa, neutral):
             "local_councils_more": local["councils_more"], "councils": int(msoa.lad.nunique())}
 
 
+def slug(name):
+    return re.sub(r"[^a-z]+", "_", name.lower()).strip("_")
+
+
+def winners(msoa, neutral):
+    """One rate for all of England, raising today's total: the average change in a home's bill in each region
+    (bill at the rate on the area's average value, minus today's bill; weighted by homes), the share of each region's
+    homes in areas whose average bill would fall, and how many homes are in areas facing large changes."""
+    change = neutral * msoa.value - msoa.bill
+    w = msoa.dwellings
+    out = {}
+    for region, part in msoa.assign(change=change).groupby("region"):
+        out[f"change_{slug(region)}"] = float(np.average(part.change, weights=part.dwellings))
+        out[f"less_{slug(region)}"] = float((part.dwellings * (part.change < 0)).sum() / part.dwellings.sum())
+    for size in (1000, 2000):
+        out[f"rise_{size}"] = float((w * (change > size)).sum() / w.sum())
+    out["fall_500"] = float((w * (change < -500)).sum() / w.sum())
+    return out
+
+
+def options(msoa, neutral):
+    """The reforms side by side, for the conclusions: the bill as a share of household income in the poorest and
+    richest fifths of areas, and the average change in a home's bill in London and the North East. Rates: today's
+    bills; each council's own rate raising its current total (r_local); one rate for all of England raising today's
+    total; Fairer Share's 0.48%."""
+    out = {}
+    rates = {"today": msoa.bill / msoa.value, "local": msoa.r_local, "national": pd.Series(neutral, index=msoa.index),
+             "fairer": pd.Series(config.FAIRER_SHARE_RATE, index=msoa.index)}
+    for name, rate in rates.items():
+        bill = rate * msoa.value
+        if "income_group" in msoa and "net_income" in msoa:
+            for group in (1, msoa.income_group.max()):
+                part = msoa[msoa.income_group == group]
+                key = "poorest" if group == 1 else "richest"
+                out[f"{name}_{key}"] = float((bill[part.index] * part.dwellings).sum() / (part.net_income * part.dwellings).sum())
+        for region in ("London", "North East"):
+            part = msoa[msoa.region == region]
+            out[f"{name}_{slug(region)}"] = float(np.average((bill - msoa.bill)[part.index], weights=part.dwellings))
+    return out
+
+
+def places(msoa, councils, codes=config.PAIR):
+    """Where the unevenness sits. Bills rise with value far more within a council (one Band D, bands apart) than
+    between councils (each council's average bill against its average value), because Band D is lower where homes are
+    dearer. Elasticities are weighted by homes; share_between is the share of the variance in log(bill / value)
+    across small areas that lies between councils."""
+    w = msoa.dwellings.astype(float)
+    lv, lb, lr = np.log(msoa.value), np.log(msoa.bill), np.log(msoa.bill / msoa.value)
+
+    def slope(x, y, weights):
+        mx, my = np.average(x, weights=weights), np.average(y, weights=weights)
+        return float(np.average((x - mx) * (y - my), weights=weights) / np.average((x - mx) ** 2, weights=weights))
+
+    def within(series):
+        return series - series.groupby(msoa.lad).transform(lambda part: np.average(part, weights=w[part.index]))
+
+    within_lv, within_lb = within(lv), within(lb)
+    theta_within = float((w * within_lv * within_lb).sum() / (w * within_lv ** 2).sum())
+    known = councils.dropna(subset=["bill", "value", "band_d"])
+    cw = known.dwellings.astype(float)
+    theta_between = slope(np.log(known.value), np.log(known.bill), cw)
+    band_d_slope = slope(np.log(known.value), np.log(known.band_d), cw)
+    mean_lr = np.average(lr, weights=w)
+    total = np.average((lr - mean_lr) ** 2, weights=w)
+    by_council = msoa.assign(lr=lr, w=w).groupby("lad").apply(
+        lambda part: pd.Series({"mean": np.average(part.lr, weights=part.w), "w": part.w.sum()}), include_groups=False)
+    between = np.average((by_council["mean"] - mean_lr) ** 2, weights=by_council["w"])
+    out = {"theta_all": slope(lv, lb, w), "theta_within": theta_within, "theta_between": theta_between,
+           "twice_all": 2 ** slope(lv, lb, w), "twice_within": 2 ** theta_within, "twice_between": 2 ** theta_between,
+           "band_d_slope": band_d_slope, "share_between": float(between / total)}
+    for key in ("all", "within", "between"):
+        out[f"more_{key}"] = out[f"twice_{key}"] - 1           # a home worth twice as much pays this much more
+    for key, code in zip(("a", "b"), codes):
+        out[f"{key}_band_d"] = float(_row(councils, code)["band_d"])
+    out["band_d_ratio"] = out["a_band_d"] / out["b_band_d"]
+    return out
+
+
 def collect(tables, summary, results):
     england = summary["england"]
     councils = tables["councils"]
@@ -161,6 +246,9 @@ def collect(tables, summary, results):
         "fig4": surcharge(councils),
         "fig5": energy(councils, england),
         "fig6": flat_tax(tables["msoa"], england["revenue_neutral_rate"]),
+        "places": places(tables["msoa"], councils),
+        "reform": {**winners(tables["msoa"], england["revenue_neutral_rate"]),
+                   **options(tables["msoa"], england["revenue_neutral_rate"])},
     }
 
 
