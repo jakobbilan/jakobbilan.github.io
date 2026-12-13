@@ -1,5 +1,5 @@
-"""Every page of the site opens in a real browser without an error, on a laptop's screen and a phone's: the
-film runs, every chart draws, nothing scrolls sideways.
+"""Every page of the site opens in a real browser without an error, on a laptop's screen and a phone's: every
+chart draws and nothing scrolls sideways.
 
     pip install pytest playwright && python -m playwright install chromium
     python -m pytest tests/test_pages.py
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SIZES = [(1440, 900), (390, 844)]
 # what each page must show once scrolled through: how many charts, and anything else it depends on
 PAGES = {
-    "project.html": {"charts": 5, "ready": ".movie.is-ready"},
+    "project.html": {"charts": 7, "ready": None},
     "portfolio.html": {"charts": 18, "ready": None},
     "DevolutionDashboard.html": {"charts": 6, "ready": None},
 }
@@ -56,11 +56,12 @@ def offline_noise(text):
 ALLOWED = ("https://raw.githubusercontent.com/", "https://github.com/")
 
 
-def offline(page, site):
+def offline(context, site):
     """Every request to another site (a world map on a CDN, the World Bank's live API) is blocked, apart from
-    GitHub: the checks test this site, and a slow or failing outside service must never turn them red."""
-    page.route("**/*", lambda route: route.continue_()
-               if route.request.url.startswith((site,) + ALLOWED) else route.abort())
+    GitHub: the checks test this site, and a slow or failing outside service must never turn them red. The rule is
+    set on the browser context, before any page opens, so no request slips past it."""
+    context.route("**/*", lambda route: route.continue_()
+                  if route.request.url.startswith((site,) + ALLOWED) else route.abort())
 
 
 @pytest.mark.parametrize("size", SIZES, ids=["laptop", "phone"])
@@ -68,6 +69,8 @@ def offline(page, site):
 def test_page_opens_cleanly(site, browser, name, size):
     width, height = size
     context = browser.new_context(viewport={"width": width, "height": height}, is_mobile=width < 600, has_touch=width < 600)
+    context.set_default_timeout(30000)
+    offline(context, site)
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -75,7 +78,6 @@ def test_page_opens_cleanly(site, browser, name, size):
             if message.type == "error" and not offline_noise(message.text) else None)
     page.on("requestfailed", lambda request: errors.append("failed: " + request.url)
             if request.url.startswith(site) else None)
-    offline(page, site)
     page.goto(site + name, wait_until="networkidle")
     # scroll through, as a reader would, so every lazily drawn chart is drawn; the page grows as charts draw, so
     # keep going until the bottom stops moving
@@ -93,17 +95,3 @@ def test_page_opens_cleanly(site, browser, name, size):
     if expect["ready"]:
         assert page.evaluate(f"!!document.querySelector('{expect['ready']}')"), f"{expect['ready']} never appeared"
     context.close()
-
-
-def test_project_prints_its_film_figures(site, browser):
-    """Printing (or saving as PDF) puts still frames of figures 1 to 3, and the two streets, into the page."""
-    page = browser.new_page(viewport={"width": 1280, "height": 900})
-    offline(page, site)
-    page.goto(site + "project.html", wait_until="networkidle")
-    page.wait_for_selector(".movie.is-ready")
-    page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
-    assert page.evaluate("document.querySelectorAll('.print-frame').length") == 5
-    assert page.evaluate("document.querySelector('#figure-1 .print-frame').src.startsWith('data:image/')")
-    page.evaluate("window.dispatchEvent(new Event('afterprint'))")
-    assert page.evaluate("document.querySelectorAll('.print-frame').length") == 0
-    page.close()

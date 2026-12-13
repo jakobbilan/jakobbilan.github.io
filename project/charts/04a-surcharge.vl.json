@@ -21,6 +21,10 @@
     {
       "name": "surcharge",
       "value": 1
+    },
+    {
+      "name": "note",
+      "value": []
     }
   ],
   "encoding": {
@@ -481,6 +485,76 @@
           }
         }
       ]
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 500,
+        "color": "#ffffff",
+        "text": {
+          "expr": "note"
+        },
+        "stroke": "#ffffff",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "value": 6
+        },
+        "y": {
+          "value": {
+            "expr": "height - 3 * 16 - 6"
+          }
+        },
+        "color": null,
+        "size": null,
+        "opacity": null,
+        "tooltip": null
+      },
+      "name": "note-halo"
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 500,
+        "color": "#3d434b",
+        "text": {
+          "expr": "note"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": 6
+        },
+        "y": {
+          "value": {
+            "expr": "height - 3 * 16 - 6"
+          }
+        },
+        "color": null,
+        "size": null,
+        "opacity": null,
+        "tooltip": null
+      }
     }
   ]
 }

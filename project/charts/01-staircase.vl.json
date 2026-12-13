@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Council tax bill as a share of home value against home value, for every middle-layer super output area in England, with the median by value and two flat-tax reference lines.",
+  "description": "Scatter of England's 6,856 small areas (MSOAs): average home value against the average council tax bill as a share of that value, both on log scales, with the median line and the middle half of areas shaded. Steps light Burnley's and Westminster's areas, fold every area into its council's point, and add flat rates for comparison.",
   "width": "container",
   "height": 460,
   "padding": {
@@ -24,6 +24,22 @@
         "E07000117",
         "E09000033"
       ]
+    },
+    {
+      "name": "fold",
+      "value": 0
+    },
+    {
+      "name": "slope",
+      "value": ""
+    },
+    {
+      "name": "bandNote",
+      "value": []
+    },
+    {
+      "name": "foldNote",
+      "value": []
     }
   ],
   "encoding": {
@@ -137,8 +153,47 @@
             "type": "quantitative",
             "format": ","
           }
-        ]
-      }
+        ],
+        "x": {
+          "field": "xv"
+        },
+        "y": {
+          "field": "yv"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "value": "number",
+                  "rate_mix": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "value",
+              "rate_mix"
+            ]
+          },
+          "as": [
+            "cvalue",
+            "crate"
+          ]
+        },
+        {
+          "calculate": "isValid(datum.cvalue) ? pow(datum.value, 1 - fold) * pow(datum.cvalue, fold) : datum.value",
+          "as": "xv"
+        },
+        {
+          "calculate": "isValid(datum.crate) ? pow(datum.rate, 1 - fold) * pow(datum.crate, fold) : datum.rate",
+          "as": "yv"
+        }
+      ]
     },
     {
       "data": {
@@ -157,7 +212,9 @@
       "mark": {
         "type": "area",
         "color": "#cfd5dc",
-        "opacity": 0.6,
+        "opacity": {
+          "expr": "(0.6) * (1 - 0.75 * fold)"
+        },
         "interpolate": "monotone"
       },
       "encoding": {
@@ -187,7 +244,10 @@
         "type": "line",
         "color": "#16191d",
         "strokeWidth": 1.8,
-        "interpolate": "monotone"
+        "interpolate": "monotone",
+        "opacity": {
+          "expr": "(1) * (1 - 0.75 * fold)"
+        }
       },
       "encoding": {
         "tooltip": [
@@ -256,7 +316,10 @@
         "fill": "#ffffff",
         "stroke": "#ffffff",
         "strokeWidth": 4,
-        "strokeJoin": "round"
+        "strokeJoin": "round",
+        "opacity": {
+          "expr": "(1) * (1 - 0.75 * fold)"
+        }
       },
       "encoding": {
         "text": {
@@ -299,7 +362,10 @@
         "dx": 6,
         "fontSize": 11.5,
         "fontWeight": 500,
-        "color": "#16191d"
+        "color": "#16191d",
+        "opacity": {
+          "expr": "(1) * (1 - 0.75 * fold)"
+        }
       },
       "encoding": {
         "text": {
@@ -322,6 +388,37 @@
         }
       },
       "transform": [
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "value": "number",
+                  "rate_mix": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "value",
+              "rate_mix"
+            ]
+          },
+          "as": [
+            "cvalue",
+            "crate"
+          ]
+        },
+        {
+          "calculate": "isValid(datum.cvalue) ? pow(datum.value, 1 - fold) * pow(datum.cvalue, fold) : datum.value",
+          "as": "xv"
+        },
+        {
+          "calculate": "isValid(datum.crate) ? pow(datum.rate, 1 - fold) * pow(datum.crate, fold) : datum.rate",
+          "as": "yv"
+        },
         {
           "filter": "council != '' ? datum.lad == council : step >= 1 && indexof(pair, datum.lad) >= 0"
         }
@@ -362,7 +459,13 @@
             "type": "quantitative",
             "format": ".2%"
           }
-        ]
+        ],
+        "x": {
+          "field": "xv"
+        },
+        "y": {
+          "field": "yv"
+        }
       }
     },
     {
@@ -381,23 +484,54 @@
       },
       "transform": [
         {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "value": "number",
+                  "rate_mix": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "value",
+              "rate_mix"
+            ]
+          },
+          "as": [
+            "cvalue",
+            "crate"
+          ]
+        },
+        {
+          "calculate": "isValid(datum.cvalue) ? pow(datum.value, 1 - fold) * pow(datum.cvalue, fold) : datum.value",
+          "as": "xv"
+        },
+        {
+          "calculate": "isValid(datum.crate) ? pow(datum.rate, 1 - fold) * pow(datum.crate, fold) : datum.rate",
+          "as": "yv"
+        },
+        {
           "filter": "council != '' ? datum.lad == council : step >= 1 && indexof(pair, datum.lad) >= 0"
         },
         {
           "aggregate": [
             {
               "op": "median",
-              "field": "value",
+              "field": "xv",
               "as": "value"
             },
             {
               "op": "max",
-              "field": "rate",
+              "field": "yv",
               "as": "top"
             },
             {
               "op": "min",
-              "field": "rate",
+              "field": "yv",
               "as": "bottom"
             }
           ],
@@ -447,23 +581,54 @@
       },
       "transform": [
         {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "value": "number",
+                  "rate_mix": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "value",
+              "rate_mix"
+            ]
+          },
+          "as": [
+            "cvalue",
+            "crate"
+          ]
+        },
+        {
+          "calculate": "isValid(datum.cvalue) ? pow(datum.value, 1 - fold) * pow(datum.cvalue, fold) : datum.value",
+          "as": "xv"
+        },
+        {
+          "calculate": "isValid(datum.crate) ? pow(datum.rate, 1 - fold) * pow(datum.crate, fold) : datum.rate",
+          "as": "yv"
+        },
+        {
           "filter": "council != '' ? datum.lad == council : step >= 1 && indexof(pair, datum.lad) >= 0"
         },
         {
           "aggregate": [
             {
               "op": "median",
-              "field": "value",
+              "field": "xv",
               "as": "value"
             },
             {
               "op": "max",
-              "field": "rate",
+              "field": "yv",
               "as": "top"
             },
             {
               "op": "min",
-              "field": "rate",
+              "field": "yv",
               "as": "bottom"
             }
           ],
@@ -510,23 +675,54 @@
       },
       "transform": [
         {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "value": "number",
+                  "rate_mix": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "value",
+              "rate_mix"
+            ]
+          },
+          "as": [
+            "cvalue",
+            "crate"
+          ]
+        },
+        {
+          "calculate": "isValid(datum.cvalue) ? pow(datum.value, 1 - fold) * pow(datum.cvalue, fold) : datum.value",
+          "as": "xv"
+        },
+        {
+          "calculate": "isValid(datum.crate) ? pow(datum.rate, 1 - fold) * pow(datum.crate, fold) : datum.rate",
+          "as": "yv"
+        },
+        {
           "filter": "council != '' ? datum.lad == council : step >= 1 && indexof(pair, datum.lad) >= 0"
         },
         {
           "aggregate": [
             {
               "op": "median",
-              "field": "value",
+              "field": "xv",
               "as": "value"
             },
             {
               "op": "max",
-              "field": "rate",
+              "field": "yv",
               "as": "top"
             },
             {
               "op": "min",
-              "field": "rate",
+              "field": "yv",
               "as": "bottom"
             }
           ],
@@ -576,23 +772,54 @@
       },
       "transform": [
         {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "value": "number",
+                  "rate_mix": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "value",
+              "rate_mix"
+            ]
+          },
+          "as": [
+            "cvalue",
+            "crate"
+          ]
+        },
+        {
+          "calculate": "isValid(datum.cvalue) ? pow(datum.value, 1 - fold) * pow(datum.cvalue, fold) : datum.value",
+          "as": "xv"
+        },
+        {
+          "calculate": "isValid(datum.crate) ? pow(datum.rate, 1 - fold) * pow(datum.crate, fold) : datum.rate",
+          "as": "yv"
+        },
+        {
           "filter": "council != '' ? datum.lad == council : step >= 1 && indexof(pair, datum.lad) >= 0"
         },
         {
           "aggregate": [
             {
               "op": "median",
-              "field": "value",
+              "field": "xv",
               "as": "value"
             },
             {
               "op": "max",
-              "field": "rate",
+              "field": "yv",
               "as": "top"
             },
             {
               "op": "min",
-              "field": "rate",
+              "field": "yv",
               "as": "bottom"
             }
           ],
@@ -646,7 +873,7 @@
           3
         ],
         "opacity": {
-          "expr": "step >= 2 ? 1 : 0"
+          "expr": "step >= 3 ? 1 : 0"
         }
       },
       "encoding": {
@@ -681,7 +908,7 @@
         "dy": -4,
         "fontWeight": 500,
         "opacity": {
-          "expr": "step >= 2 ? 1 : 0"
+          "expr": "step >= 3 ? 1 : 0"
         },
         "fill": "#ffffff",
         "stroke": "#ffffff",
@@ -727,7 +954,7 @@
         "color": "#3d434b",
         "fontWeight": 500,
         "opacity": {
-          "expr": "step >= 2 ? 1 : 0"
+          "expr": "step >= 3 ? 1 : 0"
         },
         "dx": 2
       },
@@ -741,6 +968,204 @@
         "text": {
           "field": "text"
         }
+      }
+    },
+    {
+      "data": {
+        "url": "project/data/msoa_bins.csv",
+        "format": {
+          "parse": {
+            "bin": "number",
+            "value": "number",
+            "rate": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "n"
+            }
+          ]
+        },
+        {
+          "filter": "datum.n == 17"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 10,
+        "dy": -10,
+        "fontWeight": 600,
+        "fontSize": 13,
+        "color": "#16191d",
+        "opacity": {
+          "expr": "slope != '' && step <= 1 && fold < 0.05 ? 1 : 0"
+        },
+        "text": {
+          "expr": "slope"
+        }
+      },
+      "encoding": {}
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 500,
+        "color": "#ffffff",
+        "text": {
+          "expr": "bandNote"
+        },
+        "opacity": {
+          "expr": "step <= 1 && fold < 0.05 ? 1 : 0"
+        },
+        "stroke": "#ffffff",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 6"
+          }
+        },
+        "y": {
+          "value": 6
+        },
+        "color": null,
+        "size": null,
+        "opacity": null,
+        "tooltip": null,
+        "yOffset": null
+      },
+      "name": "bandNote-halo"
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 500,
+        "color": "#3d434b",
+        "text": {
+          "expr": "bandNote"
+        },
+        "opacity": {
+          "expr": "step <= 1 && fold < 0.05 ? 1 : 0"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 6"
+          }
+        },
+        "y": {
+          "value": 6
+        },
+        "color": null,
+        "size": null,
+        "opacity": null,
+        "tooltip": null,
+        "yOffset": null
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "text": {
+          "expr": "foldNote"
+        },
+        "opacity": {
+          "expr": "fold"
+        },
+        "stroke": "#ffffff",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 6"
+          }
+        },
+        "y": {
+          "value": 6
+        },
+        "color": null,
+        "size": null,
+        "opacity": null,
+        "tooltip": null,
+        "yOffset": null
+      },
+      "name": "foldNote-halo"
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "fontSize": 12,
+        "lineHeight": 16,
+        "fontWeight": 600,
+        "color": "#3d434b",
+        "text": {
+          "expr": "foldNote"
+        },
+        "opacity": {
+          "expr": "fold"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 6"
+          }
+        },
+        "y": {
+          "value": 6
+        },
+        "color": null,
+        "size": null,
+        "opacity": null,
+        "tooltip": null,
+        "yOffset": null
       }
     }
   ]

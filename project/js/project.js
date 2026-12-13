@@ -282,7 +282,28 @@
             });
     }
 
+    // Figure 2's third step folds every small area into its council's point, over most of a second
+    let foldFrame = 0;
+    function tweenFold(id, to) {
+        const view = views.get(id);
+        let from = to;
+        try { from = view ? view.signal("fold") : to; } catch (error) { from = to; }
+        cancelAnimationFrame(foldFrame);
+        if (!view || from === to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            setSignal(id, "fold", to, false);
+            return;
+        }
+        const begin = performance.now(), duration = 900;
+        (function frame(now) {
+            const t = Math.min(1, (now - begin) / duration);
+            const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            setSignal(id, "fold", from + (to - from) * e, false);
+            if (t < 1) foldFrame = requestAnimationFrame(frame);
+        })(begin);
+    }
+
     function setSignal(id, name, value, relayout) {
+        if (name === "step" && id === "chart-1") tweenFold(id, Number(value) === 2 ? 1 : 0);
         const view = views.get(id);
         if (!view) {
             queued.set(id, Object.assign(queued.get(id) || {}, { [name]: value }));
@@ -310,12 +331,17 @@
         const view = views.get(id);
         if (!view) return Promise.resolve();
         try {
-            return view.data(name, values).runAsync();
+            // the first rows a chart is given can bring axis labels it had no room for: it measures them again then
+            const first = !sized.has(id + "|" + name);
+            sized.add(id + "|" + name);
+            const changed = view.data(name, values);
+            return (first ? changed.resize() : changed).runAsync();
         } catch (error) {
             console.warn(id + ": no dataset " + name, error);
             return Promise.resolve();
         }
     }
+    const sized = new Set();
 
     // Every chart's space is reserved as soon as the page loads, so a chart that loads later, as the reader
     // scrolls or jumps past it, never pushes the rest of the page down
@@ -544,7 +570,7 @@
 
     const NEIGHBOURS = "project/geo/neighbours-2025.json";
     const BOUNDARIES = "project/geo/lad-2025-map.geojson";
-    const MAP_CHARTS = ["chart-3", "chart-6"];
+    const MAP_CHARTS = ["chart-1", "chart-3"];
     let neighbourMap = null;
     let boundaries = null;
 
@@ -741,6 +767,8 @@
         const council = councilRow(code);
         if (!council) return;
         MAP_CHARTS.forEach(function (id) { setSignal(id, "council", code); });
+        const home = code && councilRow(code);
+        setSignal("chart-6", "region", home ? home.region : "");
         document.querySelectorAll("input[data-council-search]").forEach(function (search) {
             if (targets(search).some(function (id) { return MAP_CHARTS.indexOf(id) >= 0; })) search.value = council.name;
         });
@@ -836,7 +864,7 @@
         const list = Object.keys(councils).map(function (code) {
             const c = councils[code];
             average[code] = c.total / c.homes;
-            return { lad: code, council: c.council, region: c.region, share_less: c.less / c.homes,
+            return { lad: code, council: c.council, region: c.region, share_less: c.less / c.homes, homes: c.homes,
                      bill_now: c.bills / c.homes, bill_flat: c.total / c.homes, change: c.total / c.bills - 1 };
         });
         const income = groups.filter(function (g) { return g.homes > 0 && g.incomes > 0; }).map(function (g) {
@@ -956,10 +984,25 @@
             });
             return out;
         }
+        // the councils' results, summed by region: the average change in a home's bill, and the share of homes paying less
+        function byRegion(shares) {
+            const sums = {};
+            Object.keys(shares).forEach(function (lad) {
+                const row = shares[lad];
+                if (!row.region || !row.homes) return;
+                const r = sums[row.region] || (sums[row.region] = { region: row.region, homes: 0, change: 0, less: 0 });
+                r.homes += row.homes;
+                r.change += row.homes * (row.bill_flat - row.bill_now);
+                r.less += row.homes * row.share_less;
+            });
+            return Object.keys(sums).sort().map(function (key) {
+                const r = sums[key];
+                return { region: r.region, change: r.change / r.homes, less: r.less / r.homes };
+            });
+        }
         function show(shares, groups) {
             return Promise.all(charts.map(function (id) {
-                return id === "chart-6b" ? setData(id, "groups", groups)
-                    : Promise.resolve(setSignal(id, "shares", shares, false));
+                return id === "chart-6b" ? setData(id, "groups", groups) : setData(id, "regions", byRegion(shares));
             }));
         }
 
@@ -1232,6 +1275,31 @@
             }
             fillStats();
             document.dispatchEvent(new CustomEvent("summary:ready"));
+            // figure 2's reading along the median: how much more an area worth twice as much pays
+            // the charts' own annotations, written from the data
+            const facts = summary.facts || {};
+            const places = facts.places;
+            const pct = function (x) { return Math.round(100 * x) + "%"; };
+            if (places && isFinite(places.more_all)) {
+                setSignal("chart-1", "slope", "Twice the value, a bill " + pct(places.more_all) + " higher");
+                setSignal("chart-1", "foldNote", [
+                    "Twice the value, within a council: +" + pct(places.more_within),
+                    "Twice the value, between councils: +" + pct(places.more_between),
+                    "Variation lying between councils: " + pct(places.share_between),
+                    "Band D: Burnley " + formatValue(places.a_band_d, "gbp") + ", Westminster " + formatValue(places.b_band_d, "gbp")
+                ]);
+            }
+            // the statutory band ladder (Local Government Finance Act 1992, s.5): Band H pays 18/6 of Band A; its
+            // lowest 1991 value, £320,001, is eight times Band A's highest, £40,000
+            setSignal("chart-1", "bandNote", ["Band H bill ÷ Band A bill: 3×", "1991 values, lowest Band H ÷ highest Band A: 8×"]);
+            const f4 = facts.fig4;
+            if (f4 && isFinite(f4.sales_2m)) {
+                setSignal("chart-4a", "note", [
+                    "£2m+ sales since " + formatValue(summary.sales_window[0], "month") + ": " + formatValue(f4.sales_2m, "int"),
+                    formatValue(f4.share_of_sales, "pct1") + " of all sales; " + pct(f4.london_share) + " in London",
+                    f4.top_name + ": " + pct(f4.top_share)
+                ]);
+            }
             // live numbers can change a headline's length, so the pinned figure is laid out again
             refit();
             document.querySelectorAll("[data-scrolly]").forEach(wireScrolly);
@@ -1240,6 +1308,12 @@
                     councils = rows;
                     wireCouncils();
                     wireLocate();
+                    // the two homes: what each council's average home would pay at one rate for all of England
+                    const neutral = summary.england && summary.england.revenue_neutral_rate;
+                    document.querySelectorAll("[data-flat-bill]").forEach(function (cell) {
+                        const row = councilRow(cell.dataset.flatBill);
+                        if (row && neutral) cell.textContent = formatValue(row.value * neutral, "gbp");
+                    });
                 })
                 .catch(function (error) {
                     console.error(error);

@@ -104,9 +104,7 @@
             <h2 id="cc2-title">CC2. Building: create your own visualisations</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
             <p><span class="draft">[Note]</span></p>
-        <figure class="chart scrolly wide scene-century" id="figure-cc2-1" data-scene="timeline" data-from="1910" aria-labelledby="title-figure-cc2-1">
-            <div class="scrolly-body">
-            <div class="scrolly-graphic">
+        <figure class="chart wide" id="figure-cc2-1" aria-labelledby="title-figure-cc2-1">
             <div class="chart-head">
                 <p class="chart-number">CC2, chart 1</p>
                 <h3 class="chart-title" id="title-figure-cc2-1">Share of pre-tax national income received by the top 1%</h3>
@@ -114,33 +112,12 @@
             </div>
             <div class="chart-body" id="cc2a" data-spec="charts/cc2a_wid_top1_pretax.json" data-height="340 280" data-needs="data/cc2a_wid_top1_pretax.csv"
                 role="img" aria-label="Line chart of the top 1% share of pre-tax national income in the United States, the United Kingdom and France since 1910."></div>
-            </div>
-            <div class="steps">
-                    <div class="step" data-beat data-to="1928"><div>
-                        <table class="facts">
-                            <caption>Top 1% share, 1928</caption>
-                            <tr><th scope="row">United States</th><td><span data-wid="United States" data-year="1928">–</span></td></tr>
-                            <tr><th scope="row">France</th><td><span data-wid="France" data-year="1928">–</span></td></tr>
-                        </table>
-                    </div></div>
-                    <div class="step" data-beat data-to="1980"><div>
-                        <table class="facts">
-                            <caption>Top 1% share, 1980</caption>
-                            <tr><th scope="row">United States</th><td><span data-wid="United States" data-year="1980">–</span></td></tr>
-                            <tr><th scope="row">France</th><td><span data-wid="France" data-year="1980">–</span></td></tr>
-                        </table>
-                    </div></div>
-                    <div class="step" data-beat data-to="latest"><div>
-                        <table class="facts">
-                            <caption>Top 1% share, latest year</caption>
-                            <tr><th scope="row">United States</th><td><span data-wid="United States" data-year="latest">–</span></td></tr>
-                            <tr><th scope="row">United Kingdom</th><td><span data-wid="United Kingdom" data-year="latest">–</span></td></tr>
-                            <tr><th scope="row">France</th><td><span data-wid="France" data-year="latest">–</span></td></tr>
-                        </table>
-                    </div></div>
-                    </div>
-            </div>
             <footer class="chart-foot">
+            <table class="facts facts-years">
+                <caption>Top 1% share of pre-tax national income</caption>
+                <thead><tr><th scope="col"></th><th scope="col">1928</th><th scope="col">1980</th><th scope="col">Latest year</th></tr></thead>
+                <tbody><tr><th scope="row">United States</th><td><span data-wid="United States" data-year="1928">–</span></td><td><span data-wid="United States" data-year="1980">–</span></td><td><span data-wid="United States" data-year="latest">–</span></td></tr><tr><th scope="row">United Kingdom</th><td>–</td><td>–</td><td><span data-wid="United Kingdom" data-year="latest">–</span></td></tr><tr><th scope="row">France</th><td><span data-wid="France" data-year="1928">–</span></td><td><span data-wid="France" data-year="1980">–</span></td><td><span data-wid="France" data-year="latest">–</span></td></tr></tbody>
+            </table>
                 <p class="chart-key">Income before taxes and most benefits. Gaps are years without estimates; the UK series starts in 1982.</p>
                 <p>Source: World Inequality Database (WID.world), via the Our World in Data chart API.</p>
                 <p class="chart-actions">
@@ -360,7 +337,7 @@
                 <h3 class="chart-title" id="title-figure-cc7-2">Greater Manchester: deprivation by neighbourhood</h3>
                 <p class="chart-subtitle">Decile within England, English Indices of Deprivation 2025</p>
             </div>
-            <div class="chart-body" id="cc7b" data-spec="charts/cc7b_gm_deprivation.json" data-height="500 380"
+            <div class="chart-body" id="cc7b" data-spec="charts/cc7b_gm_deprivation.json" data-height="500 380" data-renderer="canvas"
                 role="img" aria-label="Choropleth of Greater Manchester's 1,702 neighbourhoods coloured by deprivation decile, with council borders."></div>
             <footer class="chart-foot">
                 <p class="chart-key">1,702 neighbourhoods (LSOAs), coloured through a lookup on their area code; decile 1 is England’s most deprived 10%. Lines: council borders.</p>
@@ -515,7 +492,5 @@
         </section>
     </main>
     <script src="project/js/words.js" defer></script>
-    <script src="project/js/film.js" defer></script>
-    <script src="project/js/scenes.js" defer></script>
 </body>
 </html>

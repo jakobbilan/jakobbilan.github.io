@@ -1,0 +1,516 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Strip chart of England's 296 councils, one row per region: each council's average council tax bill as a share of its average home value (or, switched, its Band D bill divided by its average house price, the measure Mortgage Introducer used), on a log scale. Dots are sized by homes; Burnley and Westminster are marked, with any council the reader picks; the dashed line is England's average.",
+  "width": "container",
+  "height": 440,
+  "padding": {
+    "left": 4,
+    "right": 12,
+    "top": 6,
+    "bottom": 4
+  },
+  "data": {
+    "url": "project/data/councils.csv",
+    "format": {
+      "parse": {
+        "rate_mix": "number",
+        "rate_press": "number",
+        "dwellings": "number",
+        "value": "number",
+        "bill": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "measure",
+      "value": "mix"
+    },
+    {
+      "name": "council",
+      "value": ""
+    },
+    {
+      "name": "pair",
+      "value": [
+        "E07000117",
+        "E09000033"
+      ]
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "measure == 'press' ? datum.rate_press : datum.rate_mix",
+      "as": "r"
+    },
+    {
+      "filter": "isValid(datum.r) && datum.r > 0"
+    },
+    {
+      "calculate": "((toNumber(substring(datum.lad, 3)) * 7919) % 1000) / 1000 - 0.5",
+      "as": "jit"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "r",
+          "order": "descending"
+        }
+      ]
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "region",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "North East",
+        "North West",
+        "Yorkshire and The Humber",
+        "East Midlands",
+        "West Midlands",
+        "South West",
+        "East of England",
+        "South East",
+        "London"
+      ],
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontWeight": 600,
+        "labelLimit": 170,
+        "grid": true,
+        "gridColor": "#eef0f2",
+        "labelExpr": "width < 420 ? {'North East':'N East','North West':'N West','Yorkshire and The Humber':'Yorks & Humber','East Midlands':'E Midlands','West Midlands':'W Midlands','South West':'S West','East of England':'East','South East':'S East','London':'London'}[datum.value] : datum.value"
+      }
+    },
+    "yOffset": {
+      "field": "jit",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          -0.62,
+          0.62
+        ]
+      }
+    },
+    "x": {
+      "field": "r",
+      "type": "quantitative",
+      "scale": {
+        "type": "log",
+        "domain": [
+          0.0008,
+          0.025
+        ],
+        "clamp": true,
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          0.001,
+          0.002,
+          0.005,
+          0.01,
+          0.02
+        ],
+        "format": ".1~%",
+        "title": "Bill as a share of home value, a year (log scale)",
+        "grid": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "color": "#8f99a5",
+        "opacity": 0.5,
+        "stroke": "#ffffff",
+        "strokeWidth": 0.4
+      },
+      "encoding": {
+        "size": {
+          "field": "dwellings",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              10,
+              170
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Council"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Average home value",
+            "format": "$,.0f"
+          },
+          {
+            "field": "bill",
+            "type": "quantitative",
+            "title": "Average bill, before discounts",
+            "format": "$,.0f"
+          },
+          {
+            "field": "rate_mix",
+            "type": "quantitative",
+            "title": "Bill as share of value",
+            "format": ".2%"
+          },
+          {
+            "field": "rate_press",
+            "type": "quantitative",
+            "title": "Band D bill ÷ average price",
+            "format": ".2%"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "project/data/reference_rates.csv",
+        "format": {
+          "parse": {
+            "rate": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.key == 'neutral' && measure == 'mix'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#16191d",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "y": null,
+        "yOffset": null
+      }
+    },
+    {
+      "data": {
+        "url": "project/data/reference_rates.csv",
+        "format": {
+          "parse": {
+            "rate": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.key == 'neutral' && measure == 'mix'"
+        },
+        {
+          "calculate": "'England ' + format(datum.rate, '.2%')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "y": {
+          "expr": "height - 2"
+        },
+        "fontSize": 11.5,
+        "fontWeight": 600,
+        "color": "#16191d",
+        "dx": 4
+      },
+      "encoding": {
+        "x": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "y": null,
+        "yOffset": null,
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "indexof(pair, datum.lad) >= 0 || datum.lad == council || datum.rank == 1"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.2,
+        "opacity": 1
+      },
+      "encoding": {
+        "size": {
+          "field": "dwellings",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              10,
+              170
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum.lad == council",
+            "value": "#c4532d"
+          },
+          "value": "#1f4e8c"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Council"
+          },
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Average home value",
+            "format": "$,.0f"
+          },
+          {
+            "field": "bill",
+            "type": "quantitative",
+            "title": "Average bill, before discounts",
+            "format": "$,.0f"
+          },
+          {
+            "field": "rate_mix",
+            "type": "quantitative",
+            "title": "Bill as share of value",
+            "format": ".2%"
+          },
+          {
+            "field": "rate_press",
+            "type": "quantitative",
+            "title": "Band D bill ÷ average price",
+            "format": ".2%"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "indexof(pair, datum.lad) >= 0 || datum.lad == council || datum.rank == 1"
+        },
+        {
+          "calculate": "datum.name + ' ' + format(datum.r, '.2%')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": {
+          "expr": "datum.rank == 1 && indexof(pair, datum.lad) < 0 && datum.lad != council ? 17 : -13"
+        },
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "stroke": "#ffffff",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "align": {
+          "expr": "scale('x', datum.r) > width * 0.78 ? 'right' : scale('x', datum.r) < width * 0.22 ? 'left' : 'center'"
+        },
+        "dx": {
+          "expr": "scale('x', datum.r) > width * 0.78 ? 6 : scale('x', datum.r) < width * 0.22 ? -6 : 0"
+        }
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "indexof(pair, datum.lad) >= 0 || datum.lad == council || datum.rank == 1"
+        },
+        {
+          "calculate": "datum.name + ' ' + format(datum.r, '.2%')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": {
+          "expr": "datum.rank == 1 && indexof(pair, datum.lad) < 0 && datum.lad != council ? 17 : -13"
+        },
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "align": {
+          "expr": "scale('x', datum.r) > width * 0.78 ? 'right' : scale('x', datum.r) < width * 0.22 ? 'left' : 'center'"
+        },
+        "dx": {
+          "expr": "scale('x', datum.r) > width * 0.78 ? 6 : scale('x', datum.r) < width * 0.22 ? -6 : 0"
+        }
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.lad == council",
+            "value": "#c4532d"
+          },
+          "value": "#1f4e8c"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "datum.lad == pair[0] ? datum.r : 0",
+          "as": "ra"
+        },
+        {
+          "calculate": "datum.lad == pair[1] ? datum.r : 0",
+          "as": "rb"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "ra",
+              "as": "ra"
+            },
+            {
+              "op": "max",
+              "field": "rb",
+              "as": "rb"
+            }
+          ]
+        },
+        {
+          "calculate": "['Burnley ÷ Westminster, ' + (measure == 'press' ? 'Band D ÷ price' : 'actual bills') + ': ' + format(datum.ra / datum.rb, '.1f') + '×', 'Mortgage Introducer: “roughly 15 times”']",
+          "as": "lines"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": {
+          "expr": "width < 420 ? 11 : 12"
+        },
+        "lineHeight": 16,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "stroke": "#ffffff",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "text": {
+          "field": "lines"
+        },
+        "x": {
+          "value": 4
+        },
+        "y": {
+          "value": -2
+        },
+        "yOffset": null,
+        "size": null,
+        "color": null,
+        "tooltip": null
+      },
+      "name": "note-halo"
+    },
+    {
+      "transform": [
+        {
+          "calculate": "datum.lad == pair[0] ? datum.r : 0",
+          "as": "ra"
+        },
+        {
+          "calculate": "datum.lad == pair[1] ? datum.r : 0",
+          "as": "rb"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "ra",
+              "as": "ra"
+            },
+            {
+              "op": "max",
+              "field": "rb",
+              "as": "rb"
+            }
+          ]
+        },
+        {
+          "calculate": "['Burnley ÷ Westminster, ' + (measure == 'press' ? 'Band D ÷ price' : 'actual bills') + ': ' + format(datum.ra / datum.rb, '.1f') + '×', 'Mortgage Introducer: “roughly 15 times”']",
+          "as": "lines"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": {
+          "expr": "width < 420 ? 11 : 12"
+        },
+        "lineHeight": 16,
+        "fontWeight": 600,
+        "color": "#16191d"
+      },
+      "encoding": {
+        "text": {
+          "field": "lines"
+        },
+        "x": {
+          "value": 4
+        },
+        "y": {
+          "value": -2
+        },
+        "yOffset": null,
+        "size": null,
+        "color": null,
+        "tooltip": null
+      }
+    }
+  ]
+}

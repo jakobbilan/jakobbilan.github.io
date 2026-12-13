@@ -1078,3 +1078,133 @@ body.project-page > header {
         animation: none;
     }
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   A light, newspaper-style page: the two homes that open it, a short explainer, and a fact-check under each claim
+   --------------------------------------------------------------------------------------------------------------- */
+
+/* The two homes: side by side, photograph above, the numbers beneath */
+.homes {
+    margin: 0.5rem 0 2.4rem;
+}
+
+.homes-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.8rem, 2.4vw, 1.8rem);
+}
+
+.home img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 2px;
+    background: var(--tint);
+}
+
+.home .place {
+    margin: 0.75rem 0 0;
+    font: 700 1.35rem/1.2 var(--serif);
+    color: var(--ink);
+}
+
+.home .place > span {
+    display: block;
+}
+
+.home .place > span:not(.mini):not(.place-flat) {
+    margin-top: 0.1rem;
+    color: var(--ink-3);
+    font: 500 0.9375rem/1.35 var(--sans);
+}
+
+.home .place .mini {
+    margin-top: 0.55rem;
+    color: var(--ink);
+    font: 600 1rem/1.4 var(--sans);
+    font-variant-numeric: tabular-nums;
+}
+
+.home .place .place-flat {
+    margin-top: 0.3rem;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-2);
+    font: 500 0.9375rem/1.4 var(--sans);
+}
+
+.homes figcaption {
+    margin-top: 0.8rem;
+    color: var(--ink-3);
+    font: 500 0.8125rem/1.4 var(--sans);
+}
+
+@media (max-width: 40rem) {
+    .home .place {
+        font-size: 1.1rem;
+    }
+
+    .home .place .mini,
+    .home .place .place-flat {
+        font-size: 0.875rem;
+    }
+}
+
+/* How council tax is set: a quiet box after the aims */
+.explainer {
+    margin: 0 0 2.6rem;
+    padding: 1rem 1.2rem 0.9rem;
+    background: #f7f6f3;
+    border-radius: 2px;
+}
+
+.explainer > :first-child {
+    margin-top: 0;
+}
+
+/* Each claim is followed by its fact-check: the claim's own figure beside this project's estimate */
+.factcheck {
+    margin: -0.4rem 0 1.8rem;
+    padding: 0.2rem 0 0.2rem 1.1rem;
+    border-left: 3px solid var(--accent, #c4532d);
+}
+
+.factcheck .facts + .facts {
+    margin-top: 1rem;
+}
+
+.factcheck .facts caption {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* the councils strip and the reform's bars sit on the page's own white */
+.council-readout {
+    margin: 0.2rem 0 0.8rem;
+}
+
+/* Sources, listed: the source's name links to it; publisher, use and licence follow in small type */
+.sources {
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sources li {
+    margin: 0 0 0.55rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--rule);
+    font: 500 0.9375rem/1.45 var(--sans);
+}
+
+.sources .source-meta {
+    display: block;
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+}
+
+.table-head {
+    margin-top: 1.6rem;
+}

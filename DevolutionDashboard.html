@@ -23,7 +23,6 @@
     <script src="project/vendor/vega-5.33.1.min.js" defer></script>
     <script src="project/vendor/vega-lite-5.23.0.min.js" defer></script>
     <script src="project/vendor/vega-embed-6.29.0.min.js" defer></script>
-    <script src="project/js/film.js"></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -47,7 +46,7 @@
             <p class="byline"><a href="portfolio.html#cc6">Back to the portfolio</a><br>
                 <a href="https://colab.research.google.com/drive/1u_sDdEF_oGuNeZIoCYr9Q37NAkil97ks?usp=sharing" class="notebook">Colab notebook: downloading the six series with a loop</a></p>
         </div>
-        <figure class="chart wide dash scene-dash" aria-label="Six indicators for England's strategic authorities">
+        <figure class="chart wide dash" aria-label="Six indicators for England's strategic authorities">
                 <div class="dash-stage">
             <p class="dash-key">
                 <span><span class="swatch"></span>Greater Manchester</span>
@@ -55,7 +54,6 @@
                 <span><span class="swatch others"></span>Other strategic authorities</span>
                 <span><span class="swatch mayor"></span>2017: first Greater Manchester mayor elected</span>
             </p>
-            <p class="dash-year" aria-hidden="true"></p>
                 <!-- Six places for charts, c1 to c6, filled by the loop below -->
             <div class="dash-grid">
                 <div class="dash-cell">
@@ -102,7 +100,6 @@
                 </div>
             </div>
                 </div>
-                <div class="dash-track" aria-hidden="true"></div>
             <footer class="chart-foot">
                 <p class="chart-key">Hover or tap a chart for Greater Manchester, Greater London and the median authority in that year. Life expectancy is a three-year average, plotted at the last year of each period.</p>
                 <p>Sources: PP434 course files (jhellingsdata/LSE-PP434, week 7, strategic authority data): ONS regional accounts, Annual Survey of Hours and Earnings, Annual Population Survey, life expectancy for local areas and mid-year population estimates; DESNZ local authority greenhouse gas emissions.</p>
@@ -227,7 +224,7 @@
         function years(base, file) {
             fetch(base + file).then(r => r.json()).then(json => {
                 json.data.forEach(row => { first = Math.min(first, row.year); last = Math.max(last, row.year); });
-                if (window.Film) Film.refresh();
+                
             }).catch(() => {});
         }
         function drawYear(progress, still) {
@@ -240,11 +237,6 @@
             shown = year;
             views.forEach(view => view && view.signal("cut", year).runAsync());
         }
-        document.addEventListener("DOMContentLoaded", () => {
-            if (window.Film && window.matchMedia("(min-width: 62.01rem)").matches) {
-                Film.add(document.querySelector(".scene-dash"), { beats: ".dash-track", draw: drawYear });
-            }
-        });
 
         // Tooltips on touch screens close on scroll and with Escape, as on the project page
         function hideTooltips() {

@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import checks, compute, config, facts, fetch, hexmap, movie, read, sales, streets, worldbank
+from . import checks, compute, config, facts, fetch, hexmap, read, sales, worldbank
 
 MSOA_NAMES_URL = "https://houseofcommonslibrary.github.io/msoanames/MSOA-Names-2.2.csv"
 
@@ -303,18 +303,11 @@ def main(argv=None):
         fetch.log("checks failed; outputs left unchanged")
         return 1
     write_outputs(tables, summary, results, geo)
-    # the opening film reads one file built from the outputs just written
-    fetch.log(f"wrote {movie.build().relative_to(config.ROOT)}")
     # a saved copy of CC5's live World Bank chart, for when the API does not answer; never stops the update
     try:
         fetch.log(f"World Bank copy: {worldbank.save()}")
     except Exception as error:
         fetch.log(f"World Bank copy: not refreshed ({error})")
-    # the two streets' models are fetched once; a failure here never stops the data update
-    try:
-        fetch.log(f"streets: {streets.build().relative_to(config.ROOT)}")
-    except Exception as error:
-        fetch.log(f"streets: not built ({error})")
     fetch.log(f"wrote {config.OUT_DATA.relative_to(config.ROOT)} and {config.OUT_GEO.relative_to(config.ROOT)}")
     return 0
 

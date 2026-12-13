@@ -59,6 +59,146 @@
   },
   "layer": [
     {
+      "data": {
+        "values": [
+          {
+            "date": "2005-04-01",
+            "label": "April 2005: Wales revalues, on 2003 values"
+          }
+        ],
+        "format": {
+          "parse": {
+            "date": "date"
+          }
+        }
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#5b636d",
+        "strokeDash": [
+          2,
+          3
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "y": null,
+        "color": null
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "date": "2005-04-01",
+            "label": "April 2005: Wales revalues, on 2003 values"
+          }
+        ],
+        "format": {
+          "parse": {
+            "date": "date"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "dx": -5,
+        "y": 22,
+        "fontSize": 11.5,
+        "color": "#3d434b",
+        "opacity": {
+          "expr": "width < 420 ? 0 : 1"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "y": null,
+        "text": {
+          "field": "label"
+        },
+        "color": null
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "date": "2007-04-01",
+            "label": "April 2007: England’s revaluation due, cancelled in 2006"
+          }
+        ],
+        "format": {
+          "parse": {
+            "date": "date"
+          }
+        }
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#5b636d",
+        "strokeDash": [
+          3,
+          3
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "y": null,
+        "color": null
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "date": "2007-04-01",
+            "label": "April 2007: England’s revaluation due, cancelled in 2006"
+          }
+        ],
+        "format": {
+          "parse": {
+            "date": "date"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 5,
+        "y": 4,
+        "fontSize": 11.5,
+        "color": "#3d434b",
+        "opacity": {
+          "expr": "width < 420 ? 0 : 1"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "y": null,
+        "text": {
+          "field": "label"
+        },
+        "color": null
+      }
+    },
+    {
       "transform": [
         {
           "filter": "datum.group == 'Other'"
@@ -240,6 +380,141 @@
             "format": ",.3~r"
           }
         ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 1
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "measure == 'multiple'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#16191d",
+        "strokeWidth": 1.4
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "x": null,
+        "color": null
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 1,
+            "label": "Council tax bands in England and Scotland: still 1991 values"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "measure == 'multiple'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 11.5,
+        "fontWeight": 600,
+        "color": "#16191d"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "x": {
+          "value": {
+            "expr": "width - 4"
+          }
+        },
+        "text": {
+          "value": {
+            "expr": "width < 420 ? 'Bands: 1991 values' : 'Council tax bands in England and Scotland: still 1991 values'"
+          }
+        },
+        "color": null
+      }
+    },
+    {
+      "name": "phone-dates-halo",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 11.5,
+        "lineHeight": 15,
+        "color": "#ffffff",
+        "text": [
+          "Dotted lines: April 2005, Wales revalues;",
+          "April 2007, England’s revaluation cancelled"
+        ],
+        "opacity": {
+          "expr": "width < 420 ? 1 : 0"
+        },
+        "stroke": "#ffffff",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "value": 4
+        },
+        "y": {
+          "value": 2
+        },
+        "color": null
+      }
+    },
+    {
+      "name": "phone-dates",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 11.5,
+        "lineHeight": 15,
+        "color": "#3d434b",
+        "text": [
+          "Dotted lines: April 2005, Wales revalues;",
+          "April 2007, England’s revaluation cancelled"
+        ],
+        "opacity": {
+          "expr": "width < 420 ? 1 : 0"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": 4
+        },
+        "y": {
+          "value": 2
+        },
+        "color": null
       }
     }
   ]

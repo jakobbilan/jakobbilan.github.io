@@ -1,0 +1,144 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Bar chart of the average change in a home's yearly council tax bill in each English region under the reform set by the slider and the buttons above it.",
+  "width": "container",
+  "height": 320,
+  "padding": {
+    "left": 4,
+    "right": 16,
+    "top": 4,
+    "bottom": 4
+  },
+  "data": {
+    "name": "regions",
+    "values": []
+  },
+  "params": [
+    {
+      "name": "region",
+      "value": ""
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "(datum.change >= 0.5 ? '+£' : datum.change <= -0.5 ? '−£' : '£') + format(abs(datum.change), ',.0f')",
+      "as": "label"
+    },
+    {
+      "calculate": "max(datum.change, 0)",
+      "as": "labelx"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "region",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "change",
+        "order": "descending"
+      },
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 8,
+        "labelFontWeight": 600,
+        "labelLimit": 180
+      }
+    },
+    "x": {
+      "field": "change",
+      "type": "quantitative",
+      "title": "Average change in a home’s bill, a year",
+      "scale": {
+        "nice": true
+      },
+      "axis": {
+        "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + '£' + format(abs(datum.value), ',.0f')",
+        "grid": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.68
+        }
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.change > 0",
+            "value": "#c4532d"
+          },
+          "value": "#1f4e8c"
+        },
+        "opacity": {
+          "condition": {
+            "test": "region == '' || datum.region == region",
+            "value": 1
+          },
+          "value": 0.35
+        },
+        "tooltip": [
+          {
+            "field": "region",
+            "title": "Region"
+          },
+          {
+            "field": "label",
+            "title": "Average change, a year"
+          },
+          {
+            "field": "less",
+            "type": "quantitative",
+            "title": "Homes in areas paying less",
+            "format": ".0%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#16191d",
+        "align": "left",
+        "dx": 5
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        },
+        "x": {
+          "field": "labelx",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#16191d",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": null
+      }
+    }
+  ]
+}
