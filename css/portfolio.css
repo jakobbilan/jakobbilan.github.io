@@ -327,3 +327,8 @@
     padding-top: 0.1rem;
     padding-bottom: 0.1rem;
 }
+
+/* CC8: link from the two charts to the full data story (pub-vat-cut.html) */
+.story-link {
+    font: 600 0.9375rem/1.4 var(--sans);
+}

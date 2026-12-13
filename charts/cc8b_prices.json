@@ -1,49 +1,64 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Change in London pub prices for food and soft drinks minus the change for alcohol, from July 2019 to mid-March 2020 to each VAT period (and, as a placebo, from the year before, when no tax changed), in percentage points, with 95% intervals from resampling pubs 2,000 times, against the change that full pass-through of the VAT cut implies.",
+  "description": "For each period, the change in pub prices for food and non-alcoholic drinks minus the change for alcohol in the same pubs, against July 2019 to mid-March 2020, with 95% intervals from 1,999 resamples of chains and independent pubs; shaded: the change full pass-through of the cut implies (−12.5% at 5% VAT, −6.25% at 12.5%). First row: the same test for a pretend cut in July 2018, a placebo.",
   "width": "container",
-  "height": 250,
-  "padding": {
-    "top": 8,
-    "right": 12,
-    "bottom": 4,
-    "left": 4
-  },
+  "height": 320,
   "data": {
-    "url": "data/cc8_vat_did.csv",
+    "url": "data/cc8_vat_periods.csv",
     "format": {
       "parse": {
-        "order": "number",
-        "did": "number",
+        "row": "number",
+        "gap": "number",
         "lo": "number",
         "hi": "number",
-        "benchmark": "number",
-        "food_change": "number",
-        "alcohol_change": "number",
-        "food_pairs": "number",
-        "alcohol_pairs": "number",
-        "pubs": "number"
+        "full": "number",
+        "passed_on": "number",
+        "passed_on_lo": "number",
+        "passed_on_hi": "number",
+        "pubs": "number",
+        "items_food": "number",
+        "items_alcohol": "number",
+        "quotes": "number"
       }
     }
   },
-  "encoding": {
-    "y": {
-      "field": "period",
-      "type": "nominal",
-      "title": null,
-      "sort": {
-        "field": "order"
-      },
-      "axis": {
-        "labelFontSize": 12,
-        "labelPadding": 10,
-        "domain": false,
-        "ticks": false
-      }
+  "transform": [
+    {
+      "calculate": "datum.row + 0.16",
+      "as": "ybar"
+    },
+    {
+      "calculate": "datum.row - 0.36",
+      "as": "ylab"
+    },
+    {
+      "calculate": "datum.row - 0.13",
+      "as": "ydate"
+    },
+    {
+      "calculate": "{'title': datum.label + ', ' + datum.dates, 'Food minus alcohol, same pubs': (round(datum.gap * 10) / 10 == 0 ? '' : round(datum.gap * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.gap * 10) / 10), '.1f') + '%', '95% interval': (round(datum.lo * 10) / 10 == 0 ? '' : round(datum.lo * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.lo * 10) / 10), '.1f') + '%' + ' to ' + (round(datum.hi * 10) / 10 == 0 ? '' : round(datum.hi * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.hi * 10) / 10), '.1f') + '%', 'If passed on in full': datum.full < 0 ? '−' + format(abs(datum.full), '.2~f') + '%' : 'no change in tax', 'Share of the cut passed on': isValid(datum.passed_on) ? format(datum.passed_on, '.0f') + '% (' + format(datum.passed_on_lo, '.0f') + '% to ' + format(datum.passed_on_hi, '.0f') + '%)' : '–', 'Pubs': format(datum.pubs, ','), 'Items (food, drinks)': format(datum.items_food, ',') + ', ' + format(datum.items_alcohol, ',')}",
+      "as": "card"
+    },
+    {
+      "calculate": "datum.full < 0 ? 'Full pass-through: −' + format(abs(datum.full), '.2~f') + '%' : ''",
+      "as": "full_long"
+    },
+    {
+      "calculate": "datum.full < 0 ? '−' + format(abs(datum.full), '.2~f') + '%' : ''",
+      "as": "full_short"
+    },
+    {
+      "calculate": "(round(datum.gap * 10) / 10 == 0 ? '' : round(datum.gap * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.gap * 10) / 10), '.1f') + '%'",
+      "as": "gl"
+    },
+    {
+      "calculate": "datum.row == 0 ? '#7a828c' : '#16191d'",
+      "as": "tone"
     }
-  },
+  ],
   "layer": [
     {
+      "name": "zero",
       "data": {
         "values": [
           {
@@ -58,29 +73,14 @@
       },
       "encoding": {
         "x": {
-          "field": "x",
-          "type": "quantitative"
-        },
-        "y": null
-      }
-    },
-    {
-      "mark": {
-        "type": "tick",
-        "color": "#c4532d",
-        "thickness": 2,
-        "size": 22
-      },
-      "encoding": {
-        "x": {
-          "field": "benchmark",
           "type": "quantitative",
-          "title": "Food minus alcohol, percentage points",
+          "title": "Food minus alcohol in the same pubs, %",
           "scale": {
             "domain": [
               -15,
               10
-            ]
+            ],
+            "nice": false
           },
           "axis": {
             "values": [
@@ -91,67 +91,118 @@
               5,
               10
             ],
-            "format": "+d"
-          }
-        },
-        "tooltip": [
-          {
-            "field": "period",
-            "title": "Period"
+            "grid": true,
+            "gridColor": "#eceef1",
+            "domain": false,
+            "tickSize": 0,
+            "labelPadding": 8,
+            "labelExpr": "datum.value == 0 ? '0' : (datum.value > 0 ? '+' : '−') + abs(datum.value) + '%'"
           },
-          {
-            "field": "did",
-            "title": "Food minus alcohol (points)",
-            "format": "+.1f"
-          },
-          {
-            "field": "lo",
-            "title": "95% interval, low",
-            "format": "+.1f"
-          },
-          {
-            "field": "hi",
-            "title": "95% interval, high",
-            "format": "+.1f"
-          },
-          {
-            "field": "benchmark",
-            "title": "If passed on in full",
-            "format": "+.1f"
-          },
-          {
-            "field": "food_change",
-            "title": "Food and soft drinks, change (%)",
-            "format": "+.1f"
-          },
-          {
-            "field": "alcohol_change",
-            "title": "Alcohol, change (%)",
-            "format": "+.1f"
-          },
-          {
-            "field": "pubs",
-            "title": "Pubs",
-            "format": ","
-          },
-          {
-            "field": "food_pairs",
-            "title": "Food items matched",
-            "format": ","
-          },
-          {
-            "field": "alcohol_pairs",
-            "title": "Drinks matched",
-            "format": ","
-          }
-        ]
+          "field": "x"
+        }
       }
     },
     {
+      "name": "ghost",
+      "transform": [
+        {
+          "filter": "datum.full < 0"
+        }
+      ],
       "mark": {
         "type": "rule",
-        "strokeWidth": 2,
-        "color": "#3d434b"
+        "strokeWidth": 18,
+        "color": "#f4ddd4",
+        "strokeCap": "butt"
+      },
+      "encoding": {
+        "x": {
+          "field": "full",
+          "type": "quantitative"
+        },
+        "x2": {
+          "datum": 0
+        },
+        "y": {
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -0.66,
+              3.5
+            ],
+            "reverse": true,
+            "nice": false,
+            "zero": false
+          },
+          "axis": null,
+          "field": "ybar"
+        },
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "ghost_tick",
+      "transform": [
+        {
+          "filter": "datum.full < 0"
+        }
+      ],
+      "mark": {
+        "type": "tick",
+        "orient": "vertical",
+        "size": 18,
+        "thickness": 2,
+        "color": "#c4532d"
+      },
+      "encoding": {
+        "x": {
+          "field": "full",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "ybar",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "name": "ghost_label",
+      "transform": [
+        {
+          "filter": "datum.full < 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 7,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#9a3d1f"
+      },
+      "encoding": {
+        "x": {
+          "field": "full",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "ybar",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "full_long"
+        }
+      }
+    },
+    {
+      "name": "ci",
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2
       },
       "encoding": {
         "x": {
@@ -161,168 +212,144 @@
         "x2": {
           "field": "hi"
         },
-        "tooltip": [
-          {
-            "field": "period",
-            "title": "Period"
-          },
-          {
-            "field": "did",
-            "title": "Food minus alcohol (points)",
-            "format": "+.1f"
-          },
-          {
-            "field": "lo",
-            "title": "95% interval, low",
-            "format": "+.1f"
-          },
-          {
-            "field": "hi",
-            "title": "95% interval, high",
-            "format": "+.1f"
-          },
-          {
-            "field": "benchmark",
-            "title": "If passed on in full",
-            "format": "+.1f"
-          },
-          {
-            "field": "food_change",
-            "title": "Food and soft drinks, change (%)",
-            "format": "+.1f"
-          },
-          {
-            "field": "alcohol_change",
-            "title": "Alcohol, change (%)",
-            "format": "+.1f"
-          },
-          {
-            "field": "pubs",
-            "title": "Pubs",
-            "format": ","
-          },
-          {
-            "field": "food_pairs",
-            "title": "Food items matched",
-            "format": ","
-          },
-          {
-            "field": "alcohol_pairs",
-            "title": "Drinks matched",
-            "format": ","
-          }
-        ]
+        "y": {
+          "field": "ybar",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "tone",
+          "type": "nominal",
+          "scale": null
+        },
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        }
       }
     },
     {
+      "name": "dot",
       "mark": {
         "type": "point",
         "filled": true,
-        "size": 90,
-        "color": "#16191d",
-        "opacity": 1
+        "size": 95,
+        "opacity": 1,
+        "stroke": "white",
+        "strokeWidth": 1.5
       },
       "encoding": {
         "x": {
-          "field": "did",
+          "field": "gap",
           "type": "quantitative"
         },
-        "tooltip": [
-          {
-            "field": "period",
-            "title": "Period"
-          },
-          {
-            "field": "did",
-            "title": "Food minus alcohol (points)",
-            "format": "+.1f"
-          },
-          {
-            "field": "lo",
-            "title": "95% interval, low",
-            "format": "+.1f"
-          },
-          {
-            "field": "hi",
-            "title": "95% interval, high",
-            "format": "+.1f"
-          },
-          {
-            "field": "benchmark",
-            "title": "If passed on in full",
-            "format": "+.1f"
-          },
-          {
-            "field": "food_change",
-            "title": "Food and soft drinks, change (%)",
-            "format": "+.1f"
-          },
-          {
-            "field": "alcohol_change",
-            "title": "Alcohol, change (%)",
-            "format": "+.1f"
-          },
-          {
-            "field": "pubs",
-            "title": "Pubs",
-            "format": ","
-          },
-          {
-            "field": "food_pairs",
-            "title": "Food items matched",
-            "format": ","
-          },
-          {
-            "field": "alcohol_pairs",
-            "title": "Drinks matched",
-            "format": ","
-          }
-        ]
+        "y": {
+          "field": "ybar",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "tone",
+          "type": "nominal",
+          "scale": null
+        },
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        }
       }
     },
     {
+      "name": "value",
       "mark": {
         "type": "text",
         "align": "left",
-        "dx": 10,
-        "dy": -11,
+        "baseline": "middle",
+        "dx": 8,
         "fontSize": 12,
-        "fontWeight": 600,
-        "color": "#16191d"
+        "fontWeight": 600
       },
       "encoding": {
         "x": {
-          "field": "did",
+          "field": "hi",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "ybar",
           "type": "quantitative"
         },
         "text": {
-          "field": "did",
-          "format": "+.1f"
+          "field": "gl"
+        },
+        "color": {
+          "field": "tone",
+          "type": "nominal",
+          "scale": null
         }
       }
     },
     {
-      "transform": [
-        {
-          "filter": "datum.order == 1"
-        }
-      ],
+      "name": "label",
       "mark": {
         "type": "text",
-        "align": "center",
-        "dy": -17,
-        "fontSize": 11,
-        "color": "#c4532d"
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 12.5,
+        "fontWeight": 600
       },
       "encoding": {
         "x": {
-          "field": "benchmark",
+          "datum": -15
+        },
+        "y": {
+          "field": "ylab",
           "type": "quantitative"
         },
         "text": {
-          "value": "Full pass-through"
+          "field": "label"
+        },
+        "color": {
+          "field": "tone",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "name": "dates",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "fontSize": 11.5,
+        "color": "#5b636d"
+      },
+      "encoding": {
+        "x": {
+          "datum": -15
+        },
+        "y": {
+          "field": "ydate",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "dates"
         }
       }
     }
-  ]
+  ],
+  "usermeta": {
+    "compactSet": [
+      [
+        "layer.3.encoding.text.field",
+        "full_short"
+      ],
+      [
+        "layer.7.mark.fontSize",
+        12
+      ],
+      [
+        "layer.8.mark.fontSize",
+        11
+      ]
+    ]
+  }
 }

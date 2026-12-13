@@ -1,0 +1,45 @@
+<!-- Replaces the whole <section id="cc8"> in portfolio.html. -->
+        <section id="cc8" aria-labelledby="cc8-title">
+            <h2 id="cc8-title">CC8 · Big data: extracting a story from millions of prices</h2>
+            <p class="lead"><span class="draft">Pubs kept the 2020 VAT cut on food: menu prices did not fall</span></p>
+        <figure class="chart wide" id="figure-cc8-1" aria-labelledby="title-figure-cc8-1">
+            <div class="chart-head">
+                <p class="chart-number">CC8 · Chart 1</p>
+                <h3 class="chart-title" id="title-figure-cc8-1"><span class="draft">Pub food did not get cheaper when its VAT was cut</span></h3>
+                <p class="chart-subtitle"><span class="draft">Price index for the same dishes and drinks in the same pubs, July 2019 to mid-March 2020 = 100</span></p>
+            </div>
+            <div class="chart-body" id="cc8a" data-spec="charts/cc8a_prices.json" data-needs="data/cc8_vat_quarterly.csv" data-height="380 320"
+                role="img" aria-label="Line chart, 2018 to 2022: prices of the same items in the same pubs. Food and non-alcoholic drinks, and alcohol, move together through the VAT cut; a dashed line, the food price had the cut been passed on in full, sits about 12 points lower."></div>
+            <footer class="chart-foot">
+                <p class="chart-key">Repeat-sales index by quarter: each dish or drink is compared only with itself, at the same pub. 1,536 pubs that sell both food and alcohol; 213,483 prices of 71,133 items. Dashed: the alcohol index times the quarter’s average of (1 + VAT on food) ÷ 1.2. Quarters with fewer than 40 pubs (lockdowns) left out; cider left out (its VAT rate was disputed).</p>
+                <p>Source: LSE Growth Lab, AutoCPI (menu photos); VAT rates: HMRC; own calculation.</p>
+                <p class="chart-actions">
+                    <a href="data/cc8_vat_quarterly.csv" download>Data (CSV)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc8_vat_passthrough.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc8a_prices.json">Chart specification</a>
+                    <button type="button" data-save="cc8a">Save image</button>
+                </p>
+            </footer>
+        </figure>
+        <figure class="chart wide" id="figure-cc8-2" aria-labelledby="title-figure-cc8-2">
+            <div class="chart-head">
+                <p class="chart-number">CC8 · Chart 2</p>
+                <h3 class="chart-title" id="title-figure-cc8-2"><span class="draft">Relative to alcohol, food prices held level instead of falling 12.5%</span></h3>
+                <p class="chart-subtitle"><span class="draft">Change in food prices minus the change in alcohol prices in the same pubs, %, with 95% intervals</span></p>
+            </div>
+            <div class="chart-body" id="cc8b" data-spec="charts/cc8b_prices.json" data-needs="data/cc8_vat_periods.csv" data-height="320 360"
+                role="img" aria-label="Dot chart with 95% intervals for four periods. A pretend cut in July 2018 shows no gap. While VAT on food was 5%, food prices changed by +0.8% relative to alcohol in the same pubs (interval −3.2% to +4.4%), against −12.5% had the cut been passed on in full."></div>
+            <footer class="chart-foot">
+                <p class="chart-key">Dots: the change in food and non-alcoholic drink prices minus the change in alcohol prices at the same pubs, against July 2019 to mid-March 2020. Lines: 95% intervals from 1,999 resamples of chains and independent pubs. Shaded: the change full pass-through implies. First row: the same test for a pretend cut two years earlier, a placebo.</p>
+                <p>Source: LSE Growth Lab, AutoCPI (menu photos); own calculation.</p>
+                <p class="chart-actions">
+                    <a href="data/cc8_vat_periods.csv" download>Data (CSV)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc8_vat_passthrough.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc8b_prices.json">Chart specification</a>
+                    <button type="button" data-save="cc8b">Save image</button>
+                </p>
+            </footer>
+        </figure>
+            <p class="comment" data-maxwords="50"><span class="draft">I followed 71,133 dishes and drinks in 1,536 pubs through the 2020–22 VAT cut on food. Food prices kept pace with alcohol, whose VAT never changed, instead of falling 12.5% relative to it. A pretend 2018 cut finds nothing; none of 25 further checks finds significant pass-through.</span></p>
+            <p class="story-link"><a href="pub-vat-cut.html">The full data story: scroll-through chart, method, placebo test and 25 checks</a></p>
+        </section>

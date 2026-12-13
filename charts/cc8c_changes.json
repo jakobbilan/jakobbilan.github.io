@@ -1,0 +1,253 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Each item's median price while VAT on food was 5% (July 2020 to September 2021) against its median in July 2019 to mid-March 2020, for pubs' food and non-alcoholic drinks and for their alcohol, grouped into bands of change. Highlighted: the band full pass-through of the cut (−12.5%) would have put food prices in.",
+  "width": "container",
+  "height": 420,
+  "data": {
+    "url": "data/cc8_vat_changes.csv",
+    "format": {
+      "parse": {
+        "items": "number",
+        "share": "number",
+        "order": "number",
+        "pubs": "number",
+        "total": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "{'title': (datum.kind == 'food' ? 'Food and non-alcoholic drinks' : 'Alcohol') + ': ' + datum.band, 'Share of items': format(datum.share, '.1f') + '%', 'Items': format(datum.items, ',') + ' of ' + format(datum.total, ','), 'Pubs': format(datum.pubs, ',')}",
+      "as": "card"
+    },
+    {
+      "calculate": "format(datum.share, '.0f') + '%'",
+      "as": "sl"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "band",
+      "type": "ordinal",
+      "sort": null,
+      "scale": {
+        "domain": [
+          "Below −20%",
+          "−20 to −15%",
+          "−15 to −10%",
+          "−10 to −5%",
+          "−5 to 0%",
+          "No change (±0.5%)",
+          "0 to +5%",
+          "+5 to +10%",
+          "+10 to +15%",
+          "+15 to +20%",
+          "Above +20%"
+        ]
+      },
+      "title": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelFontSize": 12,
+        "labelFontWeight": {
+          "condition": {
+            "test": "datum.value == 'No change (±0.5%)' || datum.value == '−15 to −10%'",
+            "value": 600
+          },
+          "value": 400
+        },
+        "labelColor": {
+          "condition": {
+            "test": "datum.value == '−15 to −10%'",
+            "value": "#9a3d1f"
+          },
+          "value": "#3d434b"
+        }
+      }
+    }
+  },
+  "layer": [
+    {
+      "name": "highlight",
+      "transform": [
+        {
+          "filter": "datum.band == '−15 to −10%' && datum.kind == 'food'"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "color": "#fbeee9",
+        "width": {
+          "band": 1.0
+        }
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "x2": {
+          "datum": 50
+        }
+      }
+    },
+    {
+      "name": "bars",
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.36
+        },
+        "cornerRadiusEnd": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "share",
+          "type": "quantitative",
+          "title": "Share of items, %",
+          "scale": {
+            "domain": [
+              0,
+              50
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ],
+            "grid": true,
+            "gridColor": "#eceef1",
+            "domain": false,
+            "tickSize": 0,
+            "labelExpr": "datum.value + '%'"
+          }
+        },
+        "yOffset": {
+          "field": "kind",
+          "sort": [
+            "food",
+            "alcohol"
+          ],
+          "scale": {
+            "paddingInner": 0.1
+          }
+        },
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "food",
+              "alcohol"
+            ],
+            "range": [
+              "#c4532d",
+              "#1f4e8c"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "title": null,
+            "symbolType": "square",
+            "labelLimit": 320,
+            "labelExpr": "datum.value == 'food' ? 'Food and non-alcoholic drinks (VAT cut)' : 'Alcohol (VAT unchanged)'"
+          }
+        },
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "values",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 5,
+        "fontSize": 11
+      },
+      "encoding": {
+        "x": {
+          "field": "share",
+          "type": "quantitative"
+        },
+        "yOffset": {
+          "field": "kind",
+          "sort": [
+            "food",
+            "alcohol"
+          ]
+        },
+        "text": {
+          "field": "sl"
+        },
+        "color": {
+          "field": "kind",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "food",
+              "alcohol"
+            ],
+            "range": [
+              "#c4532d",
+              "#1f4e8c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "full_note",
+      "transform": [
+        {
+          "filter": "datum.band == '−15 to −10%' && datum.kind == 'food'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
+        "dx": -6,
+        "fontSize": 11.5,
+        "fontWeight": 600,
+        "color": "#9a3d1f",
+        "lineBreak": "|",
+        "lineHeight": 14
+      },
+      "encoding": {
+        "x": {
+          "datum": 50
+        },
+        "text": {
+          "value": "Where full pass-through|would have put food (−12.5%)"
+        }
+      }
+    }
+  ],
+  "usermeta": {
+    "compactSet": [
+      [
+        "layer.3.encoding.text.value",
+        "Full pass-through|(−12.5%)"
+      ],
+      [
+        "layer.2.mark.fontSize",
+        10
+      ],
+      [
+        "layer.1.encoding.color.legend.labelExpr",
+        "datum.value == 'food' ? 'Food, non-alcoholic drinks' : 'Alcohol'"
+      ]
+    ]
+  }
+}

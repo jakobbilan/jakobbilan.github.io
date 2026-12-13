@@ -1,0 +1,87 @@
+{
+ "built": "2026-12-13",
+ "inference": {
+  "reps": 1999,
+  "reps_checks": 499,
+  "units": 1201,
+  "chains": 47
+ },
+ "data": {
+  "prices_read": 949847,
+  "pubs_read": 5998,
+  "pubs": 1536,
+  "items": 71133,
+  "prices": 213483,
+  "pubs_london": 1237,
+  "first": "2016-01-02",
+  "last": "2026-08-15"
+ },
+ "placebo": {
+  "gap": 0.9,
+  "lo": -1.66,
+  "hi": 4.49,
+  "passed_on": null,
+  "passed_on_lo": null,
+  "passed_on_hi": null
+ },
+ "vat5": {
+  "gap": 0.76,
+  "lo": -3.21,
+  "hi": 4.43,
+  "passed_on": -5.64,
+  "passed_on_lo": -32.45,
+  "passed_on_hi": 24.4
+ },
+ "vat12": {
+  "gap": 2.72,
+  "lo": -2.65,
+  "hi": 6.8,
+  "passed_on": -41.58,
+  "passed_on_lo": -101.93,
+  "passed_on_hi": 41.68
+ },
+ "vat20": {
+  "gap": 3.48,
+  "lo": -0.97,
+  "hi": 7.09,
+  "passed_on": null,
+  "passed_on_lo": null,
+  "passed_on_hi": null
+ },
+ "pooled": {
+  "passed_on": -12.4,
+  "lo": -40.5,
+  "hi": 23.0
+ },
+ "trend": {
+  "per_year": 1.14,
+  "lo": -1.71,
+  "hi": 3.23
+ },
+ "levels_vat5": {
+  "food": 3.9,
+  "alcohol": 3.1
+ },
+ "items_vat5": {
+  "food": {
+   "items": 880,
+   "pubs": 144,
+   "unchanged": 44.7,
+   "cheaper": 14.7,
+   "dearer": 40.7,
+   "cut_10": 7.5
+  },
+  "alcohol": {
+   "items": 198,
+   "pubs": 60,
+   "unchanged": 25.8,
+   "cheaper": 21.7,
+   "dearer": 52.5,
+   "cut_10": 9.1
+  }
+ },
+ "coffee_tea_vat5": {
+  "all_pubs": -7.4,
+  "without_wetherspoon": -3.3
+ }
+}

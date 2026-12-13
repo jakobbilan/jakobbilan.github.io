@@ -1,0 +1,173 @@
+/* Data story (pub-vat-cut.html): additions to project/css/project.css, which sets the type, the page grid,
+   figures, switches, notes and the scrollytelling layout */
+
+/* Opening chart: no contents bar on this page, so the chart pins near the top of the window */
+.story .scrolly-graphic {
+    top: 0.75rem;
+}
+
+.story .scrolly-body {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+}
+
+.story .step > div {
+    font-size: 1rem;
+}
+
+/* Before the script runs (or with reduced motion) the notes read as a list under the finished chart */
+.story .scrolly:not(.is-live) .step {
+    min-height: 0;
+    margin-bottom: 0.75rem;
+}
+
+.story .scrolly:not(.is-live) .steps {
+    padding: 1rem 0 0;
+}
+
+.story .scrolly:not(.is-live) .scrolly-graphic {
+    position: static;
+}
+
+/* Byline: author, date and data on one line where they fit */
+.story .byline .sep {
+    color: var(--rule);
+    margin: 0 0.35rem;
+}
+
+/* Numbers under a chart, built from its CSV by js/story.js */
+.numbers {
+    margin-top: 0.75rem;
+    font: 0.8125rem/1.5 var(--sans);
+}
+
+.numbers summary {
+    cursor: pointer;
+    color: var(--ink-2);
+    font-weight: 500;
+}
+
+.numbers table {
+    margin-top: 0.6rem;
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.numbers th,
+.numbers td {
+    padding: 0.4rem 0.6rem 0.4rem 0;
+    border-bottom: 1px solid var(--grid);
+    text-align: right;
+    vertical-align: top;
+}
+
+.numbers th:first-child,
+.numbers thead th:first-child {
+    text-align: left;
+    font-weight: 500;
+}
+
+.numbers thead th {
+    color: var(--ink-3);
+    font-weight: 600;
+}
+
+/* Method, data and references at the end, set smaller like a box at the foot of a feature */
+.story .method {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--ink);
+}
+
+.story .method h2 {
+    margin-top: 0;
+}
+
+.story .method dl {
+    margin: 0 0 1.5rem;
+    font: 0.9375rem/1.55 var(--sans);
+}
+
+.story .method dt {
+    font-weight: 600;
+    margin-top: 0.85rem;
+}
+
+.story .method dd {
+    margin: 0.15rem 0 0;
+    color: var(--ink-2);
+}
+
+.story .files {
+    margin: 0 0 1.5rem;
+    padding-left: 1.1rem;
+    font: 0.9375rem/1.6 var(--sans);
+}
+
+.story .codebook {
+    margin: 0 0 1.5rem;
+    font: 0.875rem/1.5 var(--sans);
+}
+
+.story .codebook summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.story .codebook h3 {
+    margin: 1.1rem 0 0.4rem;
+    font: 600 0.875rem/1.3 var(--sans);
+}
+
+.story .codebook code {
+    font-size: 0.8125rem;
+}
+
+.story .refs {
+    padding-left: 1.4rem;
+    font: 0.875rem/1.55 var(--sans);
+    color: var(--ink-2);
+}
+
+.story .refs li {
+    margin-bottom: 0.45rem;
+}
+
+.story .refs a {
+    overflow-wrap: anywhere;
+}
+
+/* Reference marks in the text */
+.story sup a {
+    text-decoration: none;
+    font: 600 0.7em/1 var(--sans);
+    color: var(--blue);
+    padding: 0 0.1em;
+}
+
+@media (max-width: 62rem) {
+    .story .scrolly-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Figure 1's title and units stay pinned with the chart; on phones only the title, smaller, so the chart keeps its room */
+.story .scrolly-graphic .chart-head {
+    margin-bottom: 0.6rem;
+}
+
+@media (max-width: 40rem) {
+    .story .scrolly.is-live .scrolly-graphic .chart-subtitle,
+    .story .scrolly.is-live .scrolly-graphic .chart-number {
+        display: none;
+    }
+
+    .story .scrolly.is-live .scrolly-graphic .chart-title {
+        font-size: 1rem;
+        margin-bottom: 0;
+    }
+
+    .story .scrolly.is-live .scrolly-graphic {
+        padding-top: 0.5rem;
+    }
+}

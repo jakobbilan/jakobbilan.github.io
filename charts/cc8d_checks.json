@@ -1,0 +1,543 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "The chart 2 estimate repeated with one thing changed at a time: by kind of dish or drink (each against all alcohol in the same pubs), by group of pubs and by method, with 95% intervals from 499 resamples of chains and independent pubs; the dashed line marks full pass-through. A switch chooses the period: VAT on food at 5% or at 12.5%.",
+  "width": "container",
+  "height": 660,
+  "padding": {
+    "top": 26,
+    "right": 8,
+    "bottom": 4,
+    "left": 4
+  },
+  "params": [
+    {
+      "name": "period",
+      "value": "VAT at 5%"
+    },
+    {
+      "name": "names",
+      "value": {
+        "Main estimate|All pubs": "All pubs (main estimate)",
+        "Kind of dish or drink|Sides and bar snacks": "Sides and bar snacks",
+        "Kind of dish or drink|Burgers": "Burgers",
+        "Kind of dish or drink|Salads and vegetarian": "Salads and vegetarian",
+        "Kind of dish or drink|Desserts": "Desserts",
+        "Kind of dish or drink|Pub classics (pies, roasts, fish and chips)": "Pub classics",
+        "Kind of dish or drink|Fish and seafood": "Fish and seafood",
+        "Kind of dish or drink|Curries and world food": "Curries and world food",
+        "Kind of dish or drink|Soft drinks": "Soft drinks",
+        "Kind of dish or drink|Pizza and pasta": "Pizza and pasta",
+        "Kind of dish or drink|Sandwiches and light lunches": "Sandwiches, light lunches",
+        "Kind of dish or drink|Breakfast": "Breakfast",
+        "Kind of dish or drink|Coffee and tea": "Coffee and tea",
+        "Pubs|London": "London",
+        "Pubs|Outside London": "Outside London",
+        "Pubs|Independent pubs": "Independent pubs",
+        "Pubs|Pub companies and chains": "Chains, pub companies",
+        "Pubs|Without Wetherspoon": "Without Wetherspoon",
+        "Method|Drinks: beer only": "Drinks: beer only",
+        "Method|Drinks: wine and spirits only": "Drinks: wine and spirits",
+        "Method|Items by standard dish name": "Standard dish names",
+        "Method|Cider counted as a drink": "Cider counted as a drink",
+        "Method|Suspect prices left out": "Suspect prices left out",
+        "Method|August 2020 left out (Eat Out to Help Out)": "August 2020 left out",
+        "Method|Allowing for the pre-2020 trend": "Pre-2020 trend removed",
+        "Method|Two dates (week 8 method)": "Two dates, week 8 method"
+      }
+    }
+  ],
+  "data": {
+    "url": "data/cc8_vat_checks.csv",
+    "format": {
+      "parse": {
+        "gap": "number",
+        "lo": "number",
+        "hi": "number",
+        "full": "number",
+        "pubs": "number",
+        "items": "number",
+        "order": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.period == period"
+    },
+    {
+      "calculate": "datum.group + '|' + datum.label",
+      "as": "key"
+    },
+    {
+      "lookup": "key",
+      "from": {
+        "data": {
+          "values": [
+            {
+              "key": "Main estimate|All pubs",
+              "name": "All pubs (main estimate)",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Sides and bar snacks",
+              "name": "Sides and bar snacks",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Burgers",
+              "name": "Burgers",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Salads and vegetarian",
+              "name": "Salads and vegetarian",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Desserts",
+              "name": "Desserts",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Pub classics (pies, roasts, fish and chips)",
+              "name": "Pub classics",
+              "note": "Pies, roasts, fish and chips, sausage and mash and similar."
+            },
+            {
+              "key": "Kind of dish or drink|Fish and seafood",
+              "name": "Fish and seafood",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Curries and world food",
+              "name": "Curries and world food",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Soft drinks",
+              "name": "Soft drinks",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Pizza and pasta",
+              "name": "Pizza and pasta",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Sandwiches and light lunches",
+              "name": "Sandwiches, light lunches",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Breakfast",
+              "name": "Breakfast",
+              "note": ""
+            },
+            {
+              "key": "Kind of dish or drink|Coffee and tea",
+              "name": "Coffee and tea",
+              "note": "The one estimate well below zero, but its interval includes zero. Wetherspoon cut coffee prices in July 2020; without its pubs the fall is about 3%."
+            },
+            {
+              "key": "Pubs|London",
+              "name": "London",
+              "note": ""
+            },
+            {
+              "key": "Pubs|Outside London",
+              "name": "Outside London",
+              "note": "Mostly pubs in Wales, Glasgow and Bristol."
+            },
+            {
+              "key": "Pubs|Independent pubs",
+              "name": "Independent pubs",
+              "note": ""
+            },
+            {
+              "key": "Pubs|Pub companies and chains",
+              "name": "Chains, pub companies",
+              "note": ""
+            },
+            {
+              "key": "Pubs|Without Wetherspoon",
+              "name": "Without Wetherspoon",
+              "note": "Wetherspoon used part of its saving to cut beer prices, which would muddy the comparison."
+            },
+            {
+              "key": "Method|Drinks: beer only",
+              "name": "Drinks: beer only",
+              "note": ""
+            },
+            {
+              "key": "Method|Drinks: wine and spirits only",
+              "name": "Drinks: wine and spirits",
+              "note": ""
+            },
+            {
+              "key": "Method|Items by standard dish name",
+              "name": "Standard dish names",
+              "note": ""
+            },
+            {
+              "key": "Method|Cider counted as a drink",
+              "name": "Cider counted as a drink",
+              "note": ""
+            },
+            {
+              "key": "Method|Suspect prices left out",
+              "name": "Suspect prices left out",
+              "note": "Prices more than about 50% away from what the item's level and the index predict, likely misreads."
+            },
+            {
+              "key": "Method|August 2020 left out (Eat Out to Help Out)",
+              "name": "August 2020 left out",
+              "note": "Eat Out to Help Out discounted bills from Monday to Wednesday in August 2020; this check drops the month."
+            },
+            {
+              "key": "Method|Allowing for the pre-2020 trend",
+              "name": "Pre-2020 trend removed",
+              "note": ""
+            },
+            {
+              "key": "Method|Two dates (week 8 method)",
+              "name": "Two dates, week 8 method",
+              "note": "Each item's median price before against its median during the cut, as in the week 8 notebook."
+            }
+          ]
+        },
+        "key": "key",
+        "fields": [
+          "name",
+          "note"
+        ]
+      }
+    },
+    {
+      "calculate": "{'title': datum.name, 'Period': datum.period, 'Food minus alcohol': (round(datum.gap * 10) / 10 == 0 ? '' : round(datum.gap * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.gap * 10) / 10), '.1f') + '%', '95% interval': (round(datum.lo * 10) / 10 == 0 ? '' : round(datum.lo * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.lo * 10) / 10), '.1f') + '%' + ' to ' + (round(datum.hi * 10) / 10 == 0 ? '' : round(datum.hi * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.hi * 10) / 10), '.1f') + '%', 'If passed on in full': '−' + format(abs(datum.full), '.2~f') + '%', 'Pubs': format(datum.pubs, ','), 'Items': format(datum.items, ','), 'Note': datum.note}",
+      "as": "card"
+    },
+    {
+      "calculate": "(round(datum.gap * 10) / 10 == 0 ? '' : round(datum.gap * 10) / 10 > 0 ? '+' : '−') + format(abs(round(datum.gap * 10) / 10), '.1f') + '%'",
+      "as": "gl"
+    },
+    {
+      "calculate": "datum.group == 'Main estimate' ? '#c4532d' : '#16191d'",
+      "as": "tone"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "key",
+      "type": "ordinal",
+      "title": null,
+      "scale": {
+        "domain": [
+          "Main estimate|All pubs",
+          "h:Kind of dish or drink",
+          "Kind of dish or drink|Sides and bar snacks",
+          "Kind of dish or drink|Burgers",
+          "Kind of dish or drink|Salads and vegetarian",
+          "Kind of dish or drink|Desserts",
+          "Kind of dish or drink|Pub classics (pies, roasts, fish and chips)",
+          "Kind of dish or drink|Fish and seafood",
+          "Kind of dish or drink|Curries and world food",
+          "Kind of dish or drink|Soft drinks",
+          "Kind of dish or drink|Pizza and pasta",
+          "Kind of dish or drink|Sandwiches and light lunches",
+          "Kind of dish or drink|Breakfast",
+          "Kind of dish or drink|Coffee and tea",
+          "h:Pubs",
+          "Pubs|London",
+          "Pubs|Outside London",
+          "Pubs|Independent pubs",
+          "Pubs|Pub companies and chains",
+          "Pubs|Without Wetherspoon",
+          "h:Method",
+          "Method|Drinks: beer only",
+          "Method|Drinks: wine and spirits only",
+          "Method|Items by standard dish name",
+          "Method|Cider counted as a drink",
+          "Method|Suspect prices left out",
+          "Method|August 2020 left out (Eat Out to Help Out)",
+          "Method|Allowing for the pre-2020 trend",
+          "Method|Two dates (week 8 method)"
+        ],
+        "paddingInner": 0.15
+      },
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 10,
+        "labelLimit": 200,
+        "labelFontSize": 12,
+        "labelExpr": "indexof(datum.value, 'h:') == 0 ? substring(datum.value, 2) : names[datum.value]",
+        "labelFontWeight": {
+          "condition": {
+            "test": "indexof(datum.value, 'h:') == 0 || indexof(datum.value, 'Main') == 0",
+            "value": 700
+          },
+          "value": 400
+        },
+        "labelColor": {
+          "condition": {
+            "test": "indexof(datum.value, 'h:') == 0",
+            "value": "#5b636d"
+          },
+          "value": "#16191d"
+        }
+      }
+    }
+  },
+  "layer": [
+    {
+      "name": "zero",
+      "data": {
+        "values": [
+          {
+            "x": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#16191d",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "title": "Food minus alcohol in the same pubs, %",
+          "scale": {
+            "domain": [
+              -20,
+              22
+            ],
+            "nice": false
+          },
+          "axis": {
+            "values": [
+              -20,
+              -10,
+              0,
+              10,
+              20
+            ],
+            "grid": true,
+            "gridColor": "#eceef1",
+            "domain": false,
+            "tickSize": 0,
+            "labelPadding": 8,
+            "labelExpr": "datum.value == 0 ? '0' : (datum.value > 0 ? '+' : '−') + abs(datum.value) + '%'"
+          },
+          "field": "x"
+        },
+        "y": null
+      }
+    },
+    {
+      "name": "full",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "full",
+              "as": "full"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#c4532d",
+        "strokeWidth": 1.5,
+        "strokeDash": [
+          5,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "full",
+          "type": "quantitative"
+        },
+        "y": null
+      }
+    },
+    {
+      "name": "full_label",
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "full",
+              "as": "full"
+            }
+          ]
+        },
+        {
+          "calculate": "'Full pass-through ' + '−' + format(abs(datum.full), '.2~f') + '%'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "bottom",
+        "dx": 4,
+        "dy": -8,
+        "fontSize": 11.5,
+        "fontWeight": 600,
+        "color": "#9a3d1f"
+      },
+      "encoding": {
+        "x": {
+          "field": "full",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "name": "zero_label",
+      "data": {
+        "values": [
+          {
+            "x": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": -4,
+        "dy": -8,
+        "fontSize": 11.5,
+        "fontWeight": 600,
+        "color": "#16191d"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "value": "None passed on"
+        }
+      }
+    },
+    {
+      "name": "ci",
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "lo",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "hi"
+        },
+        "color": {
+          "field": "tone",
+          "type": "nominal",
+          "scale": null
+        },
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "dot",
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 1,
+        "stroke": "white",
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "x": {
+          "field": "gap",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "tone",
+          "type": "nominal",
+          "scale": null
+        },
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "value",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 7,
+        "fontSize": 11
+      },
+      "encoding": {
+        "x": {
+          "field": "hi",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "gl"
+        },
+        "color": {
+          "field": "tone",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    }
+  ],
+  "usermeta": {
+    "compactSet": [
+      [
+        "layer.6.mark.fontSize",
+        10
+      ],
+      [
+        "layer.2.mark.fontSize",
+        10.5
+      ],
+      [
+        "layer.3.mark.fontSize",
+        10.5
+      ],
+      [
+        "layer.3.encoding.text.value",
+        "None"
+      ],
+      [
+        "encoding.y.axis.labelLimit",
+        140
+      ],
+      [
+        "encoding.y.axis.labelFontSize",
+        11
+      ]
+    ]
+  }
+}

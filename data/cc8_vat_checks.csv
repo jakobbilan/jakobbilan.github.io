@@ -1,0 +1,53 @@
+group,label,period,gap,lo,hi,full,pubs,items,order
+Main estimate,All pubs,VAT at 5%,0.76,-3.21,4.43,-12.5,496,6993,0
+Kind of dish or drink,"Pub classics (pies, roasts, fish and chips)",VAT at 5%,1.88,-2.8,6.51,-12.5,261,924,0
+Kind of dish or drink,Burgers,VAT at 5%,2.87,-2.45,7.33,-12.5,168,451,1
+Kind of dish or drink,Pizza and pasta,VAT at 5%,-3.09,-10.01,6.66,-12.5,141,339,2
+Kind of dish or drink,Fish and seafood,VAT at 5%,1.19,-7.12,8.94,-12.5,126,261,3
+Kind of dish or drink,Sandwiches and light lunches,VAT at 5%,-3.21,-9.51,7.44,-12.5,80,176,4
+Kind of dish or drink,Salads and vegetarian,VAT at 5%,2.2,-4.92,8.31,-12.5,163,350,5
+Kind of dish or drink,Breakfast,VAT at 5%,-3.4,-7.6,17.01,-12.5,76,264,6
+Kind of dish or drink,Sides and bar snacks,VAT at 5%,4.49,-2.79,11.13,-12.5,237,650,7
+Kind of dish or drink,Desserts,VAT at 5%,2.17,-3.29,7.98,-12.5,171,424,8
+Kind of dish or drink,Curries and world food,VAT at 5%,-0.49,-5.29,4.86,-12.5,192,508,9
+Kind of dish or drink,Soft drinks,VAT at 5%,-2.25,-10.7,4.87,-12.5,78,229,10
+Kind of dish or drink,Coffee and tea,VAT at 5%,-7.43,-13.26,2.36,-12.5,70,243,11
+Pubs,London,VAT at 5%,0.02,-3.64,4.04,-12.5,412,5747,0
+Pubs,Outside London,VAT at 5%,4.29,-3.51,10.3,-12.5,84,1246,1
+Pubs,Independent pubs,VAT at 5%,0.66,-4.04,7.14,-12.5,353,5017,2
+Pubs,Pub companies and chains,VAT at 5%,0.46,-6.83,4.81,-12.5,143,1976,3
+Pubs,Without Wetherspoon,VAT at 5%,0.53,-4.27,4.99,-12.5,455,6340,4
+Method,Drinks: beer only,VAT at 5%,-0.1,-5.5,3.44,-12.5,248,3344,5
+Method,Drinks: wine and spirits only,VAT at 5%,0.85,-5.25,8.13,-12.5,421,5978,6
+Method,Items by standard dish name,VAT at 5%,1.75,-2.08,5.82,-12.5,642,9237,7
+Method,Cider counted as a drink,VAT at 5%,0.61,-3.2,4.22,-12.5,499,7095,8
+Method,Suspect prices left out,VAT at 5%,-0.94,-3.57,2.03,-12.5,487,6762,9
+Method,August 2020 left out (Eat Out to Help Out),VAT at 5%,0.75,-3.03,4.66,-12.5,469,6519,10
+Method,Allowing for the pre-2020 trend,VAT at 5%,-0.81,-6.16,5.55,-12.5,496,6993,11
+Method,Two dates (week 8 method),VAT at 5%,-0.75,-5.07,4.56,-12.5,163,1078,12
+Main estimate,All pubs,VAT at 12.5%,2.72,-2.65,6.8,-6.25,453,6047,0
+Kind of dish or drink,"Pub classics (pies, roasts, fish and chips)",VAT at 12.5%,3.46,-1.9,8.89,-6.25,238,767,0
+Kind of dish or drink,Burgers,VAT at 12.5%,5.48,-0.41,9.93,-6.25,162,449,1
+Kind of dish or drink,Pizza and pasta,VAT at 12.5%,1.25,-6.78,9.72,-6.25,141,295,2
+Kind of dish or drink,Fish and seafood,VAT at 12.5%,2.24,-6.58,12.95,-6.25,123,264,3
+Kind of dish or drink,Sandwiches and light lunches,VAT at 12.5%,-0.03,-6.34,12.8,-6.25,66,134,4
+Kind of dish or drink,Salads and vegetarian,VAT at 12.5%,2.92,-3.72,8.97,-6.25,169,329,5
+Kind of dish or drink,Breakfast,VAT at 12.5%,0.49,-3.64,13.82,-6.25,72,258,6
+Kind of dish or drink,Sides and bar snacks,VAT at 12.5%,6.25,-2.52,16.16,-6.25,207,588,7
+Kind of dish or drink,Desserts,VAT at 12.5%,2.49,-5.47,11.0,-6.25,165,383,8
+Kind of dish or drink,Curries and world food,VAT at 12.5%,2.94,-2.22,7.78,-6.25,167,553,9
+Kind of dish or drink,Soft drinks,VAT at 12.5%,-1.92,-11.87,5.58,-6.25,73,192,10
+Kind of dish or drink,Coffee and tea,VAT at 12.5%,-9.89,-14.88,1.1,-6.25,68,226,11
+Pubs,London,VAT at 12.5%,1.85,-3.41,6.12,-6.25,368,4970,0
+Pubs,Outside London,VAT at 12.5%,9.5,2.96,17.04,-6.25,85,1077,1
+Pubs,Independent pubs,VAT at 12.5%,1.46,-4.42,8.24,-6.25,316,3829,2
+Pubs,Pub companies and chains,VAT at 12.5%,7.33,-4.34,12.67,-6.25,137,2218,3
+Pubs,Without Wetherspoon,VAT at 12.5%,0.93,-3.7,5.92,-6.25,406,5216,4
+Method,Drinks: beer only,VAT at 12.5%,1.26,-5.48,4.79,-6.25,227,3185,5
+Method,Drinks: wine and spirits only,VAT at 12.5%,3.65,-3.81,10.22,-6.25,383,4923,6
+Method,Items by standard dish name,VAT at 12.5%,1.97,-2.34,6.39,-6.25,550,7526,7
+Method,Cider counted as a drink,VAT at 12.5%,2.53,-1.96,6.55,-6.25,457,6122,8
+Method,Suspect prices left out,VAT at 12.5%,0.59,-2.52,3.19,-6.25,445,5857,9
+Method,August 2020 left out (Eat Out to Help Out),VAT at 12.5%,2.75,-2.2,7.12,-6.25,453,6047,10
+Method,Allowing for the pre-2020 trend,VAT at 12.5%,0.24,-6.37,7.17,-6.25,453,6047,11
+Method,Two dates (week 8 method),VAT at 12.5%,0.93,-6.69,7.93,-6.25,135,791,12
