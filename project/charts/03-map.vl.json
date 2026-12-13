@@ -1,0 +1,610 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Map of England's 296 councils shaded by the average council tax bill as a share of the average home value (or, switched, the Band D bill divided by the average house price): blue where bills take less than England's average share, orange where they take more. London's boroughs are repeated, enlarged, in the box to the north-east. Click a council to follow it through the page.",
+  "width": "container",
+  "height": 520,
+  "padding": {
+    "left": 0,
+    "right": 0,
+    "top": 2,
+    "bottom": 0
+  },
+  "params": [
+    {
+      "name": "measure",
+      "value": "mix"
+    },
+    {
+      "name": "council",
+      "value": ""
+    },
+    {
+      "name": "pair",
+      "value": [
+        "E07000117",
+        "E09000033"
+      ]
+    }
+  ],
+  "projection": {
+    "type": "identity",
+    "reflectY": true
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "project/data/councils.csv",
+        "format": {
+          "parse": {
+            "dwellings": "number",
+            "value": "number",
+            "bill": "number",
+            "rate_mix": "number",
+            "rate_press": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/geo/lad-2025-map.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "key": "properties.lad"
+          },
+          "as": "geo"
+        },
+        {
+          "filter": "isValid(datum.geo)"
+        },
+        {
+          "calculate": "measure == 'press' ? datum.rate_press : datum.rate_mix",
+          "as": "r"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.35,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "r",
+          "type": "quantitative",
+          "title": "Bill as % of home value",
+          "scale": {
+            "type": "threshold",
+            "domain": [
+              0.003,
+              0.005,
+              0.0064,
+              0.008,
+              0.01,
+              0.012
+            ],
+            "range": [
+              "#1f4e8c",
+              "#5b84b8",
+              "#a9c1dd",
+              "#f5c9a8",
+              "#e8935f",
+              "#cc5a2c",
+              "#8e3414"
+            ]
+          },
+          "legend": {
+            "orient": "top-left",
+            "format": ".2~%",
+            "labelFontSize": 11,
+            "titleFontSize": 11.5,
+            "symbolType": "square",
+            "symbolSize": 110,
+            "labelExpr": "datum.label"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Council"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Average home value",
+            "format": "$,.0f"
+          },
+          {
+            "field": "bill",
+            "type": "quantitative",
+            "title": "Average bill, before discounts",
+            "format": "$,.0f"
+          },
+          {
+            "field": "rate_mix",
+            "type": "quantitative",
+            "title": "Bill as share of value",
+            "format": ".2%"
+          },
+          {
+            "field": "rate_press",
+            "type": "quantitative",
+            "title": "Band D bill ÷ average price",
+            "format": ".2%"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "project/data/councils.csv",
+        "format": {
+          "parse": {
+            "dwellings": "number",
+            "value": "number",
+            "bill": "number",
+            "rate_mix": "number",
+            "rate_press": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/geo/london-inset-2025.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "key": "properties.lad"
+          },
+          "as": "geo"
+        },
+        {
+          "filter": "isValid(datum.geo)"
+        },
+        {
+          "calculate": "measure == 'press' ? datum.rate_press : datum.rate_mix",
+          "as": "r"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.6,
+        "cursor": "pointer"
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "r",
+          "type": "quantitative",
+          "title": "Bill as % of home value",
+          "scale": {
+            "type": "threshold",
+            "domain": [
+              0.003,
+              0.005,
+              0.0064,
+              0.008,
+              0.01,
+              0.012
+            ],
+            "range": [
+              "#1f4e8c",
+              "#5b84b8",
+              "#a9c1dd",
+              "#f5c9a8",
+              "#e8935f",
+              "#cc5a2c",
+              "#8e3414"
+            ]
+          },
+          "legend": {
+            "orient": "top-left",
+            "format": ".2~%",
+            "labelFontSize": 11,
+            "titleFontSize": 11.5,
+            "symbolType": "square",
+            "symbolSize": 110,
+            "labelExpr": "datum.label"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Council"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Average home value",
+            "format": "$,.0f"
+          },
+          {
+            "field": "bill",
+            "type": "quantitative",
+            "title": "Average bill, before discounts",
+            "format": "$,.0f"
+          },
+          {
+            "field": "rate_mix",
+            "type": "quantitative",
+            "title": "Bill as share of value",
+            "format": ".2%"
+          },
+          {
+            "field": "rate_press",
+            "type": "quantitative",
+            "title": "Band D bill ÷ average price",
+            "format": ".2%"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "project/geo/regions-2025-map.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#16191d",
+        "strokeWidth": 0.7,
+        "strokeOpacity": 0.55,
+        "interactive": false
+      }
+    },
+    {
+      "data": {
+        "url": "project/geo/london-inset-frame.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#5b636d",
+        "strokeWidth": 0.8,
+        "interactive": false
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 624738,
+            "y": 594700,
+            "label": "London, enlarged"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -3,
+        "fontSize": 11.5,
+        "fontWeight": 600,
+        "color": "#3d434b"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "project/data/councils.csv",
+        "format": {
+          "parse": {
+            "dwellings": "number",
+            "value": "number",
+            "bill": "number",
+            "rate_mix": "number",
+            "rate_press": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/geo/lad-2025-map.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "key": "properties.lad"
+          },
+          "as": "geo"
+        },
+        {
+          "filter": "isValid(datum.geo)"
+        },
+        {
+          "calculate": "measure == 'press' ? datum.rate_press : datum.rate_mix",
+          "as": "r"
+        },
+        {
+          "filter": "datum.lad == council"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#16191d",
+        "strokeWidth": 2.2,
+        "interactive": false
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "project/data/councils.csv",
+        "format": {
+          "parse": {
+            "dwellings": "number",
+            "value": "number",
+            "bill": "number",
+            "rate_mix": "number",
+            "rate_press": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/geo/london-inset-2025.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "key": "properties.lad"
+          },
+          "as": "geo"
+        },
+        {
+          "filter": "isValid(datum.geo)"
+        },
+        {
+          "calculate": "measure == 'press' ? datum.rate_press : datum.rate_mix",
+          "as": "r"
+        },
+        {
+          "filter": "datum.lad == council"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "stroke": "#16191d",
+        "strokeWidth": 2.2,
+        "interactive": false
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "project/geo/lad-2025-points.csv",
+        "format": {
+          "parse": {
+            "x": "number",
+            "y": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "indexof(pair, datum.lad) >= 0 || datum.lad == council"
+        },
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "dwellings": "number",
+                  "value": "number",
+                  "bill": "number",
+                  "rate_mix": "number",
+                  "rate_press": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "name",
+              "rate_mix",
+              "rate_press"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.2%')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": 700,
+        "align": {
+          "expr": "datum.x > 600000 ? 'right' : 'left'"
+        },
+        "dx": {
+          "expr": "datum.x > 600000 ? -7 : 7"
+        },
+        "interactive": false,
+        "stroke": "#ffffff",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "color": "#ffffff"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      },
+      "name": "names-halo"
+    },
+    {
+      "data": {
+        "url": "project/geo/lad-2025-points.csv",
+        "format": {
+          "parse": {
+            "x": "number",
+            "y": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "indexof(pair, datum.lad) >= 0 || datum.lad == council"
+        },
+        {
+          "lookup": "lad",
+          "from": {
+            "data": {
+              "url": "project/data/councils.csv",
+              "format": {
+                "parse": {
+                  "dwellings": "number",
+                  "value": "number",
+                  "bill": "number",
+                  "rate_mix": "number",
+                  "rate_press": "number"
+                }
+              }
+            },
+            "key": "lad",
+            "fields": [
+              "name",
+              "rate_mix",
+              "rate_press"
+            ]
+          }
+        },
+        {
+          "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.2%')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": 700,
+        "align": {
+          "expr": "datum.x > 600000 ? 'right' : 'left'"
+        },
+        "dx": {
+          "expr": "datum.x > 600000 ? -7 : 7"
+        },
+        "interactive": false,
+        "color": "#16191d"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      },
+      "name": "names"
+    },
+    {
+      "data": {
+        "url": "project/geo/lad-2025-points.csv",
+        "format": {
+          "parse": {
+            "x": "number",
+            "y": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "indexof(pair, datum.lad) >= 0 || datum.lad == council"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 22,
+        "color": "#16191d",
+        "stroke": "#ffffff",
+        "strokeWidth": 1,
+        "opacity": 1,
+        "interactive": false
+      },
+      "encoding": {
+        "longitude": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    }
+  ]
+}

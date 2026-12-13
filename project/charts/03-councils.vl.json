@@ -89,7 +89,7 @@
         "labelLimit": 170,
         "grid": true,
         "gridColor": "#eef0f2",
-        "labelExpr": "width < 420 ? {'North East':'N East','North West':'N West','Yorkshire and The Humber':'Yorks & Humber','East Midlands':'E Midlands','West Midlands':'W Midlands','South West':'S West','East of England':'East','South East':'S East','London':'London'}[datum.value] : datum.value"
+        "labelExpr": "containerSize()[0] < 560 ? {'North East':'N East','North West':'N West','Yorkshire and The Humber':'Yorks & Humber','East Midlands':'E Midlands','West Midlands':'W Midlands','South West':'S West','East of England':'East','South East':'S East','London':'London'}[datum.value] : datum.value"
       }
     },
     "yOffset": {
@@ -108,8 +108,8 @@
       "scale": {
         "type": "log",
         "domain": [
-          0.0008,
-          0.025
+          0.001,
+          0.02
         ],
         "clamp": true,
         "nice": false
@@ -430,7 +430,7 @@
         "align": "left",
         "baseline": "top",
         "fontSize": {
-          "expr": "width < 420 ? 11 : 12"
+          "expr": "containerSize()[0] < 560 ? 11 : 12"
         },
         "lineHeight": 16,
         "fontWeight": 600,
@@ -490,7 +490,7 @@
         "align": "left",
         "baseline": "top",
         "fontSize": {
-          "expr": "width < 420 ? 11 : 12"
+          "expr": "containerSize()[0] < 560 ? 11 : 12"
         },
         "lineHeight": 16,
         "fontWeight": 600,

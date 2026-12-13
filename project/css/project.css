@@ -1208,3 +1208,12 @@ body.project-page > header {
 .table-head {
     margin-top: 1.6rem;
 }
+
+
+/* Figure 3: the map and the strip share the width evenly; on a phone they stack, map first */
+@media (min-width: 62.01rem) {
+    #figure-3 .chart-pair {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 2rem;
+    }
+}

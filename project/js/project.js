@@ -254,6 +254,16 @@
                 if (element.dataset.fit === "scrolly") element.style.minHeight = "";
                 views.set(id, result.view);
                 document.dispatchEvent(new CustomEvent("chart:ready", { detail: { id: id } }));
+                // on the map, a click on a council makes it the reader's council for the whole page
+                if (id === "chart-3m") {
+                    result.view.addEventListener("click", function (event, item) {
+                        const datum = item && item.datum && (item.datum.lad ? item.datum : item.datum.datum);
+                        const row = datum && datum.lad && councilRow(datum.lad);
+                        if (!row) return;
+                        document.querySelectorAll("input[data-council-search]").forEach(function (input) { input.value = row.name; });
+                        setChosen(row.lad);
+                    });
+                }
                 // a tap on a chart's empty space hides an open tooltip
                 result.view.addEventListener("touchstart", function (event, item) {
                     if (!item || item.tooltip == null) hideTooltips();
@@ -570,7 +580,7 @@
 
     const NEIGHBOURS = "project/geo/neighbours-2025.json";
     const BOUNDARIES = "project/geo/lad-2025-map.geojson";
-    const MAP_CHARTS = ["chart-1", "chart-3"];
+    const MAP_CHARTS = ["chart-1", "chart-3", "chart-3m"];
     let neighbourMap = null;
     let boundaries = null;
 

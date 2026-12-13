@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SIZES = [(1440, 900), (390, 844)]
 # what each page must show once scrolled through: how many charts, and anything else it depends on
 PAGES = {
-    "project.html": {"charts": 7, "ready": None},
+    "project.html": {"charts": 8, "ready": None},
     "portfolio.html": {"charts": 18, "ready": None},
     "DevolutionDashboard.html": {"charts": 6, "ready": None},
 }
