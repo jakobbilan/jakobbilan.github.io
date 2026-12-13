@@ -12,15 +12,14 @@
     <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <meta name="theme-color" content="#ffffff">
-    <link rel="preload" href="project/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="project/fonts/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="project/fonts/charis-sil-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Same design as the project page: site styles, project styles, then the portfolio's additions -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="project/css/project.css">
     <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="project/css/film.css">
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
-    <script src="project/vendor/vega-5.33.1.min.js" defer></script>
-    <script src="project/vendor/vega-lite-5.23.0.min.js" defer></script>
-    <script src="project/vendor/vega-embed-6.29.0.min.js" defer></script>
     <script src="js/portfolio.js" defer></script>
 </head>
 <body class="project-page">
@@ -40,10 +39,10 @@
         <!-- Opening: breadcrumb, kicker, headline, standfirst, byline (as on the project page) -->
         <div class="hero">
             <p class="breadcrumb"><a href="projects.html">Projects</a> / Portfolio</p>
-            <p class="kicker">PP434 data portfolio · 2026/27</p>
+            <p class="kicker">PP434 data portfolio, 2026/27</p>
             <h1><span class="draft">[Headline]</span></h1>
             <p class="standfirst"><span class="draft">[Standfirst]</span></p>
-            <p class="byline">Updated <span class="draft">[Date]</span> ·
+            <p class="byline">Updated <span class="draft">[Date]</span><br>
                 <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a></p>
         </div>
         <!-- Challenge links, pinned to the top while reading -->
@@ -58,16 +57,16 @@
                 <li><a href="#cc7">CC7 Maps</a></li>
                 <li><a href="#cc8">CC8 Big data</a></li>
                 <li><a href="#cc9">CC9 Interactivity</a></li>
-                <li hidden><a href="#cc10">CC10</a></li>
+                <li><a href="#cc10">CC10 Machine learning</a></li>
             </ol>
         </nav>
         <section id="cc1" aria-labelledby="cc1-title">
-            <h2 id="cc1-title">CC1 · Hosting: display charts in your own site</h2>
+            <h2 id="cc1-title">CC1. Hosting: display charts in your own site</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
             <p><span class="draft">[Note]</span></p>
         <figure class="chart wide" id="figure-cc1-1" aria-labelledby="title-figure-cc1-1">
             <div class="chart-head">
-                <p class="chart-number">CC1 · Found chart 1</p>
+                <p class="chart-number">CC1, found chart 1</p>
                 <h3 class="chart-title" id="title-figure-cc1-1">Income inequality around the world, 1980–2021</h3>
                 <p class="chart-subtitle">Gini coefficient by country; move the slider to change the year</p>
             </div>
@@ -84,7 +83,7 @@
         </figure>
         <figure class="chart wide" id="figure-cc1-2" aria-labelledby="title-figure-cc1-2">
             <div class="chart-head">
-                <p class="chart-number">CC1 · Found chart 2</p>
+                <p class="chart-number">CC1, found chart 2</p>
                 <h3 class="chart-title" id="title-figure-cc1-2">US household incomes by percentile, 1967–2021</h3>
                 <p class="chart-subtitle">Real household income, 2021 dollars; the menu switches to race or region</p>
             </div>
@@ -101,18 +100,23 @@
         </figure>
         </section>
         <section id="cc2" aria-labelledby="cc2-title">
-            <h2 id="cc2-title">CC2 · Building: create your own visualisations</h2>
+            <h2 id="cc2-title">CC2. Building: create your own visualisations</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
             <p><span class="draft">[Note]</span></p>
         <figure class="chart wide" id="figure-cc2-1" aria-labelledby="title-figure-cc2-1">
             <div class="chart-head">
-                <p class="chart-number">CC2 · Chart 1</p>
+                <p class="chart-number">CC2, chart 1</p>
                 <h3 class="chart-title" id="title-figure-cc2-1">Share of pre-tax national income received by the top 1%</h3>
                 <p class="chart-subtitle">% of national income; United States, United Kingdom and France</p>
             </div>
             <div class="chart-body" id="cc2a" data-spec="charts/cc2a_wid_top1_pretax.json" data-height="340 280" data-needs="data/cc2a_wid_top1_pretax.csv"
                 role="img" aria-label="Line chart of the top 1% share of pre-tax national income in the United States, the United Kingdom and France since 1910."></div>
             <footer class="chart-foot">
+            <table class="facts facts-years">
+                <caption>Top 1% share of pre-tax national income</caption>
+                <thead><tr><th scope="col"></th><th scope="col">1928</th><th scope="col">1980</th><th scope="col">Latest year</th></tr></thead>
+                <tbody><tr><th scope="row">United States</th><td><span data-wid="United States" data-year="1928">–</span></td><td><span data-wid="United States" data-year="1980">–</span></td><td><span data-wid="United States" data-year="latest">–</span></td></tr><tr><th scope="row">United Kingdom</th><td>–</td><td>–</td><td><span data-wid="United Kingdom" data-year="latest">–</span></td></tr><tr><th scope="row">France</th><td><span data-wid="France" data-year="1928">–</span></td><td><span data-wid="France" data-year="1980">–</span></td><td><span data-wid="France" data-year="latest">–</span></td></tr></tbody>
+            </table>
                 <p class="chart-key">Income before taxes and most benefits. Gaps are years without estimates; the UK series starts in 1982.</p>
                 <p>Source: World Inequality Database (WID.world), via the Our World in Data chart API.</p>
                 <p class="chart-actions">
@@ -125,7 +129,7 @@
         </figure>
         <figure class="chart wide" id="figure-cc2-2" aria-labelledby="title-figure-cc2-2">
             <div class="chart-head">
-                <p class="chart-number">CC2 · Chart 2</p>
+                <p class="chart-number">CC2, chart 2</p>
                 <h3 class="chart-title" id="title-figure-cc2-2">The marginal rate on the next £1 of earnings, UK</h3>
                 <p class="chart-subtitle">Share of an extra pound taken by each component, by gross annual earnings</p>
             </div>
@@ -143,11 +147,11 @@
         </figure>
         </section>
         <section id="cc3" aria-labelledby="cc3-title">
-            <h2 id="cc3-title">CC3 · Policy debate: use a visualisation in policy commentary</h2>
+            <h2 id="cc3-title">CC3. Policy debate: use a visualisation in policy commentary</h2>
             <p class="lead" data-maxwords="25"><span class="draft">[Policy topic]</span></p>
         <figure class="chart wide" id="figure-cc3-1" aria-labelledby="title-figure-cc3-1">
             <div class="chart-head">
-                <p class="chart-number">CC3 · Chart 1</p>
+                <p class="chart-number">CC3, chart 1</p>
                 <h3 class="chart-title" id="title-figure-cc3-1">Total tax rate by wealth group, United States, 2018–20</h3>
                 <p class="chart-subtitle">All taxes at all levels of government, % of economic income</p>
             </div>
@@ -165,7 +169,7 @@
         </figure>
         <figure class="chart wide size-s" id="figure-cc3-2" aria-labelledby="title-figure-cc3-2">
             <div class="chart-head">
-                <p class="chart-number">CC3 · Chart 2</p>
+                <p class="chart-number">CC3, chart 2</p>
                 <h3 class="chart-title" id="title-figure-cc3-2">Splinter’s four adjustments turn the top 400’s below-average tax rate into an above-average one</h3>
                 <p class="chart-subtitle">All taxes as % of income, United States, 2018–20 average: Balkir et al., adjusted by Splinter</p>
             </div>
@@ -193,11 +197,11 @@
             <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
         </section>
         <section id="cc4" aria-labelledby="cc4-title">
-            <h2 id="cc4-title">CC4 · Replication: re-create, then improve, someone else’s chart</h2>
+            <h2 id="cc4-title">CC4. Replication: re-create, then improve, someone else’s chart</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
         <figure class="chart wide size-l" id="figure-cc4-1" aria-labelledby="title-figure-cc4-1">
             <div class="chart-head">
-                <p class="chart-number">CC4 · Original and replica</p>
+                <p class="chart-number">CC4, original and replica</p>
                 <h3 class="chart-title" id="title-figure-cc4-1">Financial Times: “A shrinking share of capital taxes”, and its re-creation in Vega-Lite</h3>
                 <p class="chart-subtitle">Left, the chart as published; right, the replica, drawn at the same size and scaled alike</p>
             </div>
@@ -223,7 +227,7 @@
         </figure>
         <figure class="chart wide" id="figure-cc4-3" aria-labelledby="title-figure-cc4-3">
             <div class="chart-head">
-                <p class="chart-number">CC4 · Improved</p>
+                <p class="chart-number">CC4, improved</p>
                 <h3 class="chart-title" id="title-figure-cc4-3">Capital taxes’ share of revenue fell in six of eight large economies, mostly because taxes on corporate income fell</h3>
                 <p class="chart-subtitle">Capital taxes as % of all tax revenue; each arrow runs from 2006 to 2019; all four panels share one scale</p>
             </div>
@@ -242,17 +246,17 @@
             <p class="comment" data-maxwords="25"><span class="draft">[Explanation]</span></p>
         </section>
         <section id="cc5" aria-labelledby="cc5-title">
-            <h2 id="cc5-title">CC5 · Accessing data: (1) API, (2) scraper</h2>
+            <h2 id="cc5-title">CC5. Accessing data: (1) API, (2) scraper</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
             <p><span class="draft">[Note]</span></p>
             <h3 class="part">API</h3>
         <figure class="chart wide" id="figure-cc5-1" aria-labelledby="title-figure-cc5-1">
             <div class="chart-head">
-                <p class="chart-number">CC5 · API</p>
+                <p class="chart-number">CC5, API</p>
                 <h3 class="chart-title" id="title-figure-cc5-1">Income share of the richest 10%, household surveys</h3>
                 <p class="chart-subtitle">% of income or consumption, six countries; requested live from the World Bank API</p>
             </div>
-            <div class="chart-body" id="cc5a" data-spec="charts/cc5a_worldbank_top10_live.json" data-height="340 300"
+            <div class="chart-body" id="cc5a" data-spec="charts/cc5a_worldbank_top10_live.json" data-fallback="data/cc5_worldbank_snapshot.json" data-height="340 300"
                 role="img" aria-label="Line chart of the income share of the richest 10% in six countries from household surveys, loaded live from the World Bank API."></div>
             <footer class="chart-foot">
                 <p class="chart-key">Household-survey measure of income or consumption. The chart asks the API for the data each time the page opens.</p>
@@ -278,7 +282,7 @@
             <p class="link-row"><a class="button-link" href="https://colab.research.google.com/drive/1Hdq6PdRL7Kv3r65Rr5o3wexZfhqOa6se?usp=sharing">Colab notebook: scraping and cleaning the tax-rate table</a></p>
         <figure class="chart wide" id="figure-cc5-2" aria-labelledby="title-figure-cc5-2">
             <div class="chart-head">
-                <p class="chart-number">CC5 · Scraper</p>
+                <p class="chart-number">CC5, scraper</p>
                 <h3 class="chart-title" id="title-figure-cc5-2">Top income tax rate against VAT or sales tax</h3>
                 <p class="chart-subtitle">Headline statutory rates by jurisdiction; colour shows a net wealth tax</p>
             </div>
@@ -297,19 +301,19 @@
             <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
         </section>
         <section id="cc6" aria-labelledby="cc6-title">
-            <h2 id="cc6-title">CC6 · Loops: a UK devolution dashboard</h2>
+            <h2 id="cc6-title">CC6. Loops: a UK devolution dashboard</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
             <p><span class="draft">[Note]</span></p>
             <p class="link-row"><a class="button-link" href="DevolutionDashboard.html">Open the devolution dashboard</a>
                 Six indicators for England’s strategic authorities, 1991 to 2026</p>
         </section>
         <section id="cc7" aria-labelledby="cc7-title">
-            <h2 id="cc7-title">CC7 · Maps: base maps and choropleths</h2>
+            <h2 id="cc7-title">CC7. Maps: base maps and choropleths</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
             <p><span class="draft">[Note]</span></p>
         <figure class="chart wide size-s" id="figure-cc7-1" aria-labelledby="title-figure-cc7-1">
             <div class="chart-head">
-                <p class="chart-number">CC7 · Coordinates map</p>
+                <p class="chart-number">CC7, coordinates map</p>
                 <h3 class="chart-title" id="title-figure-cc7-1">Scotland: extra income tax on typical local pay, 2024–25</h3>
                 <p class="chart-subtitle">Scottish minus rest-of-UK income tax on each council’s 2024 annual pay figure</p>
             </div>
@@ -328,11 +332,11 @@
         </figure>
         <figure class="chart wide" id="figure-cc7-2" aria-labelledby="title-figure-cc7-2">
             <div class="chart-head">
-                <p class="chart-number">CC7 · Choropleth</p>
+                <p class="chart-number">CC7, choropleth</p>
                 <h3 class="chart-title" id="title-figure-cc7-2">Greater Manchester: deprivation by neighbourhood</h3>
                 <p class="chart-subtitle">Decile within England, English Indices of Deprivation 2025</p>
             </div>
-            <div class="chart-body" id="cc7b" data-spec="charts/cc7b_gm_deprivation.json" data-height="500 380"
+            <div class="chart-body" id="cc7b" data-spec="charts/cc7b_gm_deprivation.json" data-height="500 380" data-renderer="canvas"
                 role="img" aria-label="Choropleth of Greater Manchester's 1,702 neighbourhoods coloured by deprivation decile, with council borders."></div>
             <footer class="chart-foot">
                 <p class="chart-key">1,702 neighbourhoods (LSOAs), coloured through a lookup on their area code; decile 1 is England’s most deprived 10%. Lines: council borders.</p>
@@ -345,11 +349,11 @@
         </figure>
         </section>
         <section id="cc8" aria-labelledby="cc8-title">
-            <h2 id="cc8-title">CC8 · Big data: extracting a story from millions of prices</h2>
+            <h2 id="cc8-title">CC8. Big data: extracting a story from millions of prices</h2>
             <p class="lead"><span class="draft">Pubs kept the 2020 VAT cut on food: menu prices did not fall</span></p>
         <figure class="chart wide" id="figure-cc8-1" aria-labelledby="title-figure-cc8-1">
             <div class="chart-head">
-                <p class="chart-number">CC8 · Chart 1</p>
+                <p class="chart-number">CC8, chart 1</p>
                 <h3 class="chart-title" id="title-figure-cc8-1"><span class="draft">Pub food did not get cheaper when its VAT was cut</span></h3>
                 <p class="chart-subtitle"><span class="draft">Price index for the same dishes and drinks in the same pubs, July 2019 to mid-March 2020 = 100</span></p>
             </div>
@@ -368,7 +372,7 @@
         </figure>
         <figure class="chart wide" id="figure-cc8-2" aria-labelledby="title-figure-cc8-2">
             <div class="chart-head">
-                <p class="chart-number">CC8 · Chart 2</p>
+                <p class="chart-number">CC8, chart 2</p>
                 <h3 class="chart-title" id="title-figure-cc8-2"><span class="draft">Relative to alcohol, food prices held level instead of falling 12.5%</span></h3>
                 <p class="chart-subtitle"><span class="draft">Change in food prices minus the change in alcohol prices in the same pubs, %, with 95% intervals</span></p>
             </div>
@@ -389,20 +393,20 @@
             <p class="story-link"><a href="pub-vat-cut.html">The full data story: scroll-through chart, method, placebo test and 25 checks</a></p>
         </section>
         <section id="cc9" aria-labelledby="cc9-title">
-            <h2 id="cc9-title">CC9 · Interactivity: two interactive charts</h2>
+            <h2 id="cc9-title">CC9. Interactivity: two interactive charts</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
             <p><span class="draft">[Note]</span></p>
         <figure class="chart wide" id="figure-cc9-1" aria-labelledby="title-figure-cc9-1">
             <div class="chart-head">
-                <p class="chart-number">CC9 · Interactive chart 1</p>
-                <h3 class="chart-title" id="title-figure-cc9-1">Income tax: Scotland against the rest of the UK</h3>
-                <p class="chart-subtitle">Rate on the next £1 of income; choose a tax year and an income</p>
+                <p class="chart-number">CC9, interactive chart 1</p>
+                <h3 class="chart-title" id="title-figure-cc9-1"><span class="draft">Scots pay a little less income tax up to £33,500, and more above</span></h3>
+                <p class="chart-subtitle"><span class="draft">Scottish minus rest-of-UK income tax, £ a year, by gross income; choose a tax year, an income and a range</span></p>
             </div>
-            <div class="chart-body" id="cc9a" data-spec="charts/cc9a_scotland_tax_calculator.json" data-height="360 320"
-                role="img" aria-label="Step chart of marginal income tax rates by income in Scotland and the rest of the UK, with a tax-year menu and an income slider."></div>
+            <div class="chart-body" id="cc9a" data-spec="charts/cc9a_scotland_tax_calculator.json" data-height="420 400"
+                role="img" aria-label="Line chart of the yearly difference between Scottish and rest-of-UK income tax by gross income, with a tax-year menu, an income slider and a switch to incomes up to £50,000. In 2026-27 Scottish taxpayers pay up to £40 less below £33,493 and more above it: £1,496 more at £50,000, £3,300 at £100,000."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Solid blue: Scotland; dashed: the rest of the UK; shading: where Scotland’s rate is higher (red) or lower (blue). Non-savings, non-dividend income with the standard personal allowance, tapered above £100,000. The readout gives each system’s tax at the chosen income.</p>
-                <p>Sources: gov.scot and gov.uk rates and bands, 2024–25 to 2026–27; own calculation, checked against a published worked example.</p>
+                <p class="chart-key">Line: Scottish income tax minus income tax in England, Wales and Northern Ireland at each gross income, for the chosen tax year; grey: the other two years. Shaded red where Scottish taxpayers pay more, blue where they pay less. Earnings and other non-savings, non-dividend income, with the standard personal allowance, withdrawn between £100,000 and £125,140.</p>
+                <p>Sources: Scottish Government and HMRC rates and bands, 2024–25 to 2026–27; own calculation, checked by hand at six incomes.</p>
                 <p class="chart-actions">
                     <a href="charts/cc9a_scotland_tax_calculator.json">Chart specification</a>
                     <button type="button" data-save="cc9a">Save image</button>
@@ -411,14 +415,14 @@
         </figure>
         <figure class="chart wide" id="figure-cc9-2" aria-labelledby="title-figure-cc9-2">
             <div class="chart-head">
-                <p class="chart-number">CC9 · Interactive chart 2</p>
-                <h3 class="chart-title" id="title-figure-cc9-2">Male life expectancy at birth</h3>
-                <p class="chart-subtitle">Years, three-year average; choose an indicator and an authority</p>
+                <p class="chart-number">CC9, interactive chart 2</p>
+                <h3 class="chart-title" id="title-figure-cc9-2"><span class="draft">England’s strategic authorities on any two measures, 2005 to 2024</span></h3>
+                <p class="chart-subtitle"><span class="draft">Each dot is a strategic authority; choose two indicators, a year and an authority to follow</span></p>
             </div>
-            <div class="chart-body" id="cc9b" data-spec="charts/cc9b_strategic_authority_explorer.json" data-height="360 320"
-                role="img" aria-label="Line chart of one indicator for England's strategic authorities, with menus for the indicator and the highlighted authority."></div>
+            <div class="chart-body" id="cc9b" data-spec="charts/cc9b_strategic_authority_explorer.json" data-height="460 440"
+                role="img" aria-label="Scatter plot of England's 22 strategic authorities on two chosen indicators in a chosen year, with menus for the indicators and the authority to follow, and a year slider. By default: GVA per head against male life expectancy in 2024."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Red: the chosen authority; dashed: the median authority; grey: the others.</p>
+                <p class="chart-key">Each dot: one strategic authority in the chosen year. Red: the authority you follow, with its path since 2005. GVA per head and full-time pay as a percentage of the median authority in the same year, so inflation drops out; GVA covers 21 of the 22 authorities. Life expectancy is a three-year average.</p>
                 <p>Source: PP434 course files (ONS, DESNZ), as in CC6.</p>
                 <p class="chart-actions">
                     <a href="data/cc9_strategic_authorities.csv" download>Data (CSV)</a>
@@ -428,10 +432,45 @@
             </footer>
         </figure>
         </section>
-        <section id="cc10" aria-labelledby="cc10-title" hidden>
-            <h2 id="cc10-title">CC10 · <span class="draft">[Challenge title]</span></h2>
+        <section id="cc10" aria-labelledby="cc10-title">
+            <h2 id="cc10-title">CC10. Advanced analysis and machine learning</h2>
             <p class="lead"><span class="draft">[Headline]</span></p>
-            <p><span class="draft">[Note]</span></p>
+            <h3 class="cc-part">Advanced analytics chart</h3>
+        <figure class="chart wide" id="figure-cc10-1" aria-labelledby="title-figure-cc10-1">
+            <div class="chart-head">
+                <p class="chart-number">CC10, chart 1</p>
+                <h3 class="chart-title" id="title-figure-cc10-1"><span class="draft">[Chart title]</span></h3>
+                <p class="chart-subtitle"><span class="draft">[Chart subtitle]</span></p>
+            </div>
+            <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340"></div>
+            <footer class="chart-foot">
+                <p class="chart-key">Cells: the dwelling-weighted median of bill ÷ value across the small areas (MSOAs) in each region and value band, 2026-27; blank where a cell has fewer than five areas. Sources: as the project page.</p>
+                <p class="chart-actions">
+                    <a href="data/cc10_heatmap.csv" download>Data (CSV)</a>
+                    <a href="charts/cc10a_heatmap.json">Chart specification</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Notebook (Colab)</a>
+                </p>
+            </footer>
+        </figure>
+            <h3 class="cc-part">Machine learning</h3>
+            <p class="hypothesis" data-maxwords="25"><span class="draft">[Hypothesis]</span></p>
+        <figure class="chart wide" id="figure-cc10-2" aria-labelledby="title-figure-cc10-2">
+            <div class="chart-head">
+                <p class="chart-number">CC10, chart 2</p>
+                <h3 class="chart-title" id="title-figure-cc10-2"><span class="draft">[Chart title]</span></h3>
+                <p class="chart-subtitle"><span class="draft">[Chart subtitle]</span></p>
+            </div>
+            <div class="chart-body" id="cc10b" data-spec="charts/cc10b_clusters.json" data-height="520 420"></div>
+            <footer class="chart-foot">
+                <p class="chart-key">Method: k-means (scikit-learn) on five measures, each standardised to mean 0 and variance 1; k = 2 scored highest on silhouette among k = 2 to 8 (0.44). One principal component holds 78% of the variance. Group 1 has the higher average bill as a share of value.</p>
+                <p class="chart-actions">
+                    <a href="data/cc10_clusters.csv" download>Data (CSV)</a>
+                    <a href="charts/cc10b_clusters.json">Chart specification</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Notebook (Colab)</a>
+                </p>
+            </footer>
+        </figure>
+            <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
         </section>
         <footer class="page-foot">
             <p><strong>Sources.</strong> Balkir, A., Saez, E., Yagan, D. and Zucman, G. (2025), How Much Tax Do US Billionaires Pay? Evidence from Administrative Data, NBER Working Paper 34170.
@@ -443,12 +482,13 @@
                 Wikipedia, List of countries by tax rates (scraped November 2026).
                 PP434 course data and map files (jhellingsdata/LSE-PP434; jhellingsdata/map-data): ONS, DESNZ and MHCLG statistics, including the English Indices of Deprivation 2025.
                 Scottish Government, Scottish Income Tax rates and bands, 2024 to 2025, 2025 to 2026 and 2026 to 2027; HMRC, Income Tax rates for the same years.
-                AutoCPI: Davies, R. and McEvoy, F. (2024), daily UK supermarket prices, Economics Observatory; data provided in PP434.
+                LSE Growth Lab, AutoCPI menu prices (photos of menus posted with Google Maps reviews, read by large language models), PP434 week 8 files; HMRC, reduced rate of VAT for hospitality, 2020 to 2022.
                 Found charts in CC1: Richard Davies, e4e chart collection (RDeconomist.github.io).
                 Sandbu, M. (2026), “How to think about wealth taxation”, Free Lunch, Financial Times, 5 November.
                 Péligry, P. and Ragot, X. (2025), Evolution of Fiscal Systems: Convergence or Divergence?, LIS Working Paper 895.</p>
             <p>Charts made with Vega-Lite; data prepared in Python notebooks. <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a>.</p>
         </footer>
     </main>
+    <script src="project/js/words.js" defer></script>
 </body>
 </html>

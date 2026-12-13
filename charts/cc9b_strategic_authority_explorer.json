@@ -1,63 +1,65 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Interactive line chart of England's strategic authorities. One menu chooses the indicator, another the authority to highlight; the other authorities are grey lines and the dashed line is the median authority in each year.",
+  "description": "Interactive scatter plot of England's 22 strategic authorities on two chosen indicators in a chosen year (2005 to 2024), from the PP434 course files; money values are shown as a percentage of the median authority in that year, so inflation drops out. One chosen authority is highlighted with its path since 2005.",
   "width": "container",
-  "height": 320,
+  "height": 440,
   "params": [
     {
-      "name": "indicator",
+      "name": "xind",
+      "value": "gva_per_head",
+      "bind": {
+        "input": "select",
+        "options": [
+          "gva_per_head",
+          "pay_fulltime",
+          "employment_rate"
+        ],
+        "labels": [
+          "GVA per head",
+          "Full-time pay",
+          "Employment rate"
+        ],
+        "name": "Across "
+      }
+    },
+    {
+      "name": "yind",
       "value": "life_expectancy_male",
       "bind": {
         "input": "select",
         "options": [
           "life_expectancy_male",
-          "pay_fulltime",
-          "gva_per_head",
-          "employment_rate",
+          "emissions_per_head",
           "old_age_dependency",
-          "emissions_per_head"
+          "employment_rate"
         ],
         "labels": [
-          "Male life expectancy at birth",
-          "Median full-time pay of residents",
-          "Economic output (GVA) per resident",
-          "Employment rate, ages 16 to 64",
-          "People aged 65+ per 100 aged 16 to 64",
-          "Greenhouse gas emissions per resident"
+          "Male life expectancy",
+          "Emissions per head",
+          "Old-age dependency",
+          "Employment rate"
         ],
-        "name": "Indicator "
+        "name": "Up "
       }
     },
     {
-      "name": "area",
-      "value": "MSA001",
+      "name": "year",
+      "value": 2024,
+      "bind": {
+        "input": "range",
+        "min": 2005,
+        "max": 2024,
+        "step": 1,
+        "name": "Year "
+      }
+    },
+    {
+      "name": "focus",
+      "value": "Greater Manchester",
       "bind": {
         "input": "select",
         "options": [
-          "MSA008",
-          "MSA017",
-          "MSA016",
-          "MSA018",
-          "MSA011",
-          "MSA013",
-          "MSA019",
-          "MSA022",
-          "MSA001",
-          "MSA015",
-          "MSA012",
-          "MSA020",
-          "MSA003",
-          "MSA021",
-          "MSA007",
-          "MSA004",
-          "MSA014",
-          "MSA006",
-          "MSA002",
-          "MSA005",
-          "MSA009",
-          "MSA010"
-        ],
-        "labels": [
+          "Greater Manchester",
           "Cambridgeshire and Peterborough",
           "Cheshire and Warrington",
           "Cumbria",
@@ -66,7 +68,6 @@
           "Greater Essex",
           "Greater Lincolnshire",
           "Greater London",
-          "Greater Manchester",
           "Hampshire and the Solent",
           "Hull and East Yorkshire",
           "Lancashire",
@@ -81,267 +82,561 @@
           "West of England",
           "York and North Yorkshire"
         ],
-        "name": "Authority "
+        "name": "Follow "
       }
     }
   ],
   "data": {
-    "url": "data/cc9_strategic_authorities.csv"
+    "url": "data/cc9_strategic_authorities.csv",
+    "format": {
+      "parse": {
+        "year": "number",
+        "value": "number"
+      }
+    }
   },
   "transform": [
     {
-      "filter": "datum.indicator == indicator"
+      "filter": "datum.year >= 2005 && datum.year <= 2024"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "median",
+          "field": "value",
+          "as": "med"
+        }
+      ],
+      "groupby": [
+        "indicator",
+        "year"
+      ]
+    },
+    {
+      "calculate": "datum.indicator == 'gva_per_head' || datum.indicator == 'pay_fulltime' ? 100 * datum.value / datum.med : datum.value",
+      "as": "v"
+    },
+    {
+      "pivot": "indicator",
+      "value": "v",
+      "groupby": [
+        "geo_id",
+        "name",
+        "short",
+        "year"
+      ]
+    },
+    {
+      "calculate": "datum[xind]",
+      "as": "x"
+    },
+    {
+      "calculate": "datum[yind]",
+      "as": "y"
+    },
+    {
+      "filter": "isValid(datum.x) && isValid(datum.y)"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "min",
+          "field": "x",
+          "as": "xmin"
+        },
+        {
+          "op": "max",
+          "field": "x",
+          "as": "xmax"
+        }
+      ]
+    },
+    {
+      "calculate": "(datum.x - datum.xmin) / (datum.xmax - datum.xmin) > 0.72 ? 'right' : 'left'",
+      "as": "side"
     }
   ],
-  "encoding": {
-    "x": {
-      "field": "year",
-      "type": "quantitative",
-      "title": null,
-      "scale": {
-        "zero": false,
-        "nice": false
-      },
-      "axis": {
-        "format": "d",
-        "tickCount": 8,
-        "grid": false
-      }
-    },
-    "y": {
-      "field": "value",
-      "type": "quantitative",
-      "title": null,
-      "scale": {
-        "zero": false
-      },
-      "axis": {
-        "labelExpr": "abs(datum.value) >= 10000 ? format(datum.value / 1000, ',.0f') + 'k' : format(datum.value, ',')",
-        "minExtent": 50
-      }
-    }
-  },
   "layer": [
     {
+      "name": "frame",
       "mark": {
-        "type": "line",
-        "strokeWidth": 1.3,
-        "color": "#c9ced4",
-        "opacity": 1
+        "type": "point",
+        "opacity": 0
       },
       "encoding": {
-        "detail": {
-          "field": "geo_id"
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
         }
       }
     },
     {
+      "name": "median",
       "transform": [
         {
           "aggregate": [
             {
-              "op": "median",
-              "field": "value",
-              "as": "value"
+              "op": "count",
+              "as": "n"
             }
-          ],
-          "groupby": [
-            "year"
           ]
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "strokeWidth": 1.6,
-        "strokeDash": [
-          5,
-          3
-        ],
-        "color": "#5b636d"
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.geo_id == area"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "strokeWidth": 2.6,
-        "color": "#c4532d",
-        "point": {
-          "filled": true,
-          "size": 18,
-          "color": "#c4532d"
-        }
-      },
-      "encoding": {}
-    },
-    {
-      "transform": [
-        {
-          "joinaggregate": [
-            {
-              "op": "median",
-              "field": "value",
-              "as": "median"
-            }
-          ],
-          "groupby": [
-            "year"
-          ]
-        },
-        {
-          "filter": "datum.geo_id == area"
-        },
-        {
-          "calculate": "{'title': datum.name + ', ' + datum.date, 'Value': format(datum.value, ',.3~r'), 'Median authority': format(datum.median, ',.3~r')}",
-          "as": "tt"
         }
       ],
       "mark": {
         "type": "rule",
+        "color": "#7a828c",
+        "strokeDash": [
+          3,
+          3
+        ],
         "strokeWidth": 1,
-        "color": "#16191d"
+        "opacity": {
+          "expr": "xind == 'employment_rate' ? 0 : 1"
+        }
       },
-      "params": [
+      "encoding": {
+        "x": {
+          "datum": 100
+        }
+      }
+    },
+    {
+      "name": "median_label",
+      "transform": [
         {
-          "name": "hover",
-          "select": {
-            "type": "point",
-            "fields": [
-              "year"
-            ],
-            "nearest": true,
-            "on": "pointerover",
-            "clear": "pointerout"
-          }
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "n"
+            }
+          ]
         }
       ],
-      "encoding": {
-        "y": null,
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dx": 4,
+        "dy": 2,
+        "fontSize": 11,
+        "color": "#7a828c",
         "opacity": {
-          "condition": {
-            "param": "hover",
-            "empty": false,
-            "value": 0.7
-          },
+          "expr": "xind == 'employment_rate' ? 0 : 1"
+        }
+      },
+      "encoding": {
+        "x": {
+          "datum": 100
+        },
+        "y": {
           "value": 0
         },
+        "text": {
+          "value": "Median authority"
+        }
+      }
+    },
+    {
+      "name": "year_mark",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "bottom",
+        "fontSize": 44,
+        "fontWeight": 700,
+        "color": "#e3e6ea",
+        "text": {
+          "expr": "toString(year)"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width - 4"
+          }
+        },
+        "y": {
+          "value": {
+            "expr": "height - 4"
+          }
+        }
+      }
+    },
+    {
+      "name": "others",
+      "transform": [
+        {
+          "filter": "datum.year == year && datum.name != focus"
+        },
+        {
+          "calculate": "{'title': datum.name + ', ' + datum.year, 'Horizontal': format(datum.x, ',.1f') + ' (' + (xind == 'gva_per_head' ? 'GVA per head, % of the median authority' : xind == 'pay_fulltime' ? 'Full-time pay, % of the median authority' : xind == 'employment_rate' ? 'Employment rate, %' : xind == 'life_expectancy_male' ? 'Male life expectancy at birth, years' : xind == 'emissions_per_head' ? 'Carbon dioxide emissions per head, tonnes' : xind == 'old_age_dependency' ? 'People 65+ per 100 aged 16 to 64' : '') + ')', 'Vertical': format(datum.y, ',.1f') + ' (' + (yind == 'gva_per_head' ? 'GVA per head, % of the median authority' : yind == 'pay_fulltime' ? 'Full-time pay, % of the median authority' : yind == 'employment_rate' ? 'Employment rate, %' : yind == 'life_expectancy_male' ? 'Male life expectancy at birth, years' : yind == 'emissions_per_head' ? 'Carbon dioxide emissions per head, tonnes' : yind == 'old_age_dependency' ? 'People 65+ per 100 aged 16 to 64' : '') + ')'}",
+          "as": "card"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 70,
+        "color": "#8f98a3",
+        "opacity": 0.85,
+        "stroke": "white",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
         "tooltip": {
-          "field": "tt",
+          "field": "card",
           "type": "nominal"
         }
       }
     },
     {
+      "name": "path",
       "transform": [
         {
-          "filter": "datum.geo_id == area"
-        },
-        {
-          "aggregate": [
-            {
-              "op": "argmax",
-              "field": "year",
-              "as": "last"
-            }
-          ],
-          "groupby": [
-            "name"
-          ]
-        },
-        {
-          "calculate": "datum.last.year",
-          "as": "year"
-        },
-        {
-          "calculate": "datum.last.value",
-          "as": "value"
+          "filter": "datum.name == focus && datum.year <= year"
         }
       ],
       "mark": {
-        "type": "text",
-        "align": "right",
-        "dy": -12,
-        "fontWeight": 600,
-        "dx": -4,
-        "fontSize": 12.5,
-        "stroke": "white",
-        "strokeWidth": 4,
-        "strokeJoin": "round"
+        "type": "line",
+        "color": "#c4532d",
+        "strokeWidth": 1.6,
+        "opacity": 0.75,
+        "point": {
+          "filled": true,
+          "size": 14,
+          "color": "#c4532d"
+        }
       },
       "encoding": {
-        "text": {
-          "field": "name"
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "order": {
+          "field": "year",
+          "type": "quantitative"
         }
       }
     },
     {
+      "name": "focus_dot",
       "transform": [
         {
-          "filter": "datum.geo_id == area"
+          "filter": "datum.name == focus && datum.year == year"
         },
         {
-          "aggregate": [
-            {
-              "op": "argmax",
-              "field": "year",
-              "as": "last"
-            }
-          ],
-          "groupby": [
-            "name"
-          ]
+          "calculate": "{'title': datum.name + ', ' + datum.year, 'Horizontal': format(datum.x, ',.1f') + ' (' + (xind == 'gva_per_head' ? 'GVA per head, % of the median authority' : xind == 'pay_fulltime' ? 'Full-time pay, % of the median authority' : xind == 'employment_rate' ? 'Employment rate, %' : xind == 'life_expectancy_male' ? 'Male life expectancy at birth, years' : xind == 'emissions_per_head' ? 'Carbon dioxide emissions per head, tonnes' : xind == 'old_age_dependency' ? 'People 65+ per 100 aged 16 to 64' : '') + ')', 'Vertical': format(datum.y, ',.1f') + ' (' + (yind == 'gva_per_head' ? 'GVA per head, % of the median authority' : yind == 'pay_fulltime' ? 'Full-time pay, % of the median authority' : yind == 'employment_rate' ? 'Employment rate, %' : yind == 'life_expectancy_male' ? 'Male life expectancy at birth, years' : yind == 'emissions_per_head' ? 'Carbon dioxide emissions per head, tonnes' : yind == 'old_age_dependency' ? 'People 65+ per 100 aged 16 to 64' : '') + ')'}",
+          "as": "card"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 130,
+        "color": "#c4532d",
+        "opacity": 1,
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "name": "focus_left",
+      "transform": [
+        {
+          "filter": "datum.name == focus && datum.year == year"
         },
         {
-          "calculate": "datum.last.year",
-          "as": "year"
+          "calculate": "datum.side == 'left' ? datum.name : ''",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 10,
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "color": "#9a3d1f"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "name": "focus_right",
+      "transform": [
+        {
+          "filter": "datum.name == focus && datum.year == year"
         },
         {
-          "calculate": "datum.last.value",
-          "as": "value"
+          "calculate": "datum.side == 'right' ? datum.name : ''",
+          "as": "t"
         }
       ],
       "mark": {
         "type": "text",
         "align": "right",
-        "dy": -12,
-        "fontWeight": 600,
-        "color": "#c4532d",
-        "dx": -4,
-        "fontSize": 12.5
+        "baseline": "middle",
+        "dx": -10,
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "color": "#9a3d1f"
       },
       "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
         "text": {
-          "field": "name"
+          "field": "t"
+        }
+      }
+    },
+    {
+      "name": "x_title",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "top",
+        "dy": 26,
+        "fontSize": 12,
+        "color": "#5b636d",
+        "text": {
+          "expr": "(xind == 'gva_per_head' ? 'GVA per head, % of the median authority' : xind == 'pay_fulltime' ? 'Full-time pay, % of the median authority' : xind == 'employment_rate' ? 'Employment rate, %' : xind == 'life_expectancy_male' ? 'Male life expectancy at birth, years' : xind == 'emissions_per_head' ? 'Carbon dioxide emissions per head, tonnes' : xind == 'old_age_dependency' ? 'People 65+ per 100 aged 16 to 64' : '')"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": {
+            "expr": "width"
+          }
+        },
+        "y": {
+          "value": {
+            "expr": "height"
+          }
+        }
+      }
+    },
+    {
+      "name": "y_title",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dy": -8,
+        "fontSize": 12,
+        "color": "#5b636d",
+        "text": {
+          "expr": "(yind == 'gva_per_head' ? 'GVA per head, % of the median authority' : yind == 'pay_fulltime' ? 'Full-time pay, % of the median authority' : yind == 'employment_rate' ? 'Employment rate, %' : yind == 'life_expectancy_male' ? 'Male life expectancy at birth, years' : yind == 'emissions_per_head' ? 'Carbon dioxide emissions per head, tonnes' : yind == 'old_age_dependency' ? 'People 65+ per 100 aged 16 to 64' : '')"
+        }
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": 0
         }
       }
     }
   ],
   "padding": {
-    "left": 6,
-    "right": 12,
-    "top": 6,
-    "bottom": 6
+    "top": 26,
+    "right": 8,
+    "bottom": 30,
+    "left": 4
+  },
+  "config": {
+    "axisX": {
+      "title": null
+    },
+    "axisY": {
+      "title": null
+    }
   },
   "usermeta": {
-    "titles": {
-      "life_expectancy_male": "Male life expectancy at birth",
-      "pay_fulltime": "Median full-time pay of residents",
-      "gva_per_head": "Economic output (GVA) per resident",
-      "employment_rate": "Employment rate, ages 16 to 64",
-      "old_age_dependency": "People aged 65+ per 100 aged 16 to 64",
-      "emissions_per_head": "Greenhouse gas emissions per resident"
-    },
-    "units": {
-      "life_expectancy_male": "Years, three-year average",
-      "pay_fulltime": "£ a year",
-      "gva_per_head": "£ per resident, current prices",
-      "employment_rate": "% of residents aged 16 to 64",
-      "old_age_dependency": "Old-age dependency ratio",
-      "emissions_per_head": "Tonnes of CO2 equivalent per resident"
-    }
+    "compactSet": [
+      [
+        "layer.3.mark.fontSize",
+        32
+      ],
+      [
+        "layer.7.mark.fontSize",
+        11.5
+      ],
+      [
+        "layer.8.mark.fontSize",
+        11.5
+      ],
+      [
+        "layer.9.mark.fontSize",
+        11
+      ],
+      [
+        "layer.10.mark.fontSize",
+        11
+      ]
+    ]
   }
 }

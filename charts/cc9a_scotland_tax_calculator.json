@@ -1,8 +1,8 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Interactive step chart of the marginal income tax rate by gross income under Scotland's bands and the rest of the UK's. A menu chooses the tax year (2024-25 to 2026-27) and a slider chooses an income; a vertical line marks it and a readout gives the tax under each system and the difference.",
+  "description": "Interactive line chart of the difference between Scottish income tax and income tax in the rest of the UK, in pounds a year, by gross income from £0 to £150,000, for a chosen tax year (2024-25 to 2026-27; the other two years in grey). Shaded red where Scottish taxpayers pay more, blue where they pay less; a marker gives the break-even income. A slider chooses an income, with a readout of both bills and the rate on the next pound; a switch narrows the view to incomes up to £50,000.",
   "width": "container",
-  "height": 340,
+  "height": 380,
   "params": [
     {
       "name": "year",
@@ -19,535 +19,293 @@
     },
     {
       "name": "income",
-      "value": 31000,
+      "value": 50000,
       "bind": {
         "input": "range",
         "min": 10000,
-        "max": 160000,
+        "max": 150000,
         "step": 500,
-        "name": "Gross income, £ "
+        "name": "Income, £ "
       }
     },
     {
-      "name": "L1",
-      "expr": "year == '2024-25' ? 2306 : year == '2025-26' ? 2827 : 3967"
+      "name": "zoom",
+      "value": "All incomes",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "All incomes",
+          "Up to £50,000"
+        ],
+        "name": "Show "
+      }
+    }
+  ],
+  "data": {
+    "sequence": {
+      "start": 0,
+      "stop": 150001,
+      "step": 100,
+      "as": "gross"
+    }
+  },
+  "transform": [
+    {
+      "calculate": "(datum.gross <= 100000 ? 12570 : max(0, 12570 - (datum.gross - 100000) / 2))",
+      "as": "pa"
     },
     {
-      "name": "L2",
-      "expr": "year == '2024-25' ? 13991 : year == '2025-26' ? 14921 : 16956"
+      "calculate": "max(0, datum.gross - datum.pa)",
+      "as": "t"
+    },
+    {
+      "calculate": "(0.19 * min(datum.t, 3967) + 0.20 * clamp(datum.t - 3967, 0, 12989) + 0.21 * clamp(datum.t - 16956, 0, 14136) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) - (0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140))",
+      "as": "d2026"
+    },
+    {
+      "calculate": "(0.19 * min(datum.t, 2827) + 0.20 * clamp(datum.t - 2827, 0, 12094) + 0.21 * clamp(datum.t - 14921, 0, 16171) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) - (0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140))",
+      "as": "d2025"
+    },
+    {
+      "calculate": "(0.19 * min(datum.t, 2306) + 0.20 * clamp(datum.t - 2306, 0, 11685) + 0.21 * clamp(datum.t - 13991, 0, 17101) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) - (0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140))",
+      "as": "d2024"
+    },
+    {
+      "fold": [
+        "d2026",
+        "d2025",
+        "d2024"
+      ],
+      "as": [
+        "key",
+        "diff"
+      ]
+    },
+    {
+      "calculate": "datum.key == 'd2026' ? '2026-27' : datum.key == 'd2025' ? '2025-26' : '2024-25'",
+      "as": "yr"
+    },
+    {
+      "filter": "datum.gross <= (zoom == 'Up to £50,000' ? 50000 : 150000)"
     }
   ],
   "layer": [
     {
-      "data": {
-        "sequence": {
-          "start": 0,
-          "stop": 160100,
-          "step": 100,
-          "as": "gross"
-        }
-      },
-      "transform": [
-        {
-          "calculate": "max(0, datum.gross - (datum.gross <= 100000 ? 12570 : max(0, 12570 - (datum.gross - 100000) / 2)))",
-          "as": "t"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= L1 ? 0.19 : datum.t <= L2 ? 0.20 : datum.t <= 31092 ? 0.21 : datum.t <= 62430 ? 0.42 : datum.t <= 125140 ? 0.45 : 0.48) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Scotland"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= 37700 ? 0.20 : datum.t <= 125140 ? 0.40 : 0.45) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Rest of UK"
-        },
-        {
-          "calculate": "datum['Rest of UK']",
-          "as": "lo"
-        },
-        {
-          "calculate": "max(datum['Scotland'], datum['Rest of UK'])",
-          "as": "hi"
-        }
-      ],
-      "mark": {
-        "type": "area",
-        "interpolate": "step-after",
-        "opacity": 1
-      },
-      "encoding": {
-        "x": {
-          "field": "gross",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "lo",
-          "type": "quantitative"
-        },
-        "y2": {
-          "field": "hi"
-        },
-        "fill": {
-          "datum": "Scotland taxes more",
-          "type": "nominal",
-          "title": null,
-          "scale": {
-            "domain": [
-              "Scotland taxes more",
-              "Scotland taxes less"
-            ],
-            "range": [
-              "#f3cfc2",
-              "#c9d6ea"
-            ]
-          },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal",
-            "symbolType": "square",
-            "symbolSize": 120,
-            "labelFontSize": 12
-          }
-        }
-      }
-    },
-    {
-      "data": {
-        "sequence": {
-          "start": 0,
-          "stop": 160100,
-          "step": 100,
-          "as": "gross"
-        }
-      },
-      "transform": [
-        {
-          "calculate": "max(0, datum.gross - (datum.gross <= 100000 ? 12570 : max(0, 12570 - (datum.gross - 100000) / 2)))",
-          "as": "t"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= L1 ? 0.19 : datum.t <= L2 ? 0.20 : datum.t <= 31092 ? 0.21 : datum.t <= 62430 ? 0.42 : datum.t <= 125140 ? 0.45 : 0.48) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Scotland"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= 37700 ? 0.20 : datum.t <= 125140 ? 0.40 : 0.45) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Rest of UK"
-        },
-        {
-          "calculate": "min(datum['Scotland'], datum['Rest of UK'])",
-          "as": "lo"
-        },
-        {
-          "calculate": "datum['Rest of UK']",
-          "as": "hi"
-        }
-      ],
-      "mark": {
-        "type": "area",
-        "interpolate": "step-after",
-        "opacity": 1
-      },
-      "encoding": {
-        "x": {
-          "field": "gross",
-          "type": "quantitative"
-        },
-        "y": {
-          "field": "lo",
-          "type": "quantitative"
-        },
-        "y2": {
-          "field": "hi"
-        },
-        "fill": {
-          "datum": "Scotland taxes less",
-          "type": "nominal",
-          "title": null,
-          "scale": {
-            "domain": [
-              "Scotland taxes more",
-              "Scotland taxes less"
-            ],
-            "range": [
-              "#f3cfc2",
-              "#c9d6ea"
-            ]
-          },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal",
-            "symbolType": "square",
-            "symbolSize": 120,
-            "labelFontSize": 12
-          }
-        }
-      }
-    },
-    {
-      "data": {
-        "sequence": {
-          "start": 0,
-          "stop": 160100,
-          "step": 100,
-          "as": "gross"
-        }
-      },
-      "transform": [
-        {
-          "calculate": "max(0, datum.gross - (datum.gross <= 100000 ? 12570 : max(0, 12570 - (datum.gross - 100000) / 2)))",
-          "as": "t"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= L1 ? 0.19 : datum.t <= L2 ? 0.20 : datum.t <= 31092 ? 0.21 : datum.t <= 62430 ? 0.42 : datum.t <= 125140 ? 0.45 : 0.48) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Scotland"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= 37700 ? 0.20 : datum.t <= 125140 ? 0.40 : 0.45) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Rest of UK"
-        },
-        {
-          "fold": [
-            "Scotland",
-            "Rest of UK"
-          ],
-          "as": [
-            "system",
-            "rate"
-          ]
-        },
-        {
-          "filter": "datum.system == 'Scotland'"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "interpolate": "step-after",
-        "strokeWidth": 3
-      },
-      "encoding": {
-        "x": {
-          "field": "gross",
-          "type": "quantitative",
-          "title": "Gross annual income",
-          "scale": {
-            "domain": [
-              0,
-              160000
-            ],
-            "nice": false
-          },
-          "axis": {
-            "values": [
-              0,
-              20000,
-              40000,
-              60000,
-              80000,
-              100000,
-              120000,
-              140000,
-              160000
-            ],
-            "labelExpr": "datum.value == 0 ? '£0' : '£' + format(datum.value / 1000, ',.0f') + 'k'",
-            "grid": false
-          }
-        },
-        "y": {
-          "field": "rate",
-          "type": "quantitative",
-          "title": null,
-          "scale": {
-            "domain": [
-              0,
-              0.85
-            ]
-          },
-          "axis": {
-            "format": ".0%",
-            "values": [
-              0,
-              0.1,
-              0.2,
-              0.3,
-              0.4,
-              0.5,
-              0.6,
-              0.7
-            ]
-          }
-        },
-        "color": {
-          "field": "system",
-          "type": "nominal",
-          "title": null,
-          "sort": [
-            "Scotland",
-            "Rest of UK"
-          ],
-          "scale": {
-            "domain": [
-              "Scotland",
-              "Rest of UK"
-            ],
-            "range": [
-              "#1f4e8c",
-              "#16191d"
-            ]
-          },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal",
-            "symbolType": "stroke",
-            "symbolStrokeWidth": 2.5,
-            "labelFontSize": 12
-          }
-        },
-        "strokeDash": {
-          "field": "system",
-          "type": "nominal",
-          "sort": [
-            "Scotland",
-            "Rest of UK"
-          ],
-          "scale": {
-            "domain": [
-              "Scotland",
-              "Rest of UK"
-            ],
-            "range": [
-              [
-                1,
-                0
-              ],
-              [
-                6,
-                4
-              ]
-            ]
-          },
-          "title": null
-        }
-      }
-    },
-    {
-      "data": {
-        "sequence": {
-          "start": 0,
-          "stop": 160100,
-          "step": 100,
-          "as": "gross"
-        }
-      },
-      "transform": [
-        {
-          "calculate": "max(0, datum.gross - (datum.gross <= 100000 ? 12570 : max(0, 12570 - (datum.gross - 100000) / 2)))",
-          "as": "t"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= L1 ? 0.19 : datum.t <= L2 ? 0.20 : datum.t <= 31092 ? 0.21 : datum.t <= 62430 ? 0.42 : datum.t <= 125140 ? 0.45 : 0.48) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Scotland"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= 37700 ? 0.20 : datum.t <= 125140 ? 0.40 : 0.45) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Rest of UK"
-        },
-        {
-          "fold": [
-            "Scotland",
-            "Rest of UK"
-          ],
-          "as": [
-            "system",
-            "rate"
-          ]
-        },
-        {
-          "filter": "datum.system == 'Rest of UK'"
-        }
-      ],
-      "mark": {
-        "type": "line",
-        "interpolate": "step-after",
-        "strokeWidth": 1.9
-      },
-      "encoding": {
-        "x": {
-          "field": "gross",
-          "type": "quantitative",
-          "title": "Gross annual income",
-          "scale": {
-            "domain": [
-              0,
-              160000
-            ],
-            "nice": false
-          },
-          "axis": {
-            "values": [
-              0,
-              20000,
-              40000,
-              60000,
-              80000,
-              100000,
-              120000,
-              140000,
-              160000
-            ],
-            "labelExpr": "datum.value == 0 ? '£0' : '£' + format(datum.value / 1000, ',.0f') + 'k'",
-            "grid": false
-          }
-        },
-        "y": {
-          "field": "rate",
-          "type": "quantitative",
-          "title": null,
-          "scale": {
-            "domain": [
-              0,
-              0.85
-            ]
-          },
-          "axis": {
-            "format": ".0%",
-            "values": [
-              0,
-              0.1,
-              0.2,
-              0.3,
-              0.4,
-              0.5,
-              0.6,
-              0.7
-            ]
-          }
-        },
-        "color": {
-          "field": "system",
-          "type": "nominal",
-          "title": null,
-          "sort": [
-            "Scotland",
-            "Rest of UK"
-          ],
-          "scale": {
-            "domain": [
-              "Scotland",
-              "Rest of UK"
-            ],
-            "range": [
-              "#1f4e8c",
-              "#16191d"
-            ]
-          },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal",
-            "symbolType": "stroke",
-            "symbolStrokeWidth": 2.5,
-            "labelFontSize": 12
-          }
-        },
-        "strokeDash": {
-          "field": "system",
-          "type": "nominal",
-          "sort": [
-            "Scotland",
-            "Rest of UK"
-          ],
-          "scale": {
-            "domain": [
-              "Scotland",
-              "Rest of UK"
-            ],
-            "range": [
-              [
-                1,
-                0
-              ],
-              [
-                6,
-                4
-              ]
-            ]
-          },
-          "title": null
-        }
-      }
-    },
-    {
-      "data": {
-        "sequence": {
-          "start": 0,
-          "stop": 160100,
-          "step": 100,
-          "as": "gross"
-        }
-      },
-      "transform": [
-        {
-          "calculate": "max(0, datum.gross - (datum.gross <= 100000 ? 12570 : max(0, 12570 - (datum.gross - 100000) / 2)))",
-          "as": "t"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= L1 ? 0.19 : datum.t <= L2 ? 0.20 : datum.t <= 31092 ? 0.21 : datum.t <= 62430 ? 0.42 : datum.t <= 125140 ? 0.45 : 0.48) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Scotland"
-        },
-        {
-          "calculate": "(datum.t <= 0 ? 0 : datum.t <= 37700 ? 0.20 : datum.t <= 125140 ? 0.40 : 0.45) * (datum.gross > 100000 && datum.gross < 125140 ? 1.5 : 1)",
-          "as": "Rest of UK"
-        },
-        {
-          "calculate": "'£' + format(datum.gross, ',')",
-          "as": "income_label"
-        },
-        {
-          "calculate": "{'title': '£' + format(datum.gross, ',') + ' a year', 'Scotland, next £1': format(datum['Scotland'], '.1~%'), 'Rest of UK, next £1': format(datum['Rest of UK'], '.1~%')}",
-          "as": "tt"
-        }
-      ],
+      "name": "zero",
       "mark": {
         "type": "rule",
-        "strokeWidth": 1,
-        "strokeDash": [
-          2,
-          2
-        ],
-        "color": "#5b636d"
+        "color": "#16191d",
+        "strokeWidth": 1
       },
-      "params": [
+      "encoding": {
+        "y": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "name": "more",
+      "transform": [
         {
-          "name": "hover",
-          "select": {
-            "type": "point",
-            "fields": [
-              "gross"
-            ],
-            "nearest": true,
-            "on": "pointerover",
-            "clear": "pointerout"
-          }
+          "filter": "datum.yr == year"
+        },
+        {
+          "calculate": "max(datum.diff, 0)",
+          "as": "up"
         }
       ],
+      "mark": {
+        "type": "area",
+        "color": "#f2cfc3",
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "gross",
+          "type": "quantitative",
+          "title": "Gross annual income",
+          "scale": {
+            "nice": false,
+            "zero": true
+          },
+          "axis": {
+            "labelExpr": "datum.value == 0 ? '£0' : '£' + format(datum.value / 1000, ',.0f') + 'k'",
+            "tickCount": 6,
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "up",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "labelExpr": "datum.value == 0 ? '£0' : (datum.value > 0 ? '+£' : '−£') + format(abs(datum.value), ',.0f')",
+            "tickCount": 6
+          }
+        },
+        "y2": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "name": "less",
+      "transform": [
+        {
+          "filter": "datum.yr == year"
+        },
+        {
+          "calculate": "min(datum.diff, 0)",
+          "as": "dn"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "color": "#c9d6ea",
+        "clip": true
+      },
       "encoding": {
         "x": {
           "field": "gross",
           "type": "quantitative"
         },
-        "opacity": {
-          "condition": {
-            "param": "hover",
-            "empty": false,
-            "value": 0.8
-          },
-          "value": 0
+        "y": {
+          "field": "dn",
+          "type": "quantitative"
         },
-        "tooltip": {
-          "field": "tt",
-          "type": "nominal"
+        "y2": {
+          "datum": 0
         }
       }
     },
     {
+      "name": "other_years",
+      "transform": [
+        {
+          "filter": "datum.yr != year"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#aab1ba",
+        "strokeWidth": 1.2,
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "gross",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "diff",
+          "type": "quantitative"
+        },
+        "detail": {
+          "field": "yr"
+        }
+      }
+    },
+    {
+      "name": "this_year",
+      "transform": [
+        {
+          "filter": "datum.yr == year"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#16191d",
+        "strokeWidth": 2,
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "gross",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "diff",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "name": "be_tick",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "year == '2026-27' ? (33493) : year == '2025-26' ? (30318) : year == '2024-25' ? (28867) : 0",
+          "as": "be"
+        },
+        {
+          "calculate": "'Break-even £' + format(datum.be, ',')",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "shape": "diamond",
+        "filled": true,
+        "size": 70,
+        "color": "#16191d",
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "be",
+          "type": "quantitative"
+        },
+        "y": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "name": "be_label",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "year == '2026-27' ? (33493) : year == '2025-26' ? (30318) : year == '2024-25' ? (28867) : 0",
+          "as": "be"
+        },
+        {
+          "calculate": "'Break-even £' + format(datum.be, ',')",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "dy": -9,
+        "fontSize": 11.5,
+        "fontWeight": 600,
+        "color": "#16191d",
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "be",
+          "type": "quantitative"
+        },
+        "y": {
+          "datum": 0
+        },
+        "text": {
+          "field": "lab"
+        }
+      }
+    },
+    {
+      "name": "cursor",
       "data": {
         "values": [
           {}
@@ -556,39 +314,29 @@
       "transform": [
         {
           "calculate": "income",
-          "as": "gross"
+          "as": "inc"
         }
       ],
       "mark": {
         "type": "rule",
         "color": "#16191d",
-        "strokeWidth": 1.2
+        "strokeWidth": 1,
+        "strokeDash": [
+          3,
+          3
+        ],
+        "opacity": 0.6,
+        "clip": true
       },
       "encoding": {
         "x": {
-          "field": "gross",
+          "field": "inc",
           "type": "quantitative"
         }
       }
     },
     {
-      "data": {
-        "values": [
-          {}
-        ]
-      },
-      "mark": {
-        "type": "rect",
-        "x": 2,
-        "x2": 290,
-        "y": 0,
-        "y2": 58,
-        "fill": "white",
-        "opacity": 0.92,
-        "cornerRadius": 3
-      }
-    },
-    {
+      "name": "dot",
       "data": {
         "values": [
           {}
@@ -596,52 +344,452 @@
       },
       "transform": [
         {
-          "calculate": "income",
-          "as": "g"
-        },
-        {
-          "calculate": "max(0, datum.g - (datum.g <= 100000 ? 12570 : max(0, 12570 - (datum.g - 100000) / 2)))",
+          "calculate": "max(0, income - (income <= 100000 ? 12570 : max(0, 12570 - (income - 100000) / 2)))",
           "as": "t"
         },
         {
-          "calculate": "(0.19 * clamp(datum.t, 0, L1) + 0.20 * clamp(datum.t - L1, 0, L2 - L1) + 0.21 * clamp(datum.t - L2, 0, 31092 - L2) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(datum.t - 125140, 0))",
-          "as": "scot"
+          "calculate": "year == '2026-27' ? (0.19 * min(datum.t, 3967) + 0.20 * clamp(datum.t - 3967, 0, 12989) + 0.21 * clamp(datum.t - 16956, 0, 14136) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2025-26' ? (0.19 * min(datum.t, 2827) + 0.20 * clamp(datum.t - 2827, 0, 12094) + 0.21 * clamp(datum.t - 14921, 0, 16171) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2024-25' ? (0.19 * min(datum.t, 2306) + 0.20 * clamp(datum.t - 2306, 0, 11685) + 0.21 * clamp(datum.t - 13991, 0, 17101) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : 0",
+          "as": "sc"
         },
         {
-          "calculate": "(0.20 * clamp(datum.t, 0, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(datum.t - 125140, 0))",
-          "as": "ruk"
+          "calculate": "0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140)",
+          "as": "ru"
         },
         {
-          "calculate": "datum.scot - datum.ruk",
+          "calculate": "datum.sc - datum.ru",
           "as": "diff"
         },
         {
-          "calculate": "'Income £' + format(datum.g, ',') + ', ' + year + '\\n' + 'Scotland £' + format(datum.scot, ',.0f') + ', rest of UK £' + format(datum.ruk, ',.0f') + '\\n' + (abs(datum.diff) < 0.5 ? 'No difference' : '£' + format(abs(datum.diff), ',.0f') + (datum.diff > 0 ? ' more' : ' less') + ' in Scotland')",
-          "as": "readout"
+          "calculate": "income > 100000 && income < 125140 ? 1.5 : 1",
+          "as": "taper"
+        },
+        {
+          "calculate": "year == '2026-27' ? (datum.t <= 0 ? 0 : datum.t <= 3967 ? 19 : datum.t <= 16956 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2025-26' ? (datum.t <= 0 ? 0 : datum.t <= 2827 ? 19 : datum.t <= 14921 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2024-25' ? (datum.t <= 0 ? 0 : datum.t <= 2306 ? 19 : datum.t <= 13991 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : 0 ",
+          "as": "msc"
+        },
+        {
+          "calculate": "datum.t <= 0 ? 0 : datum.t <= 37700 ? 20 : datum.t <= 125140 ? 40 : 45",
+          "as": "mru"
+        },
+        {
+          "calculate": "'At £' + format(income, ',') + ', ' + year",
+          "as": "l1"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', rest of UK £' + format(datum.ru, ',.0f')",
+          "as": "l2"
+        },
+        {
+          "calculate": "abs(datum.diff) < 0.5 ? 'The same in both' : '£' + format(abs(datum.diff), ',.0f') + (datum.diff > 0 ? ' more' : ' less') + ' a year in Scotland'",
+          "as": "l3"
+        },
+        {
+          "calculate": "'Tax on the next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p in Scotland, ' + format(datum.mru * datum.taper, '.3~f') + 'p elsewhere'",
+          "as": "l4"
+        },
+        {
+          "calculate": "'Next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p, elsewhere ' + format(datum.mru * datum.taper, '.3~f') + 'p'",
+          "as": "l4s"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', elsewhere £' + format(datum.ru, ',.0f')",
+          "as": "l2s"
+        },
+        {
+          "calculate": "income",
+          "as": "inc"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "stroke": "white",
+        "strokeWidth": 1.5,
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "inc",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "diff",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.diff > 0.5",
+            "value": "#c4532d"
+          },
+          "value": "#1f4e8c"
+        }
+      }
+    },
+    {
+      "name": "r1",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "max(0, income - (income <= 100000 ? 12570 : max(0, 12570 - (income - 100000) / 2)))",
+          "as": "t"
+        },
+        {
+          "calculate": "year == '2026-27' ? (0.19 * min(datum.t, 3967) + 0.20 * clamp(datum.t - 3967, 0, 12989) + 0.21 * clamp(datum.t - 16956, 0, 14136) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2025-26' ? (0.19 * min(datum.t, 2827) + 0.20 * clamp(datum.t - 2827, 0, 12094) + 0.21 * clamp(datum.t - 14921, 0, 16171) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2024-25' ? (0.19 * min(datum.t, 2306) + 0.20 * clamp(datum.t - 2306, 0, 11685) + 0.21 * clamp(datum.t - 13991, 0, 17101) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : 0",
+          "as": "sc"
+        },
+        {
+          "calculate": "0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140)",
+          "as": "ru"
+        },
+        {
+          "calculate": "datum.sc - datum.ru",
+          "as": "diff"
+        },
+        {
+          "calculate": "income > 100000 && income < 125140 ? 1.5 : 1",
+          "as": "taper"
+        },
+        {
+          "calculate": "year == '2026-27' ? (datum.t <= 0 ? 0 : datum.t <= 3967 ? 19 : datum.t <= 16956 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2025-26' ? (datum.t <= 0 ? 0 : datum.t <= 2827 ? 19 : datum.t <= 14921 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2024-25' ? (datum.t <= 0 ? 0 : datum.t <= 2306 ? 19 : datum.t <= 13991 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : 0 ",
+          "as": "msc"
+        },
+        {
+          "calculate": "datum.t <= 0 ? 0 : datum.t <= 37700 ? 20 : datum.t <= 125140 ? 40 : 45",
+          "as": "mru"
+        },
+        {
+          "calculate": "'At £' + format(income, ',') + ', ' + year",
+          "as": "l1"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', rest of UK £' + format(datum.ru, ',.0f')",
+          "as": "l2"
+        },
+        {
+          "calculate": "abs(datum.diff) < 0.5 ? 'The same in both' : '£' + format(abs(datum.diff), ',.0f') + (datum.diff > 0 ? ' more' : ' less') + ' a year in Scotland'",
+          "as": "l3"
+        },
+        {
+          "calculate": "'Tax on the next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p in Scotland, ' + format(datum.mru * datum.taper, '.3~f') + 'p elsewhere'",
+          "as": "l4"
+        },
+        {
+          "calculate": "'Next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p, elsewhere ' + format(datum.mru * datum.taper, '.3~f') + 'p'",
+          "as": "l4s"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', elsewhere £' + format(datum.ru, ',.0f')",
+          "as": "l2s"
         }
       ],
       "mark": {
         "type": "text",
         "align": "left",
         "baseline": "top",
-        "x": 10,
-        "y": 5,
-        "lineBreak": "\n",
-        "lineHeight": 17,
-        "fontSize": 13,
-        "fontWeight": 500,
+        "fontSize": 12.5,
+        "fontWeight": 600,
         "color": "#16191d"
       },
       "encoding": {
+        "x": {
+          "value": 6
+        },
+        "y": {
+          "value": 4
+        },
         "text": {
-          "field": "readout"
+          "field": "l1"
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "max(0, income - (income <= 100000 ? 12570 : max(0, 12570 - (income - 100000) / 2)))",
+          "as": "t"
+        },
+        {
+          "calculate": "year == '2026-27' ? (0.19 * min(datum.t, 3967) + 0.20 * clamp(datum.t - 3967, 0, 12989) + 0.21 * clamp(datum.t - 16956, 0, 14136) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2025-26' ? (0.19 * min(datum.t, 2827) + 0.20 * clamp(datum.t - 2827, 0, 12094) + 0.21 * clamp(datum.t - 14921, 0, 16171) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2024-25' ? (0.19 * min(datum.t, 2306) + 0.20 * clamp(datum.t - 2306, 0, 11685) + 0.21 * clamp(datum.t - 13991, 0, 17101) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : 0",
+          "as": "sc"
+        },
+        {
+          "calculate": "0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140)",
+          "as": "ru"
+        },
+        {
+          "calculate": "datum.sc - datum.ru",
+          "as": "diff"
+        },
+        {
+          "calculate": "income > 100000 && income < 125140 ? 1.5 : 1",
+          "as": "taper"
+        },
+        {
+          "calculate": "year == '2026-27' ? (datum.t <= 0 ? 0 : datum.t <= 3967 ? 19 : datum.t <= 16956 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2025-26' ? (datum.t <= 0 ? 0 : datum.t <= 2827 ? 19 : datum.t <= 14921 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2024-25' ? (datum.t <= 0 ? 0 : datum.t <= 2306 ? 19 : datum.t <= 13991 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : 0 ",
+          "as": "msc"
+        },
+        {
+          "calculate": "datum.t <= 0 ? 0 : datum.t <= 37700 ? 20 : datum.t <= 125140 ? 40 : 45",
+          "as": "mru"
+        },
+        {
+          "calculate": "'At £' + format(income, ',') + ', ' + year",
+          "as": "l1"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', rest of UK £' + format(datum.ru, ',.0f')",
+          "as": "l2"
+        },
+        {
+          "calculate": "abs(datum.diff) < 0.5 ? 'The same in both' : '£' + format(abs(datum.diff), ',.0f') + (datum.diff > 0 ? ' more' : ' less') + ' a year in Scotland'",
+          "as": "l3"
+        },
+        {
+          "calculate": "'Tax on the next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p in Scotland, ' + format(datum.mru * datum.taper, '.3~f') + 'p elsewhere'",
+          "as": "l4"
+        },
+        {
+          "calculate": "'Next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p, elsewhere ' + format(datum.mru * datum.taper, '.3~f') + 'p'",
+          "as": "l4s"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', elsewhere £' + format(datum.ru, ',.0f')",
+          "as": "l2s"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 12,
+        "color": "#5b636d"
+      },
+      "encoding": {
+        "x": {
+          "value": 6
+        },
+        "y": {
+          "value": 23
+        },
+        "text": {
+          "field": "l2"
+        }
+      }
+    },
+    {
+      "name": "r3",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "max(0, income - (income <= 100000 ? 12570 : max(0, 12570 - (income - 100000) / 2)))",
+          "as": "t"
+        },
+        {
+          "calculate": "year == '2026-27' ? (0.19 * min(datum.t, 3967) + 0.20 * clamp(datum.t - 3967, 0, 12989) + 0.21 * clamp(datum.t - 16956, 0, 14136) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2025-26' ? (0.19 * min(datum.t, 2827) + 0.20 * clamp(datum.t - 2827, 0, 12094) + 0.21 * clamp(datum.t - 14921, 0, 16171) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2024-25' ? (0.19 * min(datum.t, 2306) + 0.20 * clamp(datum.t - 2306, 0, 11685) + 0.21 * clamp(datum.t - 13991, 0, 17101) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : 0",
+          "as": "sc"
+        },
+        {
+          "calculate": "0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140)",
+          "as": "ru"
+        },
+        {
+          "calculate": "datum.sc - datum.ru",
+          "as": "diff"
+        },
+        {
+          "calculate": "income > 100000 && income < 125140 ? 1.5 : 1",
+          "as": "taper"
+        },
+        {
+          "calculate": "year == '2026-27' ? (datum.t <= 0 ? 0 : datum.t <= 3967 ? 19 : datum.t <= 16956 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2025-26' ? (datum.t <= 0 ? 0 : datum.t <= 2827 ? 19 : datum.t <= 14921 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2024-25' ? (datum.t <= 0 ? 0 : datum.t <= 2306 ? 19 : datum.t <= 13991 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : 0 ",
+          "as": "msc"
+        },
+        {
+          "calculate": "datum.t <= 0 ? 0 : datum.t <= 37700 ? 20 : datum.t <= 125140 ? 40 : 45",
+          "as": "mru"
+        },
+        {
+          "calculate": "'At £' + format(income, ',') + ', ' + year",
+          "as": "l1"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', rest of UK £' + format(datum.ru, ',.0f')",
+          "as": "l2"
+        },
+        {
+          "calculate": "abs(datum.diff) < 0.5 ? 'The same in both' : '£' + format(abs(datum.diff), ',.0f') + (datum.diff > 0 ? ' more' : ' less') + ' a year in Scotland'",
+          "as": "l3"
+        },
+        {
+          "calculate": "'Tax on the next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p in Scotland, ' + format(datum.mru * datum.taper, '.3~f') + 'p elsewhere'",
+          "as": "l4"
+        },
+        {
+          "calculate": "'Next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p, elsewhere ' + format(datum.mru * datum.taper, '.3~f') + 'p'",
+          "as": "l4s"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', elsewhere £' + format(datum.ru, ',.0f')",
+          "as": "l2s"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 13.5,
+        "fontWeight": 700
+      },
+      "encoding": {
+        "x": {
+          "value": 6
+        },
+        "y": {
+          "value": 42
+        },
+        "text": {
+          "field": "l3"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.diff > 0.5",
+            "value": "#9a3d1f"
+          },
+          "value": "#1f4e8c"
+        }
+      }
+    },
+    {
+      "name": "r4",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "transform": [
+        {
+          "calculate": "max(0, income - (income <= 100000 ? 12570 : max(0, 12570 - (income - 100000) / 2)))",
+          "as": "t"
+        },
+        {
+          "calculate": "year == '2026-27' ? (0.19 * min(datum.t, 3967) + 0.20 * clamp(datum.t - 3967, 0, 12989) + 0.21 * clamp(datum.t - 16956, 0, 14136) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2025-26' ? (0.19 * min(datum.t, 2827) + 0.20 * clamp(datum.t - 2827, 0, 12094) + 0.21 * clamp(datum.t - 14921, 0, 16171) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : year == '2024-25' ? (0.19 * min(datum.t, 2306) + 0.20 * clamp(datum.t - 2306, 0, 11685) + 0.21 * clamp(datum.t - 13991, 0, 17101) + 0.42 * clamp(datum.t - 31092, 0, 31338) + 0.45 * clamp(datum.t - 62430, 0, 62710) + 0.48 * max(0, datum.t - 125140)) : 0",
+          "as": "sc"
+        },
+        {
+          "calculate": "0.20 * min(datum.t, 37700) + 0.40 * clamp(datum.t - 37700, 0, 87440) + 0.45 * max(0, datum.t - 125140)",
+          "as": "ru"
+        },
+        {
+          "calculate": "datum.sc - datum.ru",
+          "as": "diff"
+        },
+        {
+          "calculate": "income > 100000 && income < 125140 ? 1.5 : 1",
+          "as": "taper"
+        },
+        {
+          "calculate": "year == '2026-27' ? (datum.t <= 0 ? 0 : datum.t <= 3967 ? 19 : datum.t <= 16956 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2025-26' ? (datum.t <= 0 ? 0 : datum.t <= 2827 ? 19 : datum.t <= 14921 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : year == '2024-25' ? (datum.t <= 0 ? 0 : datum.t <= 2306 ? 19 : datum.t <= 13991 ? 20 : datum.t <= 31092 ? 21 : datum.t <= 62430 ? 42 : datum.t <= 125140 ? 45 : 48) : 0 ",
+          "as": "msc"
+        },
+        {
+          "calculate": "datum.t <= 0 ? 0 : datum.t <= 37700 ? 20 : datum.t <= 125140 ? 40 : 45",
+          "as": "mru"
+        },
+        {
+          "calculate": "'At £' + format(income, ',') + ', ' + year",
+          "as": "l1"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', rest of UK £' + format(datum.ru, ',.0f')",
+          "as": "l2"
+        },
+        {
+          "calculate": "abs(datum.diff) < 0.5 ? 'The same in both' : '£' + format(abs(datum.diff), ',.0f') + (datum.diff > 0 ? ' more' : ' less') + ' a year in Scotland'",
+          "as": "l3"
+        },
+        {
+          "calculate": "'Tax on the next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p in Scotland, ' + format(datum.mru * datum.taper, '.3~f') + 'p elsewhere'",
+          "as": "l4"
+        },
+        {
+          "calculate": "'Next £1: ' + format(datum.msc * datum.taper, '.3~f') + 'p, elsewhere ' + format(datum.mru * datum.taper, '.3~f') + 'p'",
+          "as": "l4s"
+        },
+        {
+          "calculate": "'Scotland £' + format(datum.sc, ',.0f') + ', elsewhere £' + format(datum.ru, ',.0f')",
+          "as": "l2s"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 12,
+        "color": "#5b636d"
+      },
+      "encoding": {
+        "x": {
+          "value": 6
+        },
+        "y": {
+          "value": 63
+        },
+        "text": {
+          "field": "l4"
         }
       }
     }
   ],
-  "usermeta": {
-    "compactLegend": {
-      "direction": "vertical"
+  "config": {
+    "axisY": {
+      "title": null
     }
+  },
+  "usermeta": {
+    "compactSet": [
+      [
+        "layer.9.mark.fontSize",
+        11.5
+      ],
+      [
+        "layer.10.mark.fontSize",
+        11
+      ],
+      [
+        "layer.11.mark.fontSize",
+        12.5
+      ],
+      [
+        "layer.12.encoding.text.field",
+        "l4s"
+      ],
+      [
+        "layer.10.encoding.text.field",
+        "l2s"
+      ],
+      [
+        "layer.12.mark.fontSize",
+        11
+      ],
+      [
+        "layer.6.mark.fontSize",
+        10.5
+      ]
+    ]
   }
 }

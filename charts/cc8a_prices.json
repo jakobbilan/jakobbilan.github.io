@@ -152,54 +152,6 @@
       }
     },
     {
-      "name": "shut",
-      "data": {
-        "values": [
-          {
-            "mid": "2020-05-16",
-            "y": 101.5
-          },
-          {
-            "mid": "2021-02-15",
-            "y": 101.5
-          }
-        ]
-      },
-      "transform": [
-        {
-          "calculate": "toDate(datum.mid)",
-          "as": "t"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "fontSize": 11,
-        "color": "#7a828c",
-        "lineBreak": "|",
-        "lineHeight": 13
-      },
-      "encoding": {
-        "x": {
-          "field": "t",
-          "type": "temporal"
-        },
-        "y": {
-          "field": "y",
-          "type": "quantitative"
-        },
-        "text": {
-          "value": "Pubs|shut"
-        },
-        "opacity": {
-          "condition": {
-            "test": "time(datum.t) <= until",
-            "value": 1
-          },
-          "value": 0
-        }
-      }
-    },
-    {
       "name": "hundred",
       "data": {
         "values": [
@@ -382,47 +334,29 @@
     },
     {
       "name": "food_label",
-      "transform": [
-        {
-          "filter": "datum.shown == 1"
-        },
-        {
-          "filter": "time(datum.mid) <= until"
-        },
-        {
-          "joinaggregate": [
-            {
-              "op": "max",
-              "field": "mid",
-              "as": "last"
-            }
-          ]
-        },
-        {
-          "filter": "time(datum.mid) == time(datum.last)"
-        }
-      ],
+      "data": {
+        "values": [
+          {
+            "x": "2018-07-20",
+            "y": 93.4
+          }
+        ]
+      },
       "mark": {
         "type": "text",
-        "align": {
-          "expr": "until >= 1633046400000 ? 'right' : 'left'"
-        },
-        "dx": {
-          "expr": "until >= 1633046400000 ? 0 : 8"
-        },
-        "dy": -14,
-        "fontWeight": 600,
+        "align": "left",
+        "baseline": "middle",
         "fontSize": 12.5,
+        "fontWeight": 600,
         "color": "#c4532d"
       },
       "encoding": {
         "x": {
-          "field": "mid",
-          "type": "temporal",
-          "title": null
+          "field": "x",
+          "type": "temporal"
         },
         "y": {
-          "field": "food",
+          "field": "y",
           "type": "quantitative"
         },
         "text": {
@@ -432,47 +366,29 @@
     },
     {
       "name": "alcohol_label",
-      "transform": [
-        {
-          "filter": "datum.shown == 1"
-        },
-        {
-          "filter": "time(datum.mid) <= until"
-        },
-        {
-          "joinaggregate": [
-            {
-              "op": "max",
-              "field": "mid",
-              "as": "last"
-            }
-          ]
-        },
-        {
-          "filter": "time(datum.mid) == time(datum.last)"
-        }
-      ],
+      "data": {
+        "values": [
+          {
+            "x": "2018-07-20",
+            "y": 104.6
+          }
+        ]
+      },
       "mark": {
         "type": "text",
-        "align": {
-          "expr": "until >= 1633046400000 ? 'right' : 'left'"
-        },
-        "dx": {
-          "expr": "until >= 1633046400000 ? 0 : 8"
-        },
-        "dy": 18,
-        "fontWeight": 600,
+        "align": "left",
+        "baseline": "middle",
         "fontSize": 12.5,
+        "fontWeight": 600,
         "color": "#1f4e8c"
       },
       "encoding": {
         "x": {
-          "field": "mid",
-          "type": "temporal",
-          "title": null
+          "field": "x",
+          "type": "temporal"
         },
         "y": {
-          "field": "alcohol",
+          "field": "y",
           "type": "quantitative"
         },
         "text": {
@@ -615,10 +531,6 @@
   "usermeta": {
     "compactSet": [
       [
-        "layer.9.encoding.text.value",
-        "Food"
-      ],
-      [
         "layer.2.encoding.text.field",
         "short"
       ],
@@ -627,28 +539,24 @@
         10.5
       ],
       [
+        "layer.8.encoding.text.value",
+        "Food"
+      ],
+      [
+        "layer.8.mark.fontSize",
+        11.5
+      ],
+      [
         "layer.9.mark.fontSize",
         11.5
       ],
       [
         "layer.10.mark.fontSize",
-        11.5
-      ],
-      [
-        "layer.10.mark.dy",
-        36
-      ],
-      [
-        "layer.11.mark.fontSize",
         10.5
       ],
       [
-        "layer.12.mark.fontSize",
+        "layer.11.mark.fontSize",
         11
-      ],
-      [
-        "layer.3.mark.dx",
-        4
       ]
     ]
   }
