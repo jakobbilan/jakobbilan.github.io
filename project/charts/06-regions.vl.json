@@ -11,12 +11,66 @@
   },
   "data": {
     "name": "regions",
-    "values": []
+    "values": [
+      {
+        "region": "London",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "South East",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "East of England",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "South West",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "West Midlands",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "East Midlands",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "North West",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "Yorkshire and The Humber",
+        "change": 0,
+        "less": 0
+      },
+      {
+        "region": "North East",
+        "change": 0,
+        "less": 0
+      }
+    ]
   },
   "params": [
     {
       "name": "region",
       "value": ""
+    },
+    {
+      "name": "xmin",
+      "value": -1250
+    },
+    {
+      "name": "xmax",
+      "value": 2000
     }
   ],
   "transform": [
@@ -34,10 +88,17 @@
       "field": "region",
       "type": "nominal",
       "title": null,
-      "sort": {
-        "field": "change",
-        "order": "descending"
-      },
+      "sort": [
+        "London",
+        "South East",
+        "East of England",
+        "South West",
+        "West Midlands",
+        "East Midlands",
+        "North West",
+        "Yorkshire and The Humber",
+        "North East"
+      ],
       "axis": {
         "domain": false,
         "ticks": false,
@@ -51,7 +112,14 @@
       "type": "quantitative",
       "title": "Average change in a home’s bill, a year",
       "scale": {
-        "nice": true
+        "domainMin": {
+          "expr": "xmin"
+        },
+        "domainMax": {
+          "expr": "xmax"
+        },
+        "nice": false,
+        "zero": true
       },
       "axis": {
         "labelExpr": "(datum.value > 0 ? '+' : datum.value < 0 ? '−' : '') + '£' + format(abs(datum.value), ',.0f')",

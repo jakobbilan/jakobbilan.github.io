@@ -1007,8 +1007,32 @@
             });
             return Object.keys(sums).sort().map(function (key) {
                 const r = sums[key];
-                return { region: r.region, change: r.change / r.homes, less: r.less / r.homes };
+                const change = r.change / r.homes;
+                // when each council keeps its total, each region's change is zero up to rounding: show it as zero
+                return { region: r.region, change: Math.abs(change) < 0.5 ? 0 : change, less: r.less / r.homes };
             });
+        }
+
+        // one scale for every reform and every slider position, so switching never rescales the bars
+        let scaled = false;
+        function fixScale(rows) {
+            if (scaled) return;
+            scaled = true;
+            let low = 0, high = 0;
+            ["national", "fairer", "local"].forEach(function (option) {
+                for (let i = 0; i <= 5; i++) {
+                    const result = reform(rows, min + (max - min) * i / 5, option);
+                    const shares = {};
+                    result.councils.forEach(function (row) { shares[row.lad] = row; });
+                    byRegion(shares).forEach(function (r) {
+                        low = Math.min(low, r.change);
+                        high = Math.max(high, r.change);
+                    });
+                }
+            });
+            const step = 250;
+            setSignal("chart-6", "xmin", Math.floor(low * 1.08 / step) * step, false);
+            setSignal("chart-6", "xmax", Math.ceil(high * 1.2 / step) * step, false);
         }
         function show(shares, groups) {
             return Promise.all(charts.map(function (id) {
@@ -1025,6 +1049,7 @@
             const theta = current();
             const mine = ++ticket;
             loadAreas().then(function (rows) {
+                fixScale(rows);
                 const result = reform(rows, theta, mode);
                 if (mine === ticket || !again) {
                     lessNote.textContent = "Homes in areas paying less: " + formatValue(result.less, "pct0");
