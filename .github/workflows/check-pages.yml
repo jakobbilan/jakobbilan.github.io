@@ -1,0 +1,22 @@
+# Opens every page in a headless browser after each change, at a laptop's size and a phone's, and fails on any
+# error, missing chart or sideways scrolling (tests/test_pages.py).
+name: Check pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pytest==9.2.0 playwright==1.63.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m pytest -q tests/test_pages.py
