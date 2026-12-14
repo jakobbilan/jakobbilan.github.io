@@ -399,16 +399,18 @@
         <figure class="chart wide" id="figure-cc9-1" aria-labelledby="title-figure-cc9-1">
             <div class="chart-head">
                 <p class="chart-number">CC9, interactive chart 1</p>
-                <h3 class="chart-title" id="title-figure-cc9-1"><span class="draft">Scots pay a little less income tax up to £33,500, and more above</span></h3>
-                <p class="chart-subtitle"><span class="draft">Scottish minus rest-of-UK income tax, £ a year, by gross income; choose a tax year, an income and a range</span></p>
+                <h3 class="chart-title" id="title-figure-cc9-1"><span class="draft">Denmark and Austria tax top earners at about 55%, from 1.2 and 17 times the average wage</span></h3>
+                <p class="chart-subtitle"><span class="draft">Top income tax rate against the earnings where it starts, OECD countries; choose a year and a country to follow</span></p>
             </div>
-            <div class="chart-body" id="cc9a" data-spec="charts/cc9a_scotland_tax_calculator.json" data-height="420 400"
-                role="img" aria-label="Line chart of the yearly difference between Scottish and rest-of-UK income tax by gross income, with a tax-year menu, an income slider and a switch to incomes up to £50,000. In 2026-27 Scottish taxpayers pay up to £40 less below £33,493 and more above it: £1,496 more at £50,000, £3,300 at £100,000."></div>
+            <div class="chart-body" id="cc9a" data-spec="charts/cc9a_top_rates.json" data-needs="data/cc9_top_rates.csv" data-height="440 420"
+                role="img" aria-label="Scatter plot of 38 OECD countries: the top statutory income tax rate against the earnings where it starts, as a multiple of the average wage on a log scale, with a year slider from 2000 to 2025 and a menu to follow one country's path. In 2025 Denmark's 55.9% starts at 1.2 times the average wage, Austria's 55% at 17.4 times, the United States' 43.7% at 8.7 times and the United Kingdom's 45% at 2.2 times, down from 4.4 times in 2011."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Line: Scottish income tax minus income tax in England, Wales and Northern Ireland at each gross income, for the chosen tax year; grey: the other two years. Shaded red where Scottish taxpayers pay more, blue where they pay less. Earnings and other non-savings, non-dividend income, with the standard personal allowance, withdrawn between £100,000 and £125,140.</p>
-                <p>Sources: Scottish Government and HMRC rates and bands, 2024–25 to 2026–27; own calculation, checked by hand at six incomes.</p>
+                <p class="chart-key">Each dot: one OECD country in the chosen year; red: the country you follow, with its path since 2000. Top statutory personal income tax rate with central and local rates combined, and the gross earnings where it first applies for a single person without children, as a multiple of the country’s average wage (OECD definitions). Flat-rate systems sit at “Flat”. Hover for the threshold in dollars at purchasing power parity, the marginal rate with employee social contributions and the income tax on an average wage.</p>
+                <p>Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0); own calculation. France 2013 and Latvia 2025 are left out, as OECD’s published values for them are implausible.</p>
                 <p class="chart-actions">
-                    <a href="charts/cc9a_scotland_tax_calculator.json">Chart specification</a>
+                    <a href="data/cc9_top_rates.csv" download>Data (CSV)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc9_top_rates.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc9a_top_rates.json">Chart specification</a>
                     <button type="button" data-save="cc9a">Save image</button>
                 </p>
             </footer>
@@ -482,6 +484,7 @@
                 Wikipedia, List of countries by tax rates (scraped November 2026).
                 PP434 course data and map files (jhellingsdata/LSE-PP434; jhellingsdata/map-data): ONS, DESNZ and MHCLG statistics, including the English Indices of Deprivation 2025.
                 Scottish Government, Scottish Income Tax rates and bands, 2024 to 2025, 2025 to 2026 and 2026 to 2027; HMRC, Income Tax rates for the same years.
+                OECD, Tax Database (personal income tax: top statutory and marginal tax rate) and Taxing Wages, 2000 to 2025, via datasets/oecd-personal-income-tax on GitHub (CC BY 4.0).
                 LSE Growth Lab, AutoCPI menu prices (photos of menus posted with Google Maps reviews, read by large language models), PP434 week 8 files; HMRC, reduced rate of VAT for hospitality, 2020 to 2022.
                 Found charts in CC1: Richard Davies, e4e chart collection (RDeconomist.github.io).
                 Sandbu, M. (2026), “How to think about wealth taxation”, Free Lunch, Financial Times, 5 November.
