@@ -441,6 +441,61 @@
       }
     },
     {
+      "name": "focus_left_halo",
+      "transform": [
+        {
+          "filter": "datum.name == focus && datum.year == year"
+        },
+        {
+          "calculate": "datum.side == 'left' ? datum.name : ''",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 10,
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "color": "#9a3d1f",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "strokeOpacity": 0.95
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
       "name": "focus_left",
       "transform": [
         {
@@ -459,6 +514,61 @@
         "fontSize": 12.5,
         "fontWeight": 700,
         "color": "#9a3d1f"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6,
+            "grid": true
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false,
+            "nice": true
+          },
+          "axis": {
+            "tickCount": 6
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "name": "focus_right_halo",
+      "transform": [
+        {
+          "filter": "datum.name == focus && datum.year == year"
+        },
+        {
+          "calculate": "datum.side == 'right' ? datum.name : ''",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
+        "dx": -10,
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "color": "#9a3d1f",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "strokeOpacity": 0.95
       },
       "encoding": {
         "x": {
@@ -622,19 +732,27 @@
         32
       ],
       [
-        "layer.7.mark.fontSize",
-        11.5
-      ],
-      [
         "layer.8.mark.fontSize",
         11.5
       ],
       [
-        "layer.9.mark.fontSize",
-        11
+        "layer.7.mark.fontSize",
+        11.5
       ],
       [
         "layer.10.mark.fontSize",
+        11.5
+      ],
+      [
+        "layer.9.mark.fontSize",
+        11.5
+      ],
+      [
+        "layer.11.mark.fontSize",
+        11
+      ],
+      [
+        "layer.12.mark.fontSize",
         11
       ]
     ]

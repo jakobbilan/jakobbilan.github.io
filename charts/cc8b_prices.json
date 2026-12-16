@@ -112,7 +112,7 @@
       "mark": {
         "type": "rule",
         "strokeWidth": 18,
-        "color": "#f4ddd4",
+        "color": "#e4ebf4",
         "strokeCap": "butt"
       },
       "encoding": {
@@ -155,7 +155,7 @@
         "orient": "vertical",
         "size": 18,
         "thickness": 2,
-        "color": "#c4532d"
+        "color": "#1f4e8c"
       },
       "encoding": {
         "x": {
@@ -182,7 +182,7 @@
         "dx": 7,
         "fontSize": 11,
         "fontWeight": 600,
-        "color": "#9a3d1f"
+        "color": "#1f4e8c"
       },
       "encoding": {
         "x": {

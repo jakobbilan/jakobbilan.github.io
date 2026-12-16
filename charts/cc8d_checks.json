@@ -30,8 +30,8 @@
         "Kind of dish or drink|Sandwiches and light lunches": "Sandwiches, light lunches",
         "Kind of dish or drink|Breakfast": "Breakfast",
         "Kind of dish or drink|Coffee and tea": "Coffee and tea",
-        "Pubs|London": "London",
-        "Pubs|Outside London": "Outside London",
+        "Pubs|London": "London area",
+        "Pubs|Outside London": "Outside London area",
         "Pubs|Independent pubs": "Independent pubs",
         "Pubs|Pub companies and chains": "Chains, pub companies",
         "Pubs|Without Wetherspoon": "Without Wetherspoon",
@@ -136,16 +136,16 @@
             {
               "key": "Kind of dish or drink|Coffee and tea",
               "name": "Coffee and tea",
-              "note": "The one estimate well below zero, but its interval includes zero. Wetherspoon cut coffee prices in July 2020; without its pubs the fall is about 3%."
+              "note": "The only estimate well below zero, but its interval includes zero. Wetherspoon cut its coffee prices in July 2020; without its pubs, the fall while VAT was 5% is about 3%."
             },
             {
               "key": "Pubs|London",
-              "name": "London",
-              "note": ""
+              "name": "London area",
+              "note": "The course’s London collection area, which reaches into the surrounding counties."
             },
             {
               "key": "Pubs|Outside London",
-              "name": "Outside London",
+              "name": "Outside London area",
               "note": "Mostly pubs in Wales, Glasgow and Bristol."
             },
             {
@@ -221,7 +221,7 @@
       "as": "gl"
     },
     {
-      "calculate": "datum.group == 'Main estimate' ? '#c4532d' : '#16191d'",
+      "calculate": "datum.group == 'Main estimate' ? '#1f4e8c' : '#16191d'",
       "as": "tone"
     }
   ],
@@ -349,7 +349,7 @@
       ],
       "mark": {
         "type": "rule",
-        "color": "#c4532d",
+        "color": "#1f4e8c",
         "strokeWidth": 1.5,
         "strokeDash": [
           5,
@@ -389,7 +389,7 @@
         "dy": -8,
         "fontSize": 11.5,
         "fontWeight": 600,
-        "color": "#9a3d1f"
+        "color": "#1f4e8c"
       },
       "encoding": {
         "x": {

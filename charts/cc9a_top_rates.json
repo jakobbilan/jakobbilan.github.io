@@ -269,6 +269,50 @@
       }
     },
     {
+      "name": "anchors_halo",
+      "transform": [
+        {
+          "filter": "datum.year == year"
+        },
+        {
+          "filter": "indexof([\"Denmark\", \"Austria\", \"United States\", \"Hungary\", \"Colombia\"], datum.country) >= 0 && datum.country != follow"
+        },
+        {
+          "calculate": "log(datum.x) / log(10) > 1.3 ? 'left' : 'right'",
+          "as": "side"
+        },
+        {
+          "calculate": "datum.side == 'right' ? datum.country : ''",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 7,
+        "fontSize": 11.5,
+        "color": "#5b636d",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "strokeOpacity": 0.95
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
       "name": "anchors",
       "transform": [
         {
@@ -293,6 +337,50 @@
         "dx": 7,
         "fontSize": 11.5,
         "color": "#5b636d"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "name": "anchors_left_halo",
+      "transform": [
+        {
+          "filter": "datum.year == year"
+        },
+        {
+          "filter": "indexof([\"Denmark\", \"Austria\", \"United States\", \"Hungary\", \"Colombia\"], datum.country) >= 0 && datum.country != follow"
+        },
+        {
+          "calculate": "log(datum.x) / log(10) > 1.3 ? 'left' : 'right'",
+          "as": "side"
+        },
+        {
+          "calculate": "datum.side == 'left' ? datum.country : ''",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
+        "dx": -7,
+        "fontSize": 11.5,
+        "color": "#5b636d",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "strokeOpacity": 0.95
       },
       "encoding": {
         "x": {
@@ -382,6 +470,39 @@
       }
     },
     {
+      "name": "path_start_halo",
+      "transform": [
+        {
+          "filter": "datum.country == follow && datum.year == 2000 && year > 2000"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "dy": 7,
+        "fontSize": 10.5,
+        "color": "#9a3d1f",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "strokeOpacity": 0.95
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "2000"
+        }
+      }
+    },
+    {
       "name": "path_start",
       "transform": [
         {
@@ -448,6 +569,51 @@
       }
     },
     {
+      "name": "focus_right_halo",
+      "transform": [
+        {
+          "filter": "datum.year == year"
+        },
+        {
+          "filter": "datum.country == follow"
+        },
+        {
+          "calculate": "log(datum.x) / log(10) > 1.3 ? 'left' : 'right'",
+          "as": "side"
+        },
+        {
+          "calculate": "datum.side == 'right' ? datum.country : ''",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 10,
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "color": "#9a3d1f",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "strokeOpacity": 0.95
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
       "name": "focus_right",
       "transform": [
         {
@@ -473,6 +639,51 @@
         "fontSize": 12.5,
         "fontWeight": 700,
         "color": "#9a3d1f"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "name": "focus_left_halo",
+      "transform": [
+        {
+          "filter": "datum.year == year"
+        },
+        {
+          "filter": "datum.country == follow"
+        },
+        {
+          "calculate": "log(datum.x) / log(10) > 1.3 ? 'left' : 'right'",
+          "as": "side"
+        },
+        {
+          "calculate": "datum.side == 'left' ? datum.country : ''",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "middle",
+        "dx": -10,
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "color": "#9a3d1f",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "strokeOpacity": 0.95
       },
       "encoding": {
         "x": {
@@ -655,19 +866,35 @@
         32
       ],
       [
-        "layer.5.mark.fontSize",
-        10.5
-      ],
-      [
         "layer.6.mark.fontSize",
         10.5
       ],
       [
-        "layer.10.mark.fontSize",
+        "layer.5.mark.fontSize",
+        10.5
+      ],
+      [
+        "layer.8.mark.fontSize",
+        10.5
+      ],
+      [
+        "layer.7.mark.fontSize",
+        10.5
+      ],
+      [
+        "layer.14.mark.fontSize",
         11.5
       ],
       [
-        "layer.11.mark.fontSize",
+        "layer.13.mark.fontSize",
+        11.5
+      ],
+      [
+        "layer.16.mark.fontSize",
+        11.5
+      ],
+      [
+        "layer.15.mark.fontSize",
         11.5
       ],
       [
@@ -679,11 +906,11 @@
         "Below 2× average wage"
       ],
       [
-        "layer.12.mark.text",
+        "layer.17.mark.text",
         "Top rate starts at … × average wage"
       ],
       [
-        "layer.12.mark.fontSize",
+        "layer.17.mark.fontSize",
         11
       ]
     ]

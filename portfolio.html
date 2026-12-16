@@ -321,7 +321,7 @@
                 role="img" aria-label="Map of Scotland with one circle per council, sized by the extra income tax under Scottish bands and coloured by pay."></div>
             <footer class="chart-foot">
                 <p class="chart-key">One point per council at its latitude and longitude. Circle area: the extra tax; colour: the pay figure. Non-savings income, standard personal allowance.</p>
-                <p>Sources: ONS pay data and map file via PP434 course files; tax bands from gov.scot and gov.uk; own calculation.</p>
+                <p>Sources: ONS pay data and map file via PP434 course files; tax bands from gov.scot and gov.uk; author’s calculations.</p>
                 <p class="chart-actions">
                     <a href="data/cc7_scotland_councils.csv" download>Data (CSV)</a>
                     <a href="notebooks/cc7_scotland_points.ipynb">Notebook</a>
@@ -361,7 +361,7 @@
                 role="img" aria-label="Line chart, 2018 to 2022: prices of the same items in the same pubs. Food and non-alcoholic drinks, and alcohol, move together through the VAT cut; a dashed line, the food price had the cut been passed on in full, sits about 12 points lower."></div>
             <footer class="chart-foot">
                 <p class="chart-key">Repeat-sales index by quarter: each dish or drink is compared only with itself, at the same pub. 1,536 pubs that sell both food and alcohol; 213,483 prices of 71,133 items. Dashed: the alcohol index times the quarter’s average of (1 + VAT on food) ÷ 1.2. Quarters with fewer than 40 pubs (lockdowns) left out; cider left out (its VAT rate was disputed).</p>
-                <p>Source: LSE Growth Lab, AutoCPI (menu photos); VAT rates: HMRC; own calculation.</p>
+                <p>Source: LSE Growth Lab, AutoCPI (menu photos); VAT rates: HMRC; author’s calculations.</p>
                 <p class="chart-actions">
                     <a href="data/cc8_vat_quarterly.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc8_vat_passthrough.ipynb">Notebook (Colab)</a>
@@ -379,8 +379,8 @@
             <div class="chart-body" id="cc8b" data-spec="charts/cc8b_prices.json" data-needs="data/cc8_vat_periods.csv" data-height="320 360"
                 role="img" aria-label="Dot chart with 95% intervals for four periods. A pretend cut in July 2018 shows no gap. While VAT on food was 5%, food prices changed by +0.8% relative to alcohol in the same pubs (interval −3.2% to +4.4%), against −12.5% had the cut been passed on in full."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Dots: the change in food and non-alcoholic drink prices minus the change in alcohol prices at the same pubs, against July 2019 to mid-March 2020. Lines: 95% intervals from 1,999 resamples of chains and independent pubs. Shaded: the change full pass-through implies. First row: the same test for a pretend cut two years earlier, a placebo.</p>
-                <p>Source: LSE Growth Lab, AutoCPI (menu photos); own calculation.</p>
+                <p class="chart-key">Dots: the change in food and non-alcoholic drink prices minus the change in alcohol prices at the same pubs, against July 2019 to mid-March 2020. Lines: 95% intervals from 1,999 resamples of chains and independent pubs. Shaded: the change full pass-through implies. First row: the same test for a pretend cut two years earlier, a placebo. Last row: food costs rose faster than drink costs in 2022, so it does not isolate the tax.</p>
+                <p>Source: LSE Growth Lab, AutoCPI (menu photos); author’s calculations.</p>
                 <p class="chart-actions">
                     <a href="data/cc8_vat_periods.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc8_vat_passthrough.ipynb">Notebook (Colab)</a>
@@ -390,7 +390,6 @@
             </footer>
         </figure>
             <p class="comment" data-maxwords="50"><span class="draft">I followed 71,133 dishes and drinks in 1,536 pubs through the 2020–22 VAT cut on food. Food prices kept pace with alcohol, whose VAT never changed, instead of falling 12.5% relative to it. A pretend 2018 cut finds nothing; none of 25 further checks finds significant pass-through.</span></p>
-            <p class="story-link"><a href="pub-vat-cut.html">The full data story: scroll-through chart, method, placebo test and 25 checks</a></p>
         </section>
         <section id="cc9" aria-labelledby="cc9-title">
             <h2 id="cc9-title">CC9. Interactivity: two interactive charts</h2>
@@ -406,7 +405,7 @@
                 role="img" aria-label="Scatter plot of 38 OECD countries: the top statutory income tax rate against the earnings where it starts, as a multiple of the average wage on a log scale, with a year slider from 2000 to 2025 and a menu to follow one country's path. In 2025 Denmark's 55.9% starts at 1.2 times the average wage, Austria's 55% at 17.4 times, the United States' 43.7% at 8.7 times and the United Kingdom's 45% at 2.2 times, down from 4.4 times in 2011."></div>
             <footer class="chart-foot">
                 <p class="chart-key">Each dot: one OECD country in the chosen year; red: the country you follow, with its path since 2000. Top statutory personal income tax rate with central and local rates combined, and the gross earnings where it first applies for a single person without children, as a multiple of the country’s average wage (OECD definitions). Flat-rate systems sit at “Flat”. Hover for the threshold in dollars at purchasing power parity, the marginal rate with employee social contributions and the income tax on an average wage.</p>
-                <p>Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0); own calculation. France 2013 and Latvia 2025 are left out, as OECD’s published values for them are implausible.</p>
+                <p>Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0); author’s calculations. France 2013 and Latvia 2025 are left out, as OECD’s published values for them are implausible.</p>
                 <p class="chart-actions">
                     <a href="data/cc9_top_rates.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc9_top_rates.ipynb">Notebook (Colab)</a>
@@ -444,7 +443,7 @@
                 <h3 class="chart-title" id="title-figure-cc10-1"><span class="draft">[Chart title]</span></h3>
                 <p class="chart-subtitle"><span class="draft">[Chart subtitle]</span></p>
             </div>
-            <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340"></div>
+            <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340" role="img" aria-label="Heatmap of council tax as a share of home value in 2026-27, by English region and by band of average home value in the area: the median runs from 1.42% in the North East’s cheapest areas to 0.19% in London’s areas averaging over £1m. Cells with fewer than five areas are blank."></div>
             <footer class="chart-foot">
                 <p class="chart-key">Cells: the dwelling-weighted median of bill ÷ value across the small areas (MSOAs) in each region and value band, 2026-27; blank where a cell has fewer than five areas. Sources: as the project page.</p>
                 <p class="chart-actions">
@@ -462,7 +461,7 @@
                 <h3 class="chart-title" id="title-figure-cc10-2"><span class="draft">[Chart title]</span></h3>
                 <p class="chart-subtitle"><span class="draft">[Chart subtitle]</span></p>
             </div>
-            <div class="chart-body" id="cc10b" data-spec="charts/cc10b_clusters.json" data-height="520 420"></div>
+            <div class="chart-body" id="cc10b" data-spec="charts/cc10b_clusters.json" data-height="520 420" role="img" aria-label="Hex map of 296 English council areas in two groups found by clustering five measures: bill as a share of home value, home value, share of homes in Bands A to D, fuel poverty and household income. Group 1, 161 councils, 73% of them in the North and Midlands, pays 0.87% of home value on average; group 2, 135 councils, 93% of them in London, the South and the East, pays 0.55%."></div>
             <footer class="chart-foot">
                 <p class="chart-key">Method: k-means (scikit-learn) on five measures, each standardised to mean 0 and variance 1; k = 2 scored highest on silhouette among k = 2 to 8 (0.44). One principal component holds 78% of the variance. Group 1 has the higher average bill as a share of value.</p>
                 <p class="chart-actions">

@@ -1,6 +1,4 @@
-/* Portfolio pages (portfolio.html, DevolutionDashboard.html). They use style.css and project/css/project.css,
-   so they share the project page's design: serif text, Inter for charts and labels, the same figures, controls,
-   tooltips and colours. This file adds only what the portfolio needs on top. */
+/* Portfolio pages (portfolio.html, DevolutionDashboard.html), on top of style.css and project/css/project.css */
 
 /* The line in larger type under each challenge's heading */
 .portfolio .lead {
@@ -11,14 +9,9 @@
     text-wrap: pretty;
 }
 
-/* Commentary the brief asks for (CC3, CC4, CC5, CC8), set off like the project's notes */
+/* Commentary the brief asks for (CC3, CC4, CC5, CC8) */
 .portfolio .comment {
     margin: 1.75rem 0 0;
-    padding: 1rem 1.15rem;
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--red);
-    border-radius: 2px 8px 8px 2px;
-    background: var(--paper);
     font-size: 1.0625rem;
     line-height: 1.5;
 }
@@ -26,9 +19,7 @@
 /* Sub-heading inside a challenge (CC5: API, scraper) */
 .portfolio h3.part {
     margin: 2.5rem 0 0.25rem;
-    font: 600 0.8125rem/1.3 var(--sans);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 0.9375rem/1.3 var(--sans);
     color: var(--ink-3);
 }
 
@@ -331,4 +322,23 @@
 /* CC8: link from the two charts to the full data story (pub-vat-cut.html) */
 .story-link {
     font: 600 0.9375rem/1.4 var(--sans);
+}
+
+/* Figure labels in sentence case, without the accent bar from project.css */
+.chart::before {
+    content: none;
+}
+
+.chart-number {
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* No reading-progress line, and the current section in the contents bar marked in ink */
+.progress {
+    display: none;
+}
+
+.contents a[aria-current="true"] {
+    border-bottom-color: var(--ink);
 }

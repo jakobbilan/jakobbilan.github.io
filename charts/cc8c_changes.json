@@ -61,7 +61,7 @@
         "labelColor": {
           "condition": {
             "test": "datum.value == '−15 to −10%'",
-            "value": "#9a3d1f"
+            "value": "#1f4e8c"
           },
           "value": "#3d434b"
         }
@@ -78,7 +78,7 @@
       ],
       "mark": {
         "type": "bar",
-        "color": "#fbeee9",
+        "color": "#eaf0f7",
         "width": {
           "band": 1.0
         }
@@ -148,8 +148,8 @@
               "alcohol"
             ],
             "range": [
-              "#c4532d",
-              "#1f4e8c"
+              "#1f4e8c",
+              "#6b7178"
             ]
           },
           "legend": {
@@ -199,8 +199,8 @@
               "alcohol"
             ],
             "range": [
-              "#c4532d",
-              "#1f4e8c"
+              "#1f4e8c",
+              "#6b7178"
             ]
           }
         }
@@ -220,7 +220,7 @@
         "dx": -6,
         "fontSize": 11.5,
         "fontWeight": 600,
-        "color": "#9a3d1f",
+        "color": "#1f4e8c",
         "lineBreak": "|",
         "lineHeight": 14
       },

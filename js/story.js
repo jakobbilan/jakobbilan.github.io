@@ -1,13 +1,11 @@
-/* Data story, CC8 (pub-vat-cut.html): draws the charts with the site's theme and locale, runs the opening chart's
-   scroll steps, wires the period switch, fills numbers in the text from data/cc8_vat_summary.json and builds the
-   table under figure 2 from its CSV. Without JavaScript, or with reduced motion, the charts show their final state. */
+/* pub-vat-cut.html: draws the four charts, wires the period switch above figure 4, fills the numbers in the
+   text from data/cc8_vat_summary.json and builds the table under figure 2 from its CSV */
 (function () {
     "use strict";
 
     const THEME = "project/charts/theme.json";
     const SUMMARY = "data/cc8_vat_summary.json";
     const narrow = window.matchMedia("(max-width: 40rem)");
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const numberLocale = { decimal: ".", thousands: ",", grouping: [3], currency: ["£", ""] };
     const timeLocale = {
         dateTime: "%a %e %B %Y %X", date: "%d/%m/%Y", time: "%H:%M:%S", periods: ["am", "pm"],
@@ -18,7 +16,7 @@
         shortMonths: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     };
     const views = new Map();
-    const waiting = new Map();          // chart id -> signals to apply once the chart exists
+    const waiting = new Map();
     let theme = {};
 
     function fetchJSON(url) {
@@ -28,28 +26,21 @@
         });
     }
 
-    // Phone settings carried in each spec: usermeta.compactSet = [[path, value], ...]
-    function setPath(spec, path, value) {
-        const keys = path.split(".");
-        let o = spec;
-        keys.slice(0, -1).forEach(function (k) { o = o[k] = o[k] || {}; });
-        o[keys[keys.length - 1]] = value;
-    }
+    // phone settings carried in each spec: usermeta.compactSet = [[path, value], ...]
     function compact(spec) {
-        ((spec.usermeta || {}).compactSet || []).forEach(function (entry) { setPath(spec, entry[0], entry[1]); });
+        ((spec.usermeta || {}).compactSet || []).forEach(function (entry) {
+            const keys = entry[0].split(".");
+            let o = spec;
+            keys.slice(0, -1).forEach(function (k) { o = o[k] = o[k] || {}; });
+            o[keys[keys.length - 1]] = entry[1];
+        });
         return spec;
     }
 
-    function baseHeight(element) {
+    // data-height="desktop phone"
+    function heightFor(element) {
         const heights = (element.dataset.height || "").split(/\s+/).map(Number).filter(Boolean);
         return narrow.matches && heights[1] ? heights[1] : heights[0];
-    }
-    // The opening chart stays in view beside (or, on phones, above) the notes, so it is sized to the window
-    function heightFor(element) {
-        const base = baseHeight(element);
-        if (!element.closest("[data-scrolly]") || still.matches) return base;
-        const share = narrow.matches ? 0.44 : 0.7;
-        return Math.round(Math.max(240, Math.min(base, window.innerHeight * share)));
     }
 
     function showStatus(element, text) {
@@ -63,11 +54,8 @@
     function setSignals(id, values) {
         const view = views.get(id);
         if (!view) { waiting.set(id, Object.assign(waiting.get(id) || {}, values)); return; }
-        let changed = false;
-        Object.keys(values).forEach(function (name) {
-            if (view.signal(name) !== values[name]) { view.signal(name, values[name]); changed = true; }
-        });
-        if (changed) view.runAsync();
+        Object.keys(values).forEach(function (name) { view.signal(name, values[name]); });
+        view.runAsync();
     }
 
     function embed(element) {
@@ -117,85 +105,22 @@
         });
     }
 
-    // Opening chart: each note sets the step; notes with data-from and data-to also move the drawing date
-    // (signal "until") as the note scrolls through the trigger line, so the lines advance with the reading.
-    function scrolly(section) {
-        const chart = section.querySelector(".chart-body");
-        const steps = Array.from(section.querySelectorAll(".step"));
-        if (!chart || !steps.length || still.matches) return;
-        section.classList.add("is-live");
-        const time = function (s) { return new Date(s + "T00:00:00Z").getTime(); };
-        const final = { step: Number(section.dataset.finalStep), until: time(section.dataset.finalUntil) };
-        let frame = 0;
-        let last = "";
-        function update() {
-            frame = 0;
-            const trigger = window.innerHeight * (narrow.matches ? 0.78 : 0.55);
-            let state = null;
-            let active = null;
-            steps.forEach(function (step) {
-                const box = step.getBoundingClientRect();
-                if (box.top > trigger) return;
-                active = step;
-                const from = step.dataset.from ? time(step.dataset.from) : null;
-                const to = step.dataset.to ? time(step.dataset.to) : null;
-                const progress = Math.max(0, Math.min(1, (trigger - box.top) / Math.max(1, box.height * 0.8)));
-                state = {
-                    step: Number(step.dataset.step),
-                    until: from === null ? time(step.dataset.until) : Math.round(from + (to - from) * progress)
-                };
-            });
-            const box = section.getBoundingClientRect();
-            if (!state) {
-                const first = steps[0];
-                state = { step: Number(first.dataset.step), until: time(first.dataset.until || first.dataset.from) };
-            }
-            if (box.bottom < trigger * 0.6) state = final;                       // scrolled past: the whole chart
-            steps.forEach(function (step) { step.classList.toggle("is-active", step === active); });
-            const day = 86400000;
-            state.until = Math.round(state.until / day) * day;
-            const key = state.step + ":" + state.until;
-            if (key !== last) { last = key; setSignals(chart.id, state); }
-        }
-        window.addEventListener("scroll", function () { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
-        window.addEventListener("resize", function () { if (!frame) frame = requestAnimationFrame(update); });
-        update();
-    }
-
-    // Switches above a chart: <div class="segmented" data-chart="id" data-signal="name"> with buttons
+    // <div class="segmented" data-chart="id" data-signal="name"> with one button per value
     function wireSwitches() {
         document.addEventListener("click", function (event) {
             const button = event.target.closest(".segmented button");
-            if (button) {
-                const group = button.closest(".segmented");
-                group.querySelectorAll("button").forEach(function (b) {
-                    b.setAttribute("aria-pressed", String(b === button));
-                });
-                const values = {};
-                values[group.dataset.signal] = button.dataset.value;
-                setSignals(group.dataset.chart, values);
-                return;
-            }
-            const save = event.target.closest("[data-save]");
-            if (save) saveImage(save.dataset.save);
+            if (!button) return;
+            const group = button.closest(".segmented");
+            group.querySelectorAll("button").forEach(function (b) {
+                b.setAttribute("aria-pressed", String(b === button));
+            });
+            const values = {};
+            values[group.dataset.signal] = button.dataset.value;
+            setSignals(group.dataset.chart, values);
         });
     }
 
-    function saveImage(id) {
-        const view = views.get(id);
-        if (!view) return;
-        view.toImageURL("png", 2).then(function (url) {
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = id + ".png";
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-        });
-    }
-
-    // Numbers in the text: <span data-stat="vat5.gap" data-format="signed1">+0.8%</span>; the text written in the
-    // page is the fallback, so it should match the summary file of the same build
+    // <span data-stat="vat5.gap" data-format="signed1">+0.8%</span>: the number written in the page is the fallback
     const formats = {
         int: function (v) { return Math.round(v).toLocaleString("en-GB"); },
         pct0: function (v) { return Math.round(v) + "%"; },
@@ -214,15 +139,12 @@
             spots.forEach(function (spot) {
                 const value = spot.dataset.stat.split(".").reduce(function (o, k) { return o == null ? o : o[k]; }, summary);
                 const format = formats[spot.dataset.format];
-                if (value == null || !format) return;
-                const text = format(Number(value));
-                if (spot.textContent.trim() !== text) console.info("stat updated:", spot.dataset.stat, spot.textContent.trim(), "->", text);
-                spot.textContent = text;
+                if (value != null && format) spot.textContent = format(Number(value));
             });
-        }).catch(function (error) { console.warn("summary not loaded; the text keeps its own numbers", error); });
+        }).catch(function () {});
     }
 
-    // A table built from a CSV: <table data-csv="file" data-cols="field:Heading:format,...">
+    // <table data-csv="file" data-cols="field:Heading:format,...">
     function fillTables() {
         document.querySelectorAll("table[data-csv]").forEach(function (table) {
             const cols = table.dataset.cols.split(",").map(function (c) { const p = c.split(":"); return { field: p[0], head: p[1], format: p[2] }; });
@@ -247,45 +169,16 @@
             tip.classList.remove("visible");
         });
     }
-    function wireTooltipDismissal() {
-        window.addEventListener("scroll", hideTooltips, { passive: true });
-        document.addEventListener("keydown", function (event) { if (event.key === "Escape") hideTooltips(); });
-    }
-
-    function trackProgress() {
-        const bar = document.querySelector(".progress");
-        if (!bar) return;
-        let frame = 0;
-        function update() {
-            frame = 0;
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            bar.style.setProperty("--progress", max > 0 ? Math.min(1, window.scrollY / max) : 0);
-        }
-        window.addEventListener("scroll", function () { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
-        update();
-    }
-
-    // Drafts and word limits, reported in the console so none survive to publication
-    function checkText() {
-        const drafts = document.querySelectorAll(".draft");
-        if (drafts.length) console.warn(drafts.length + " passages still marked as draft (yellow).");
-        document.querySelectorAll("[data-maxwords]").forEach(function (el) {
-            const words = el.textContent.trim().split(/\s+/).filter(Boolean).length;
-            if (words > Number(el.dataset.maxwords)) console.warn(el, words + " words; the limit is " + el.dataset.maxwords);
-        });
-    }
 
     function init() {
-        trackProgress();
         wireSwitches();
-        wireTooltipDismissal();
+        window.addEventListener("scroll", hideTooltips, { passive: true });
+        document.addEventListener("keydown", function (event) { if (event.key === "Escape") hideTooltips(); });
         fillStats();
         fillTables();
-        checkText();
         fetchJSON(THEME).catch(function () { return {}; }).then(function (loaded) {
             theme = loaded;
             lazyLoad();
-            document.querySelectorAll("[data-scrolly]").forEach(scrolly);
         });
         let timer = 0;
         window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(refit, 150); });

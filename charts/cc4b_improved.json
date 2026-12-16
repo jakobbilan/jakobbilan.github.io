@@ -1017,7 +1017,7 @@
         0.2105,
         0.0977
       ],
-      "labelRoom": 106,
+      "labelRoom": 140,
       "gap": 26,
       "stackBelow": 880,
       "stackShares": [
@@ -1070,6 +1070,20 @@
         [
           "vconcat.3.height",
           180
+        ],
+        [
+          "vconcat.3.layer.1.encoding.x.axis.values",
+          [
+            0,
+            6
+          ]
+        ],
+        [
+          "vconcat.3.layer.2.encoding.x.axis.values",
+          [
+            0,
+            6
+          ]
         ]
       ]
     },

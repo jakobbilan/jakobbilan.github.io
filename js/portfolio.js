@@ -154,6 +154,8 @@
             // colours read from the data: the legend's order and the colours both follow the series names (A to Z),
             // so each series keeps its colour in every view
             L.encoding.color = { field: "Series", type: "nominal", title: null, scale: { range: { field: "hex" } } };
+            // on phones the six series' legend wraps into two rows, so the last name ("Median") is not cut off
+            if (window.matchMedia("(max-width: 40rem)").matches) L.encoding.color.legend = { orient: "top", columns: 3 };
             L.encoding.tooltip = { field: "card", type: "nominal" };
             L.mark = { type: "line", strokeWidth: 2 };
             // the dots on the lines as their own layer, sharing the line's colour scale (one colour range, no conflict)
