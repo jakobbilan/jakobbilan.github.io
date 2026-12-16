@@ -691,11 +691,12 @@ h1 {
 
 /* To / for */
 
+/* centred in the space above the sentence at the bottom of the frame, not in the whole frame */
 .js .kinetic {
     align-self: center;
     justify-self: center;
     width: min(100%, 72rem);
-    padding: 0 var(--pad);
+    padding: 0 var(--pad) clamp(4rem, 15svh, 9rem);
 }
 
 .kinetic p {
@@ -703,7 +704,8 @@ h1 {
 }
 
 .k-tax {
-    font: 900 clamp(3.6rem, 1.2rem + 9vw, 11rem)/0.88 var(--sans);
+    /* by width, but never taller than a short window allows */
+    font: 900 clamp(2.9rem, min(1.2rem + 9vw, 15svh), 11rem)/0.88 var(--sans);
     letter-spacing: -0.03em;
     transform-origin: 0 100%;
 }
@@ -712,7 +714,7 @@ h1 {
     display: flex;
     align-items: baseline;
     gap: 0.35em;
-    font-size: clamp(3rem, 1.2rem + 6.6vw, 8rem);
+    font-size: clamp(2.4rem, min(1.2rem + 6.6vw, 11.5svh), 8rem);
     line-height: 1.06;
 }
 
@@ -1585,7 +1587,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="tax" role="img" aria-label="Top federal tax rates, 1913 to 2026. Personal income: 79% in 1936, 94% in 1944, 70% in 1980, 28% in 1988, 37% in 2026. Corporate: 52.8% in 1968, 21% since 2018."></div>
                 </div>
-                <div class="beat panel" data-step="1.8">
+                <div class="beat panel" data-step="2.1">
                     <div class="copy">
                         <h3>Shares of income, 2024</h3>
                         <p>In 2024 about 5,000 households, the top 0.1%, received 22% of all income in New York City, double the national share. Their average income was $23.7&#8239;million.</p>
@@ -1594,7 +1596,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="conc" role="img" aria-label="The top 0.1% of New York City households received 22.1% of income in 2024; the other 99.9% received 77.9%."></div>
                 </div>
-                <div class="beat panel" data-step="1.8">
+                <div class="beat panel" data-step="2.7" data-hold="1.3">
                     <div class="copy">
                         <h3>Real income growth, 2019–2024</h3>
                         <p>After inflation, the median New Yorker’s income fell 3.2%. The top 0.001%, about 50 households, gained 58%.</p>
@@ -2618,6 +2620,8 @@ const KEYS = [
     ['end', 0, 'city', 0.9, 16]
 ];
 
+const AMBIENT = new Set(['city', 'haze', 'warning', 'cityLeave']);
+
 function splitWords(w) {
     const parts = w.textContent.split(/(\s+)/);
     w.textContent = '';
@@ -2662,7 +2666,7 @@ function readScenes() {
             text: el.matches('.still') ? [] : el.matches('.panel') ? $$('.copy > *', el)
                 : el.matches('.legend, .cue, .k-note') ? [el] : el.matches('.kinetic') ? $$('p', el) : [...el.children],
             still: el.classList.contains('still') ? el : null,
-            alpha: 0, o: -1, shown: null, full: null, y0: 0, y1: 0, dirty: true, d: ''
+            alpha: 0, o: -1, shown: null, full: null, formed: null, keyIx: null, y0: 0, y1: 0, dirty: true, d: ''
         };
         if (b.step) scene.steps.push(b);
         return b;
@@ -2752,10 +2756,16 @@ function layout() {
     }
     if (dots) dots.size(S.W, S.H, S.dpr);
 
-    S.keys = KEYS.map(([scene, pos, id, len, turb]) => {
+    for (const b of S.beats) b.keyIx = null;
+    S.keys = KEYS.map(([scene, pos, id, len, turb], i) => {
         const sc = S.scenes.find((x) => x.id === scene);
         const y = posY(sc, pos);
-        return { id, y, start: y - len * S.U, turb };
+        // dots tied to a step wait for that step's beat (from step 1 on); a figure drawn in dots also makes its beat
+        // wait for it before the hold starts. Background (map, haze, the warning stream) makes nothing wait
+        const tied = Number.isInteger(pos) && pos < sc.steps.length && len < 1;
+        const figure = tied && !AMBIENT.has(id);
+        if (figure) sc.steps[pos].keyIx = i;
+        return { id, y, start: y - len * S.U, turb, sc, step: tied && pos >= 1 ? pos : 0, beat: figure ? sc.steps[pos] : null };
     });
     S.tau = null;
     for (let i = 1; i < S.keys.length; i++) S.keys[i].start = Math.max(S.keys[i].start, S.keys[i - 1].y + 1);
@@ -2928,8 +2938,13 @@ function steps(sc, y, now, dt) {
         fade(b, 1, dt, now, pace);
         return;
     }
+    // the hold counts from when the text is fully in; a figure drawn in dots also stays until its dots have stood
+    // complete for half a second (or its hold, if shorter). A reader running out of scene does not wait for the dots
+    const need = Math.max(0.12, b.hold * scale);
     const held = b.full !== null ? (now - b.full) / 1000 : 0;
-    if (!back && !b.leaving && b.alpha > 0 && (b.alpha < 1 || held < Math.max(0.12, b.hold * scale))) {
+    const wait = b.keyIx !== null && scale >= 1 && dots && !reduce;
+    const formed = !wait ? Infinity : b.formed !== null ? (now - b.formed) / 1000 : 0;
+    if (!back && !b.leaving && b.alpha > 0 && (b.alpha < 1 || held < need || formed < Math.min(0.5, need))) {
         fade(b, 1, dt, now, pace);
         return;
     }
@@ -3037,13 +3052,29 @@ function update(now, dt) {
 
     if (!dots) return;
 
-    // the dots follow the scroll, but never faster than about one formation a second
-    const goal = tauAt(y);
+    // the dots follow the scroll, but never faster than about one formation a second, and a figure later in a
+    // scene only starts forming once its step is on screen, so it never assembles under the one before
+    let goal = tauAt(y);
+    for (let i = 1; i < S.keys.length; i++) {
+        const k = S.keys[i];
+        if (k.step > 0 && goal > i - 1 && k.sc.cur >= 0 && k.sc.cur < k.step) {
+            goal = i - 1;
+            break;
+        }
+    }
     if (S.tau == null || S.snap || reduce || Math.abs(goal - S.tau) > 3) S.tau = goal;
     else {
         const lim = 1.1 * dt;
         S.tau += clamp((goal - S.tau) * (1 - Math.exp(-dt * 5)), -lim, lim);
         if (Math.abs(goal - S.tau) < 0.0005) S.tau = goal;
+    }
+    for (let i = 0; i < S.keys.length; i++) {
+        const b = S.keys[i].beat;
+        if (!b) continue;
+        if (S.tau >= i - 0.03) {
+            // after a jump the figure is simply there, as if it had formed long ago
+            if (b.formed === null) b.formed = S.snap || reduce ? now - 60000 : now;
+        } else b.formed = null;
     }
     const ia = Math.floor(S.tau + 1e-6), fr = S.tau - ia;
     const ka = S.keys[ia], kb = S.keys[Math.min(ia + 1, S.keys.length - 1)];
@@ -3264,6 +3295,7 @@ function switchTheme() {
 // Start
 
 function start() {
+    if (/[?&]debug\b/.test(location.search)) window.__bs = { S, K };
     applyTheme();
     for (const b of $$('.theme-toggle')) b.addEventListener('click', switchTheme);
     darkPref.addEventListener('change', applyTheme);
