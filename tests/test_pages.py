@@ -22,7 +22,6 @@ PAGES = {
     "project.html": {"charts": 8, "ready": None},
     "portfolio.html": {"charts": 18, "ready": None},
     "DevolutionDashboard.html": {"charts": 6, "ready": None},
-    "pub-vat-cut.html": {"charts": 4, "ready": None},
     "broadest-shoulders.html": {"charts": 0, "ready": "html.is-ready"},
 }
 
