@@ -1,9 +1,103 @@
-/* Page: one centred column; serif stack Charter (Apple), Sitka (Windows), Cambria */
+/* Typefaces: Charis SIL for text; Libre Franklin for the header, headings and labels. Files in project/fonts */
+@font-face {
+    font-family: "Charis SIL";
+    src: url("project/fonts/charis-sil-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Charis SIL";
+    src: url("project/fonts/charis-sil-latin-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Charis SIL";
+    src: url("project/fonts/charis-sil-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Charis SIL";
+    src: url("project/fonts/charis-sil-latin-ext-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+@font-face {
+    font-family: "Charis SIL";
+    src: url("project/fonts/charis-sil-latin-ext-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+@font-face {
+    font-family: "Libre Franklin";
+    src: url("project/fonts/libre-franklin-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Colours: light by default, dark when the device is set to dark mode, unless the reader picks one with the
+   switch in the header (js/theme.js). Project pages (body.project-page) set their own colours in
+   project/css/project.css and stay light */
+:root {
+    color-scheme: light;
+    --paper: #f1f0ec;
+    --ink: #171614;
+    --ink-2: #55534e;
+    --ink-3: #75736d;
+    --rule: #d7d5ce;
+    --rule-strong: #8c8984;
+    --site-serif: "Charis SIL", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+    --site-sans: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not(:has(body.project-page)) {
+        color-scheme: dark;
+        --paper: #171614;
+        --ink: #eceae5;
+        --ink-2: #b2afa9;
+        --ink-3: #8c8984;
+        --rule: #36342f;
+        --rule-strong: #6f6c67;
+    }
+}
+
+:root[data-theme="dark"]:not(:has(body.project-page)) {
+    color-scheme: dark;
+    --paper: #171614;
+    --ink: #eceae5;
+    --ink-2: #b2afa9;
+    --ink-3: #8c8984;
+    --rule: #36342f;
+    --rule-strong: #6f6c67;
+}
+
+html {
+    background: var(--paper);
+}
+
+/* Page: one centred column */
 body {
     max-width: 44rem;
     margin: 0 auto;
     padding: 2rem 1.25rem 4rem;
-    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--site-serif);
     font-size: 1.125rem;
     line-height: 1.6;
 }
@@ -18,8 +112,56 @@ header {
     margin-bottom: 3.5rem;
 }
 
+/* The site header, the same on every page, project pages included: the name pushes the menu (and, where a page
+   has one, the light/dark switch) to the right */
+body > header {
+    column-gap: 1.25rem;
+    font-family: var(--site-sans);
+}
+
+body > header > :first-child {
+    margin-right: auto;
+}
+
+/* Light/dark switch: a half-filled circle */
+.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    align-self: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.4rem -0.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink-2);
+    cursor: pointer;
+}
+
+.theme-toggle svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    overflow: visible;
+}
+
+.theme-toggle circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+}
+
+.theme-toggle path {
+    fill: currentColor;
+}
+
+.theme-toggle:hover {
+    color: var(--ink);
+}
+
 .site-name {
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: inherit;
     text-decoration: none;
 }
@@ -47,6 +189,21 @@ nav a[aria-current] {
     text-decoration-thickness: 2px;
 }
 
+body > header nav {
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+body > header nav a {
+    color: var(--ink-2);
+    text-underline-offset: 0.4em;
+}
+
+body > header nav a:hover,
+body > header nav a[aria-current] {
+    color: var(--ink);
+}
+
 h1 {
     font-size: 2.25rem;
     font-weight: normal;
@@ -68,6 +225,41 @@ h3 {
     margin: 0 0 0.6rem;
 }
 
+/* Site pages (not the project pages): headings in Libre Franklin */
+body:not(.project-page) :is(h1, h2, h3) {
+    font-family: var(--site-sans);
+    text-wrap: balance;
+}
+
+body:not(.project-page) h1 {
+    font-size: 2.375rem;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.25rem;
+}
+
+body:not(.project-page) h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+body:not(.project-page) h3 {
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+/* Home page: the name in the header is also the page heading, so it keeps the header's type */
+body:not(.project-page) .home-name {
+    margin: 0 auto 0 0;
+    font: inherit;
+    letter-spacing: inherit;
+}
+
 /* Page title with lines of details beneath */
 hgroup {
     margin-bottom: 2.5rem;
@@ -83,6 +275,14 @@ hgroup p {
     color: #595959;
 }
 
+body:not(.project-page) hgroup h1 {
+    margin-bottom: 0.5rem;
+}
+
+body:not(.project-page) hgroup p {
+    color: var(--ink-2);
+}
+
 /* Links in page content: grey underline, darker on hover */
 main a {
     color: inherit;
@@ -94,9 +294,23 @@ main a:hover {
     text-decoration-color: currentColor;
 }
 
+body:not(.project-page) main a {
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+}
+
+body:not(.project-page) main a:hover {
+    text-decoration-color: currentColor;
+}
+
 a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
+}
+
+body:not(.project-page) ::selection {
+    background: var(--ink);
+    color: var(--paper);
 }
 
 /* Portfolio and project pages */
@@ -137,24 +351,28 @@ a:focus-visible {
     color: #595959;
 }
 
-/* Section headings in small caps over a rule: CV, research and projects pages */
-.cv h2,
-.research h2 {
-    font-size: 1.0625rem;
-    font-weight: bold;
-    font-variant-caps: small-caps;
-    letter-spacing: 0.05em;
-    padding-bottom: 0.15rem;
-    border-bottom: 1px solid #7a7a7a;
+body:not(.project-page) .breadcrumb {
+    font-family: var(--site-sans);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+}
+
+/* Section headings over a rule: home, research, CV and projects pages */
+body:not(.project-page) :is(.home, .cv, .research) h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-caps: normal;
+    letter-spacing: 0;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--rule-strong);
     margin: 2.25rem 0 0.9rem;
 }
 
-/* Research and projects pages */
-.research h2 {
+body:not(.project-page) :is(.home, .research) h2 {
     margin: 3rem 0 1.25rem;
 }
 
-.research section:first-of-type h2 {
+body:not(.project-page) .research section:first-of-type h2 {
     margin-top: 1.5rem;
 }
 
@@ -162,7 +380,7 @@ a:focus-visible {
 .meta {
     margin: 0;
     font-size: 1rem;
-    color: #595959;
+    color: var(--ink-2);
 }
 
 /* Entries on the research and projects pages, a light rule between them */
@@ -175,7 +393,7 @@ a:focus-visible {
 }
 
 .paper + .paper {
-    border-top: 1px solid #dcdcdc;
+    border-top: 1px solid var(--rule);
 }
 
 .paper h3 {
@@ -185,7 +403,7 @@ a:focus-visible {
 .closing {
     margin: 1rem 0 0;
     font-size: 1rem;
-    color: #595959;
+    color: var(--ink-2);
 }
 
 /* Label | details grids: contact page and entry fields */
@@ -200,7 +418,10 @@ a:focus-visible {
 .contact dt,
 .fields dt {
     grid-column: 1;
-    color: #595959;
+    font-family: var(--site-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-2);
 }
 
 .contact dd,
@@ -247,15 +468,22 @@ a:focus-visible {
 }
 
 .org {
-    font-weight: bold;
+    font-family: var(--site-sans);
+    font-size: 0.9375rem;
+    font-weight: 650;
 }
 
 .role {
     font-style: italic;
 }
 
-/* Phones: two-column layouts become one column */
+/* Phones: two-column layouts become one column; the menu takes its own line under the name and the switch */
 @media (max-width: 36rem) {
+    body > header nav {
+        order: 3;
+        flex-basis: 100%;
+    }
+
     .line {
         grid-template-columns: 1fr;
     }
@@ -310,6 +538,6 @@ a:focus-visible {
 
 .works span {
     display: block;
-    color: #595959;
+    color: var(--ink-2);
     text-wrap: pretty;
 }

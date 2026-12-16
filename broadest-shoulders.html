@@ -23,8 +23,9 @@
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <meta name="theme-color" content="#171614">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -36,7 +37,13 @@
       "about": "Zohran Mamdani’s 8 December 2026 speech on taxing New York’s highest earners, and the evidence on tax flight, child care and top tax rates"
     }
     </script>
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+    </script>
     <style>
 @font-face {
     font-family: "Libre Franklin";
@@ -68,6 +75,61 @@
 }
 
 :root {
+    color-scheme: light;
+    --ground: #f1f0ec;
+    --ground-deep: #e8e6e0;
+    --ink: #171614;
+    --ink-2: rgba(23, 22, 20, 0.74);
+    --ink-3: rgba(23, 22, 20, 0.55);
+    --gray: #8c8984;
+    --rule: rgba(23, 22, 20, 0.16);
+    --silver: #4a4e54;
+    --fig-ink: #171614;
+    --fig-faint: rgba(23, 22, 20, 0.38);
+    --fig-head: rgba(23, 22, 20, 0.5);
+    --fig-gray-faint: rgba(120, 117, 112, 0.65);
+    --fig-hi: #000000;
+    --scrim: 241, 240, 236;
+    --shade: 70, 62, 50;
+    --shade-edge: 0.12;
+    --letterbox: #d8d5ce;
+    --grain-filter: invert(1);
+    --sans: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Charis SIL", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+    --pad: clamp(20px, 5vw, 76px);
+    --bar: 0px;
+    --mono: 0;
+    --flick: 0;
+    --intro: 1;
+}
+
+/* Dark: when the device is set to dark, unless the reader chose light; or when the reader chose dark */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --ground: #171614;
+        --ground-deep: #0d0c0b;
+        --ink: #eceae5;
+        --ink-2: rgba(236, 234, 229, 0.72);
+        --ink-3: rgba(236, 234, 229, 0.5);
+        --gray: #8c8984;
+        --rule: rgba(236, 234, 229, 0.15);
+        --silver: #d3d6da;
+        --fig-ink: #eceae5;
+        --fig-faint: rgba(236, 234, 229, 0.4);
+        --fig-head: rgba(236, 234, 229, 0.55);
+        --fig-gray-faint: rgba(140, 137, 132, 0.55);
+        --fig-hi: #ffffff;
+        --scrim: 16, 15, 14;
+        --shade: 0, 0, 0;
+        --shade-edge: 0.6;
+        --letterbox: #000;
+        --grain-filter: none;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
     --ground: #171614;
     --ground-deep: #0d0c0b;
     --ink: #eceae5;
@@ -76,14 +138,16 @@
     --gray: #8c8984;
     --rule: rgba(236, 234, 229, 0.15);
     --silver: #d3d6da;
-    --sans: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
-    --serif: "Charis SIL", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
-    --pad: clamp(20px, 5vw, 76px);
-    --bar: 0px;
-    --mono: 0;
-    --flick: 0;
-    --intro: 1;
-    color-scheme: dark;
+    --fig-ink: #eceae5;
+    --fig-faint: rgba(236, 234, 229, 0.4);
+    --fig-head: rgba(236, 234, 229, 0.55);
+    --fig-gray-faint: rgba(140, 137, 132, 0.55);
+    --fig-hi: #ffffff;
+    --scrim: 16, 15, 14;
+    --shade: 0, 0, 0;
+    --shade-edge: 0.6;
+    --letterbox: #000;
+    --grain-filter: none;
 }
 
 * {
@@ -168,8 +232,8 @@ button:focus-visible {
     z-index: 1;
     pointer-events: none;
     background:
-        radial-gradient(130% 95% at 50% 42%, transparent 50%, rgba(0, 0, 0, 0.6) 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.32), transparent 18%, transparent 80%, rgba(0, 0, 0, 0.42));
+        radial-gradient(130% 95% at 50% 42%, transparent 50%, rgba(var(--shade), var(--shade-edge)) 100%),
+        linear-gradient(180deg, rgba(var(--shade), calc(var(--shade-edge) * 0.55)), transparent 18%, transparent 80%, rgba(var(--shade), calc(var(--shade-edge) * 0.7)));
     opacity: calc(1 + var(--mono) * 0.25 - var(--flick) * 4);
 }
 
@@ -179,7 +243,7 @@ button:focus-visible {
     right: 0;
     z-index: 20;
     height: var(--bar);
-    background: #000;
+    background: var(--letterbox);
     pointer-events: none;
 }
 
@@ -199,6 +263,7 @@ button:focus-visible {
     opacity: calc(0.055 + var(--mono) * 0.07);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
     animation: grain 0.9s steps(6) infinite;
+    filter: var(--grain-filter);
 }
 
 @keyframes grain {
@@ -211,6 +276,43 @@ button:focus-visible {
     100% { transform: translate(0, 0); }
 }
 
+/* Light or dark: a small switch in the header and in the progress bar */
+
+.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    align-self: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.4rem -0.45rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--ink-2);
+    cursor: pointer;
+}
+
+.theme-toggle svg {
+    width: 0.95rem;
+    height: 0.95rem;
+    overflow: visible;
+}
+
+.theme-toggle circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+}
+
+.theme-toggle path {
+    fill: currentColor;
+}
+
+.theme-toggle:hover {
+    color: var(--ink);
+}
+
 /* Header */
 
 .site {
@@ -221,15 +323,17 @@ button:focus-visible {
     z-index: 25;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: baseline;
-    gap: 0.5rem 2rem;
+    gap: 0.5rem 1.25rem;
     padding: max(1.5rem, env(safe-area-inset-top)) var(--pad) 0;
-    font: 1rem/1.4 Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+    font: 500 0.9375rem/1.4 var(--sans);
 }
 
 .site .name {
-    font-weight: bold;
+    margin-right: auto;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     text-decoration: none;
 }
 
@@ -248,6 +352,7 @@ button:focus-visible {
 .site nav a[aria-current] {
     color: var(--ink);
     text-decoration: underline;
+    text-underline-offset: 0.4em;
 }
 
 .site nav a[aria-current] {
@@ -423,10 +528,6 @@ h1 {
     text-indent: -0.42em;
 }
 
-.quote .w {
-    transition: opacity 0.25s linear;
-}
-
 .quote-block footer {
     margin-top: 1.4rem;
     font: 500 0.9375rem/1.35 var(--sans);
@@ -434,6 +535,14 @@ h1 {
 }
 
 /* Placement */
+
+.js .lower,
+.js .title,
+.js .center-block,
+.js .card,
+.js .panel .copy {
+    translate: 0 var(--drift, 0px);
+}
 
 .js .lower,
 .js .title,
@@ -451,7 +560,7 @@ h1 {
     position: absolute;
     inset: -14% -22% -10% -12%;
     z-index: -1;
-    background: radial-gradient(closest-side, rgba(16, 15, 14, 0.8), rgba(16, 15, 14, 0.48) 55%, rgba(16, 15, 14, 0));
+    background: radial-gradient(closest-side, rgba(var(--scrim), 0.8), rgba(var(--scrim), 0.48) 55%, rgba(var(--scrim), 0));
     pointer-events: none;
 }
 
@@ -613,6 +722,15 @@ h1 {
     grid-area: 1 / 1;
     font: italic 400 0.4em/1.1 var(--serif);
     opacity: 0;
+}
+
+/* the things the money is for stack into a list */
+.k-for .k-obj span {
+    grid-area: auto;
+}
+
+.k-for .k-obj span + span {
+    margin-top: 0.08em;
 }
 
 .js .k-note {
@@ -915,8 +1033,8 @@ h1 {
 .page-foot {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
+    align-items: center;
+    gap: 1rem 1.5rem;
     max-width: 38rem;
     margin: 4rem auto 0;
     padding: 1.4rem 0 4.5rem;
@@ -926,6 +1044,10 @@ h1 {
 
 .page-foot p {
     margin: 0;
+}
+
+.page-foot p:first-child {
+    margin-right: auto;
 }
 
 /* Progress bar */
@@ -945,9 +1067,38 @@ h1 {
     transition: opacity 0.5s ease;
 }
 
-.reel.gone {
+.reel.top {
     opacity: 0;
     pointer-events: none;
+}
+
+.reel-label,
+.track {
+    transition: opacity 0.5s ease;
+}
+
+.reel.done .reel-label,
+.reel.done .track {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reel .theme-toggle {
+    margin-left: 0.2rem;
+}
+
+/* in the credits the footer has the switch, so the floating one goes */
+.reel .theme-toggle {
+    transition: opacity 0.5s ease;
+}
+
+.reel.done .theme-toggle {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.page-foot .theme-toggle {
+    margin: -0.3rem -0.45rem -0.3rem 0;
 }
 
 .reel-label {
@@ -1071,9 +1222,18 @@ html:not(.js) .reel {
         display: none;
     }
 
+    .site nav {
+        order: 3;
+        flex-basis: 100%;
+    }
+
     .js .kinetic {
         align-self: end;
-        padding-bottom: 11.25rem;
+        padding-bottom: 10.5rem;
+    }
+
+    .k-line {
+        font-size: clamp(2.5rem, 1.6rem + 3.6vw, 3rem);
     }
 
     .ledger {
@@ -1146,14 +1306,28 @@ html:not(.js) .reel {
     }
 }
 
+/* Short phones: the to/for list needs the height */
+@media (max-width: 999px) and (max-height: 780px) {
+    .k-tax {
+        font-size: 2.9rem;
+    }
+
+    .k-line {
+        font-size: 2.3rem;
+    }
+
+    .js .kinetic {
+        padding-bottom: 9.75rem;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .grain {
         animation: none;
     }
 
     .rv,
-    .fig .sv,
-    .quote .w {
+    .fig .sv {
         transition: none;
     }
 }
@@ -1177,61 +1351,62 @@ html:not(.js) .reel {
             <a href="projects.html" aria-current="true">Projects</a>
             <a href="contact.html">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
     </header>
 
     <main id="story">
 
         <!-- Title -->
-        <section class="scene" id="open" style="--len: 1.6" data-chapter="Introduction">
+        <section class="scene" id="open" data-lead="0" data-tail="0.2" data-chapter="Introduction">
             <div class="frame">
-                <div class="beat title" data-in="0 0" data-out="0.42 0.86">
+                <div class="beat title" data-step="1.1">
                     <h1>The Broadest Shoulders</h1>
                     <p class="dek">On 8 December 2026, New York’s mayor made his case for taxing the city’s richest residents. This visualisation follows his three arguments and checks each against the data.</p>
                     <p class="byline"><a href="projects.html">Projects</a><span class="sep">|</span>Jakob Kilian Bilan<span class="sep">|</span><time datetime="2026-12-15">15 December 2026</time></p>
                 </div>
-                <p class="beat cue" data-in="0 0" data-out="0.04 0.2">Scroll to begin</p>
-                <p class="beat legend map-legend" data-in="0 0" data-out="0.5 0.8"><span data-dots-per>Each dot is about 400 New Yorkers</span>, placed by borough population.</p>
+                <p class="beat cue" data-span="0 0.3">Scroll to begin</p>
+                <p class="beat legend map-legend" data-span="0 1"><span data-dots-per>Each dot is about 400 New Yorkers</span>, placed by borough population.</p>
             </div>
         </section>
 
         <!-- 1936 -->
-        <section class="scene" id="y1936" style="--len: 2.5" data-chapter="Introduction">
+        <section class="scene" id="y1936" data-lead="0.3" data-tail="0.2" data-chapter="Introduction">
             <div class="frame">
-                <div class="beat lower" data-in="0.08 0.18" data-out="0.28 0.34">
+                <div class="beat lower" data-step="1.3">
                     <p class="date">31&nbsp;October 1936</p>
                     <p class="place">Madison Square Garden, New York</p>
                 </div>
-                <p class="beat lower prose" data-in="0.37 0.45" data-out="0.58 0.64">Three days before the election, Franklin D. Roosevelt defends the New Deal before a packed arena. His opponents, he says, want a government that looks away.</p>
-                <blockquote class="beat lower quote-block" data-in="0.66 0.74" data-out="0.92 1">
-                    <p class="quote" data-words="0.66 0.86">“We will keep our sleeves rolled up.”</p>
+                <p class="beat lower prose" data-step="1.5">Three days before the election, Franklin D. Roosevelt defends the New Deal before a packed arena. His opponents, he says, want a government that looks away.</p>
+                <blockquote class="beat lower quote-block" data-step="2.4">
+                    <p class="quote" data-words>“We will keep our sleeves rolled up.”</p>
                     <footer>Franklin D. Roosevelt</footer>
                 </blockquote>
-                <figure class="beat still" data-in="0.12 0.3" data-out="0.86 0.98" data-src="" data-tone="silver" data-credit="">
+                <figure class="beat still" data-span="0 3" data-src="" data-tone="silver" data-credit="">
                     <div class="img" role="img" aria-label="Franklin D. Roosevelt speaking at Madison Square Garden, 31 October 1936"></div>
                 </figure>
             </div>
         </section>
 
         <!-- 2026 -->
-        <section class="scene" id="y2026" style="--len: 2.4" data-chapter="Introduction">
+        <section class="scene" id="y2026" data-lead="0.3" data-tail="0.2" data-chapter="Introduction">
             <div class="frame">
-                <div class="beat lower" data-in="0.06 0.16" data-out="0.3 0.36">
+                <div class="beat lower" data-step="1.4">
                     <p class="date">8&nbsp;December 2026</p>
                     <p class="place">Kings Theatre, Flatbush, Brooklyn</p>
                 </div>
-                <p class="beat lower prose" data-in="0.4 0.48" data-out="0.66 0.72">Ninety years later, New York’s mayor, Zohran Mamdani, quotes the same speech at a rally in a Brooklyn movie palace. He wants higher taxes on the city’s top earners and its most profitable firms.</p>
-                <p class="beat legend seat-legend" data-in="0.3 0.4" data-out="0.7 0.78">The theatre seats about 3,000; each dot is one seat.</p>
-                <p class="beat lower prose" data-in="0.78 0.86" data-out="1 1">He asks Albany for four tax increases.</p>
-                <figure class="beat still" data-in="0.1 0.26" data-out="0.62 0.74" data-src="" data-tone="night" data-credit="">
+                <p class="beat lower prose" data-step="1.6">Ninety years later, New York’s mayor, Zohran Mamdani, quotes the same speech at a rally in a Brooklyn movie palace. He wants higher taxes on the city’s top earners and its most profitable firms.</p>
+                <p class="beat legend seat-legend" data-span="0.4 2">The theatre seats about 3,000; each dot is one seat.</p>
+                <p class="beat lower prose" data-step="1.2">He asks Albany for four tax increases.</p>
+                <figure class="beat still" data-span="0 2" data-src="" data-tone="night" data-credit="">
                     <div class="img" role="img" aria-label="Zohran Mamdani at the Kings Theatre, Brooklyn, 8 December 2026"></div>
                 </figure>
             </div>
         </section>
 
         <!-- The request -->
-        <section class="scene" id="ask" style="--len: 2.9" data-chapter="Introduction">
+        <section class="scene" id="ask" data-lead="0.2" data-tail="0.2" data-chapter="Introduction">
             <div class="frame">
-                <div class="beat lower ledger-block" data-in="0 0.1" data-out="0.42 0.48">
+                <div class="beat lower ledger-block" data-step="1.7">
                     <h2 class="kicker-h">Proposed increases</h2>
                     <dl class="ledger">
                         <div><dt>2%</dt><dd>more income tax for residents earning over $1&#8239;million</dd></div>
@@ -1241,48 +1416,48 @@ html:not(.js) .reel {
                     </dl>
                     <p class="src">Rate increases as set out in the speech</p>
                 </div>
-                <div class="beat lower" data-in="0.52 0.58" data-out="0.74 0.8">
+                <div class="beat lower" data-step="1.5">
                     <p class="big">Fewer than 1 in&nbsp;100</p>
                     <p class="prose">New Yorkers would pay any of the four. The raised ring marks one dot in every hundred.</p>
                 </div>
-                <div class="beat lower" data-in="0.82 0.88" data-out="1 1">
-                    <p class="big"><span data-count="8" data-span="0.82 0.94" data-prefix="$" data-suffix=" billion">$8 billion</span></p>
+                <div class="beat lower" data-step="1.4">
+                    <p class="big"><span data-count="8" data-prefix="$" data-suffix=" billion">$8 billion</span></p>
                     <p class="prose">or more each year, by the mayor’s estimate.</p>
                 </div>
             </div>
         </section>
 
         <!-- To and for -->
-        <section class="scene" id="tofor" style="--len: 2.5" data-chapter="Introduction">
+        <section class="scene" id="tofor" data-lead="0.15" data-tail="0.2" data-chapter="Introduction">
             <div class="frame">
-                <div class="beat kinetic" data-in="0 0.08" data-out="0.9 1" aria-label="Tax the rich to cut our costs, for universal child care, for higher wages, for homes people can afford, for free and faster buses">
+                <div class="beat kinetic" data-step="4.5" data-phases="0.75 0.85 0.75 0.65 0.65 0.85" aria-label="Tax the rich to cut our costs, for universal child care, for higher wages, for homes people can afford, for free and faster buses">
                     <p class="k-tax" aria-hidden="true">Tax the rich</p>
                     <p class="k-line k-to" aria-hidden="true"><span class="k-word">to</span><span class="k-obj"><span>cut our costs</span></span></p>
                     <p class="k-line k-for" aria-hidden="true"><span class="k-word">for</span><span class="k-obj"><span>universal child care</span><span>higher wages</span><span>homes people can afford</span><span>free, faster buses</span></span></p>
                 </div>
-                <p class="beat lower prose k-note" data-in="0.22 0.3" data-out="0.86 0.94">He says the words that matter in the slogan are ‘to’ and ‘for’, which name what the money would pay for.</p>
+                <p class="beat lower prose k-note" data-span="0.17 1">He says the words that matter in the slogan are ‘to’ and ‘for’, which name what the money would pay for.</p>
             </div>
         </section>
 
         <!-- The three objections -->
-        <section class="scene" id="three" style="--len: 1.7" data-chapter="Introduction">
+        <section class="scene" id="three" data-lead="0.25" data-tail="0.2" data-chapter="Introduction">
             <div class="frame">
-                <div class="beat center-block" data-in="0.04 0.16" data-out="0.86 0.98">
+                <div class="beat center-block" data-step="2.1">
                     <h2 class="display-h">Three objections</h2>
                     <p class="prose">He lists three arguments he expects his opponents to make. Each rests on a factual claim that can be checked against data.</p>
                     <ol class="objections">
-                        <li class="rv" data-at="0.3"><span class="roman">I</span>The rich will leave.</li>
-                        <li class="rv" data-at="0.42"><span class="roman">II</span>It will hurt business.</li>
-                        <li class="rv" data-at="0.54"><span class="roman">III</span>They already pay their share.</li>
+                        <li class="rv" data-delay="0.7"><span class="roman">I</span>The rich will leave.</li>
+                        <li class="rv" data-delay="1.05"><span class="roman">II</span>It will hurt business.</li>
+                        <li class="rv" data-delay="1.4"><span class="roman">III</span>They already pay their share.</li>
                     </ol>
                 </div>
             </div>
         </section>
 
         <!-- Argument I -->
-        <section class="scene card-scene" id="act1" style="--len: 1.8" data-chapter="I" data-chapter-title="The rich will leave">
+        <section class="scene card-scene" id="act1" data-lead="0" data-tail="0.2" data-chapter="I" data-chapter-title="The rich will leave">
             <div class="frame">
-                <div class="beat card" data-in="0.1 0.3" data-out="0.8 0.96">
+                <div class="beat card" data-step="1.35">
                     <p class="numeral" aria-hidden="true">I</p>
                     <div>
                         <h2 class="card-title"><span class="sr-only">Argument I: </span>The rich will leave</h2>
@@ -1292,9 +1467,9 @@ html:not(.js) .reel {
             </div>
         </section>
 
-        <section class="scene" id="flight" style="--len: 5.2" data-chapter="I" data-chapter-title="The rich will leave">
+        <section class="scene" id="flight" data-lead="0.25" data-tail="0.2" data-chapter="I" data-chapter-title="The rich will leave">
             <div class="frame">
-                <div class="beat panel" data-in="0 0.06" data-out="0.2 0.25">
+                <div class="beat panel" data-step="1.9" data-hold="1.4">
                     <div class="copy">
                         <h3>New York’s 2021 increase</h3>
                         <p>Albany raised the top state income-tax rate from 8.82% to 9.65% and added two brackets above it, at 10.3% and 10.9%.</p>
@@ -1302,7 +1477,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="nyrates" role="img" aria-label="Top New York State income-tax rates rose in 2021 from 8.82% to 9.65% above $1.08 million, 10.3% above $5 million and 10.9% above $25 million."></div>
                 </div>
-                <div class="beat panel" data-in="0.25 0.31" data-out="0.48 0.53">
+                <div class="beat panel" data-step="1.8">
                     <div class="copy">
                         <h3>Millionaire tax filers in New York</h3>
                         <p>Tax filers reporting $1&#8239;million or more rose 74% between 2016 and 2024, to a record 99,400. All filers rose 4%.</p>
@@ -1311,7 +1486,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="mill" role="img" aria-label="Millionaire tax filers in New York: about 57,000 in 2016 and 99,400 in 2024."></div>
                 </div>
-                <div class="beat panel" data-in="0.53 0.59" data-out="0.75 0.8">
+                <div class="beat panel" data-step="1.8">
                     <div class="copy">
                         <h3>Moving out, by income</h3>
                         <p>Net of new arrivals, about 2 in every 1,000 of the state’s top 1% leave in a typical year. For everyone else it is about 8, four times the rate.</p>
@@ -1319,8 +1494,8 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="leave" role="img" aria-label="Net of arrivals, about 2 in 1,000 top-1% earners leave New York each year; about 8 in 1,000 of everyone else."></div>
                 </div>
-                <div class="beat lower revenue" data-in="0.8 0.86" data-out="1 1">
-                    <p class="big"><span data-count="3.6" data-decimals="1" data-span="0.8 0.92" data-prefix="$" data-suffix=" billion">$3.6 billion</span></p>
+                <div class="beat lower revenue" data-step="1.5">
+                    <p class="big"><span data-count="3.6" data-decimals="1" data-prefix="$" data-suffix=" billion">$3.6 billion</span></p>
                     <p class="prose">a year in extra revenue from the 2021 increase, by the state budget office’s estimate. Millionaires now pay about half of all state income tax, up from 40%, while their share of income has held at 25–30%.</p>
                     <p class="caveat">2021 was also a boom year for the stock market, and a study of California’s 2012 increase found a larger response (<a href="#note-1">note 1</a>).</p>
                     <p class="src">Sources: NYS Division of the Budget; Fiscal Policy Institute (2025)</p>
@@ -1329,9 +1504,9 @@ html:not(.js) .reel {
         </section>
 
         <!-- Argument II -->
-        <section class="scene card-scene" id="act2" style="--len: 1.8" data-chapter="II" data-chapter-title="It will hurt business">
+        <section class="scene card-scene" id="act2" data-lead="0" data-tail="0.2" data-chapter="II" data-chapter-title="It will hurt business">
             <div class="frame">
-                <div class="beat card" data-in="0.1 0.3" data-out="0.8 0.96">
+                <div class="beat card" data-step="1.35">
                     <p class="numeral" aria-hidden="true">II</p>
                     <div>
                         <h2 class="card-title"><span class="sr-only">Argument II: </span>It will hurt business</h2>
@@ -1341,9 +1516,9 @@ html:not(.js) .reel {
             </div>
         </section>
 
-        <section class="scene" id="business" style="--len: 4.6" data-chapter="II" data-chapter-title="It will hurt business">
+        <section class="scene" id="business" data-lead="0.25" data-tail="0.2" data-chapter="II" data-chapter-title="It will hurt business">
             <div class="frame">
-                <div class="beat panel" data-in="0 0.07" data-out="0.28 0.34">
+                <div class="beat panel" data-step="1.8">
                     <div class="copy">
                         <h3>Cost of living</h3>
                         <p>He argues that taxes pay for services such as child care and transit, which let workers stay in the city and keep spending there. Since 2019, child-care prices have risen faster than both inflation and pay.</p>
@@ -1351,7 +1526,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="care" role="img" aria-label="Change since 2019: family-based child care up 79%, centre-based child care up 43%, New York area prices up 20%, average hourly earnings up 13%."></div>
                 </div>
-                <div class="beat panel" data-in="0.34 0.41" data-out="0.6 0.66">
+                <div class="beat panel" data-step="1.6">
                     <div class="copy">
                         <h3>$23,400 a year for a toddler</h3>
                         <p>At the federal benchmark of 7% of income, a family would need $334,000 to afford a place in a child-care centre, four times the city’s median family income.</p>
@@ -1359,7 +1534,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="afford" role="img" aria-label="Median New York City family income is $83,557; affording centre-based toddler care at 7% of income requires $334,000."></div>
                 </div>
-                <div class="beat panel" data-in="0.66 0.73" data-out="1 1">
+                <div class="beat panel" data-step="1.9">
                     <div class="copy">
                         <h3>Estimated gains from universal child care</h3>
                         <p>The Comptroller estimates yearly gains of $1.9&#8239;billion in family budgets, $900&#8239;million in mothers’ earnings as 14,200 join the workforce and others work longer hours, and $900&#8239;million in employer savings on staff turnover and absence.</p>
@@ -1372,9 +1547,9 @@ html:not(.js) .reel {
         </section>
 
         <!-- Argument III -->
-        <section class="scene card-scene" id="act3" style="--len: 1.8" data-chapter="III" data-chapter-title="They already pay their share">
+        <section class="scene card-scene" id="act3" data-lead="0" data-tail="0.2" data-chapter="III" data-chapter-title="They already pay their share">
             <div class="frame">
-                <div class="beat card" data-in="0.1 0.3" data-out="0.8 0.96">
+                <div class="beat card" data-step="1.35">
                     <p class="numeral" aria-hidden="true">III</p>
                     <div>
                         <h2 class="card-title"><span class="sr-only">Argument III: </span>They already pay their share</h2>
@@ -1384,9 +1559,9 @@ html:not(.js) .reel {
             </div>
         </section>
 
-        <section class="scene" id="fair" style="--len: 6.4" data-chapter="III" data-chapter-title="They already pay their share">
+        <section class="scene" id="fair" data-lead="0.25" data-tail="0.2" data-chapter="III" data-chapter-title="They already pay their share">
             <div class="frame">
-                <div class="beat panel wide" data-in="0 0.04" data-out="0.3 0.35">
+                <div class="beat panel wide" data-step="3" data-hold="2.7">
                     <div class="copy">
                         <h3>Top federal tax rates, 1913–2026</h3>
                         <p>The top federal rate on personal income was 79% in 1936 and 70% in 1980. Today it is 37%. The corporate rate, 21%, is the lowest since 1939.</p>
@@ -1395,7 +1570,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="tax" role="img" aria-label="Top federal tax rates, 1913 to 2026. Personal income: 79% in 1936, 94% in 1944, 70% in 1980, 28% in 1988, 37% in 2026. Corporate: 52.8% in 1968, 21% since 2018."></div>
                 </div>
-                <div class="beat panel" data-in="0.35 0.4" data-out="0.57 0.62">
+                <div class="beat panel" data-step="1.8">
                     <div class="copy">
                         <h3>Shares of income, 2024</h3>
                         <p>In 2024 about 5,000 households, the top 0.1%, received 22% of all income in New York City, double the national share. Their average income was $23.7&#8239;million.</p>
@@ -1404,7 +1579,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="conc" role="img" aria-label="The top 0.1% of New York City households received 22.1% of income in 2024; the other 99.9% received 77.9%."></div>
                 </div>
-                <div class="beat panel" data-in="0.62 0.67" data-out="0.79 0.84">
+                <div class="beat panel" data-step="1.8">
                     <div class="copy">
                         <h3>Real income growth, 2019–2024</h3>
                         <p>After inflation, the median New Yorker’s income fell 3.2%. The top 0.001%, about 50 households, gained 58%.</p>
@@ -1412,7 +1587,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="growth" role="img" aria-label="Real income growth 2019 to 2024 in New York City: median minus 3.2%, bottom 90% minus 0.8%, top 10% plus 12.4%, top 1% plus 16.2%, top 0.1% plus 24.9%, top 0.01% plus 38.8%, top 0.001% plus 57.9%."></div>
                 </div>
-                <div class="beat panel" data-in="0.84 0.89" data-out="1 1">
+                <div class="beat panel" data-step="1.9">
                     <div class="copy">
                         <h3>Tesla’s federal income tax, 2023–2025</h3>
                         <p>Tesla reported $12.58&#8239;billion of U.S. profit over 2023–2025. At the 21% statutory rate that implies $2.64&#8239;billion in federal income tax. It reported $48&#8239;million, or 0.4%.</p>
@@ -1426,30 +1601,30 @@ html:not(.js) .reel {
         </section>
 
         <!-- Conclusion -->
-        <section class="scene" id="exodus" style="--len: 3.5" data-chapter="Conclusion">
+        <section class="scene" id="exodus" data-lead="0.25" data-tail="0.2" data-chapter="Conclusion">
             <div class="frame">
-                <div class="beat lower" data-in="0.04 0.12" data-out="0.32 0.38">
+                <div class="beat lower" data-step="1.5">
                     <h2 class="display-h">Families leaving the city</h2>
                     <p class="prose">Families with children under six are twice as likely to leave New York City as other households.</p>
                     <p class="src">Source: Fiscal Policy Institute (2024)</p>
                 </div>
-                <div class="beat lower stats" data-in="0.38 0.44" data-out="0.6 0.66">
+                <div class="beat lower stats" data-step="1.5">
                     <div><p class="big">−19%</p><p>children aged three and under in the city, 2020 to 2023</p><p class="src">NYC Comptroller (2025)</p></div>
                     <div><p class="big">−9%</p><p>Black New Yorkers between 2000 and 2020, nearly 200,000 people</p><p class="src">U.S. Census Bureau (<a href="#note-6">note 6</a>)</p></div>
                 </div>
-                <blockquote class="beat lower quote-block" data-in="0.68 0.76" data-out="1 1">
-                    <p class="quote" data-words="0.68 0.9">“It is time that we place the burden on the broadest shoulders.”</p>
+                <blockquote class="beat lower quote-block" data-step="2.4">
+                    <p class="quote" data-words>“It is time that we place the burden on the broadest shoulders.”</p>
                     <footer>Zohran Mamdani, Kings Theatre, 8 December 2026</footer>
                 </blockquote>
-                <figure class="beat still" data-in="0.06 0.2" data-out="0.56 0.66" data-src="" data-tone="night" data-credit="">
+                <figure class="beat still" data-span="0 2" data-src="" data-tone="night" data-credit="">
                     <div class="img" role="img" aria-label="A family on a Brooklyn street"></div>
                 </figure>
             </div>
         </section>
 
-        <section class="scene" id="end" style="--len: 2" data-chapter="Conclusion">
+        <section class="scene" id="end" data-lead="0.2" data-tail="0.6" data-chapter="Conclusion">
             <div class="frame">
-                <div class="beat title coda" data-in="0.2 0.4" data-out="1 1">
+                <div class="beat title coda" data-step="1.3">
                     <p class="coda-title">The Broadest Shoulders</p>
                     <p class="prose">From the ‘Tax the Rich to Cut Our Costs’ rally, Kings Theatre, Brooklyn.</p>
                     <p class="src">Sources, notes and method below.</p>
@@ -1496,12 +1671,14 @@ html:not(.js) .reel {
         <footer class="page-foot">
             <p><a href="projects.html">All projects</a></p>
             <p><a href="#story">Back to the start</a></p>
+            <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
         </footer>
     </section>
 
     <nav class="reel" aria-label="Chapters">
         <span class="reel-label" aria-live="polite">Introduction</span>
         <div class="track"><span class="fill"></span></div>
+        <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
     </nav>
 
     <script>
@@ -1524,10 +1701,10 @@ function svgEl(tag, attrs, parent) {
     return e;
 }
 
-function label(parent, x, y, str, cls, anchor, at) {
+function label(parent, x, y, str, cls, anchor, delay) {
     const t = svgEl('text', { x, y, 'text-anchor': anchor || 'start' }, parent);
     if (cls) t.setAttribute('class', cls);
-    if (at != null) t.setAttribute('data-at', at);
+    if (delay != null) t.setAttribute('data-delay', delay);
     t.textContent = str;
     return t;
 }
@@ -1591,7 +1768,7 @@ const S = {
     W: 0, H: 0, dpr: 1, phone: false, N: 0, D: 0,
     sy: 0, docH: 0, time: 0,
     scenes: [], beats: [], keys: [], forms: {}, figs: [],
-    pulse: [0, 1, 0, 0], reveal: [0, 1, 0, 0], intro: 0, introStart: 0,
+    pulse: [0, 1, 0, 0], reveal: [0, 1, 0, 0], intro: 0, introStart: 0, first: true, snap: true, tau: null, U: 0, vel: 0, light: false,
     px: 0, py: 0, tpx: 0, tpy: 0,
     noDots: false, built: ''
 };
@@ -1673,6 +1850,7 @@ void main() {
 
 const FS = `
 precision mediump float;
+uniform float uInvert;
 varying vec4 vC;
 varying float vRing;
 void main() {
@@ -1680,7 +1858,7 @@ void main() {
     float d = dot(q, q) * 4.0;
     float a = vC.a * (1.0 - smoothstep(0.62, 1.0, d)) * mix(1.0, smoothstep(0.26, 0.42, d), vRing);
     if (a < 0.004) discard;
-    gl_FragColor = vec4(vC.rgb * a, a);
+    gl_FragColor = vec4(mix(vC.rgb, 1.0 - vC.rgb, uInvert) * a, a);
 }`;
 
 function makeDots(canvas) {
@@ -1702,7 +1880,7 @@ function makeDots(canvas) {
     gl.useProgram(prog);
     const A = {}, U = {};
     for (const n of ['aA', 'aB', 'aCA', 'aCB', 'aR']) A[n] = gl.getAttribLocation(prog, n);
-    for (const n of ['uProj', 'uView', 'uMA', 'uMB', 'uMix', 'uTime', 'uDpr', 'uFocal', 'uStag', 'uTurb', 'uDrift', 'uAlpha', 'uPulse', 'uReveal']) {
+    for (const n of ['uProj', 'uView', 'uMA', 'uMB', 'uMix', 'uTime', 'uDpr', 'uFocal', 'uStag', 'uTurb', 'uDrift', 'uAlpha', 'uPulse', 'uReveal', 'uInvert']) {
         U[n] = gl.getUniformLocation(prog, n);
     }
     const rand = gl.createBuffer();
@@ -1716,7 +1894,6 @@ function makeDots(canvas) {
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(23 / 255, 22 / 255, 20 / 255, 1);
     return {
         gl,
         setRand(arr) {
@@ -1737,6 +1914,7 @@ function makeDots(canvas) {
             gl.viewport(0, 0, canvas.width, canvas.height);
         },
         draw(st) {
+            gl.clearColor(st.ground[0], st.ground[1], st.ground[2], 1);
             gl.clear(gl.COLOR_BUFFER_BIT);
             const a = bufs[st.a], b = bufs[st.b];
             if (!a || !b || !count) return;
@@ -1759,6 +1937,7 @@ function makeDots(canvas) {
             gl.uniform1f(U.uAlpha, st.alpha);
             gl.uniform4fv(U.uPulse, st.pulse);
             gl.uniform4fv(U.uReveal, st.reveal);
+            gl.uniform1f(U.uInvert, st.invert);
             gl.drawArrays(gl.POINTS, 0, count);
         }
     };
@@ -1797,7 +1976,7 @@ function haze(f, from) {
 
 const cityR = () => (S.phone ? Math.min(S.W * 0.56, S.H * 0.37) : Math.min(S.W * 0.31, S.H * 0.72));
 const cityX = () => (S.phone ? S.W * 0.5 : S.W * 0.64);
-const cityY = () => (S.phone ? 0.69 - 0.34 * smooth(span(S.sy, S.H * 0.15, S.H * 1.1)) : 0.54);
+const cityY = () => (S.phone ? 0.69 - (S.H < 780 ? 0.38 : 0.34) * smooth(span(S.sy, S.H * 0.15, S.H * 1.1)) : 0.54);
 const cityModel = () => {
     const spin = -0.22 + 0.3 * clamp(S.sy / Math.max(1, S.docH)) + Math.sin(S.time * 0.05) * 0.02;
     return M.chain(M.T(cityX(), -S.H * cityY(), 0), M.Rx(-0.84), M.Rz(spin));
@@ -1938,23 +2117,23 @@ const FIGS = {
             label(s, p.x, p.y + p.h + 30, '2020', 't-strong', 'middle');
             label(s, p.x + p.w, p.y + p.h + 30, '2021 on', 't-strong', 'middle');
             label(s, p.x - 14, y(8.82) + 5, '8.82%', 't-strong', 'end');
-            svgEl('circle', { cx: p.x, cy: y(8.82), r: 4.5, fill: '#eceae5' }, s);
+            svgEl('circle', { cx: p.x, cy: y(8.82), r: 4.5, style: 'fill: var(--fig-ink)' }, s);
             const rows = [[9.65, '9.65%', 'over $1.08m'], [10.3, '10.3%', 'over $5m'], [10.9, '10.9%', 'over $25m']];
             const dx = S.phone ? 60 : 70;
             g.lines = rows.map(([v, val, txt], i) => {
                 const len = Math.hypot(p.w, y(v) - y(8.82));
-                const ln = svgEl('line', { x1: p.x, y1: y(8.82), x2: p.x + p.w, y2: y(v), stroke: '#eceae5', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, s);
+                const ln = svgEl('line', { x1: p.x, y1: y(8.82), x2: p.x + p.w, y2: y(v), style: 'stroke: var(--fig-ink)', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, s);
                 ln.style.strokeDasharray = `${len}`;
                 ln.style.strokeDashoffset = `${len}`;
-                const at = 0.06 + i * 0.03;
-                svgEl('circle', { cx: p.x + p.w, cy: y(v), r: 4.5, fill: '#eceae5', class: 'sv', 'data-at': at }, s);
+                const at = 0.95 + i * 0.25;
+                svgEl('circle', { cx: p.x + p.w, cy: y(v), r: 4.5, style: 'fill: var(--fig-ink)', class: 'sv', 'data-delay': at }, s);
                 label(s, p.x + p.w + 14 + dx - 18, y(v) + 5, val, 't-strong sv', 'end', at).setAttribute('data-pair', '');
                 label(s, p.x + p.w + 14 + dx, y(v) + 5, txt, 'sv', 'start', at).setAttribute('data-pair', '');
                 return { ln, len, i };
             });
         },
-        update(g, p) {
-            const q = span(p, 0.01, 0.13);
+        update(g, t) {
+            const q = t < 0 ? 0 : clamp((t - 0.25) / 1.5);
             for (const L of g.lines) L.ln.style.strokeDashoffset = `${L.len * (1 - smooth(span(q, L.i * 0.15, 0.55 + L.i * 0.15)))}`;
         }
     },
@@ -1986,8 +2165,8 @@ const FIGS = {
             svgEl('line', { x1: xs[0] - 12, x2: xs[1] + bw + 12, y1: base + 2, y2: base + 2, class: 'axis' }, s);
             label(s, xs[0] + bw / 2, base + 30, '2016', 't-strong', 'middle');
             label(s, xs[1] + bw / 2, base + 30, '2024', 't-strong', 'middle');
-            label(s, xs[0] + bw / 2, base - rows[0] * pitch - 14, 'about 57,000', 't-strong t-alt sv', 'middle', 0.36);
-            label(s, xs[1] + bw / 2, base - rows[1] * pitch - 14, '99,400', 't-strong t-big sv', 'middle', 0.38);
+            label(s, xs[0] + bw / 2, base - rows[0] * pitch - 14, 'about 57,000', 't-strong t-alt sv', 'middle', 0.9);
+            label(s, xs[1] + bw / 2, base - rows[1] * pitch - 14, '99,400', 't-strong t-big sv', 'middle', 1.1);
         }
     },
 
@@ -2045,8 +2224,8 @@ const FIGS = {
             label(s, A.x, A.y - 12, 'incomes over $815,000');
             label(s, B.x, B.y - 30, 'Everyone else', 't-strong t-alt');
             label(s, B.x, B.y - 12, 'the other 99%');
-            label(s, A.x + w, A.y + h + 26, 'net 2 in 1,000 a year', 't-strong sv', 'end', 0.62);
-            label(s, B.x + w, B.y + h + 26, 'net 8 in 1,000 a year', 'sv', 'end', 0.64);
+            label(s, A.x + w, A.y + h + 26, 'net 2 in 1,000 a year', 't-strong sv', 'end', 1);
+            label(s, B.x + w, B.y + h + 26, 'net 8 in 1,000 a year', 'sv', 'end', 1.2);
         }
     },
 
@@ -2086,7 +2265,7 @@ const FIGS = {
             }
             g.vals.forEach((v, k) => {
                 const cx = p.x + g.slot * (k + 0.5);
-                label(s, cx, g.y(v) - 12, `+${v}%`, `t-strong t-big sv ${k < 2 ? '' : 't-alt'}`, 'middle', 0.08 + k * 0.02);
+                label(s, cx, g.y(v) - 12, `+${v}%`, `t-strong t-big sv ${k < 2 ? '' : 't-alt'}`, 'middle', 0.8 + k * 0.12);
                 label(s, cx, p.y + p.h + 24, g.names[k][0], '', 'middle');
                 label(s, cx, p.y + p.h + 42, g.names[k][1], '', 'middle');
             });
@@ -2104,20 +2283,20 @@ const FIGS = {
             const { p, bh } = g;
             const gap = S.phone ? 112 : 132, y0 = p.y + p.h / 2 - gap / 2 - bh / 2;
             const rows = [
-                [83557, '$83,557', 'median family income in New York City', '#8c8984', y0, 't-alt'],
-                [334000, '$334,000', 'needed for a centre place to cost 7% of income', '#eceae5', y0 + gap, '']
+                [83557, '$83,557', 'median family income in New York City', 'var(--gray)', y0, 't-alt'],
+                [334000, '$334,000', 'needed for a centre place to cost 7% of income', 'var(--fig-ink)', y0 + gap, '']
             ];
             g.bars = rows.map(([v, val, name, fill, y, cls]) => {
                 const t = label(s, p.x, y - 14, val, `t-strong t-big ${cls}`);
-                const rect = svgEl('rect', { x: p.x, y, height: bh, width: 0, fill }, s);
+                const rect = svgEl('rect', { x: p.x, y, height: bh, width: 0, style: `fill: ${fill}` }, s);
                 label(s, p.x, y + bh + 22, name, '');
                 return { rect, t, w: g.x(v) - p.x };
             });
-            label(s, p.x + g.bars[1].w, y0 + gap - 14, 'four times as much', 't-strong sv', 'end', 0.47);
+            label(s, p.x + g.bars[1].w, y0 + gap - 14, 'four times as much', 't-strong sv', 'end', 1.5);
         },
-        update(g, p) {
+        update(g, t) {
             g.bars.forEach((b, i) => {
-                const k = smooth(span(p, 0.36 + i * 0.05, 0.46 + i * 0.05));
+                const k = t < 0 ? 0 : smooth(clamp((t - 0.25 - i * 0.35) / 0.75));
                 b.rect.setAttribute('width', b.w * k);
                 b.t.style.opacity = (0.25 + 0.75 * k).toFixed(3);
             });
@@ -2162,7 +2341,7 @@ const FIGS = {
         draw(g, s) {
             const texts = [['$1.9bn', 'back in family budgets', 'back in family', 'budgets'], ['$900m', 'more earned by mothers', 'more earned', 'by mothers'], ['$900m', 'saved by employers', 'saved by', 'employers']];
             g.blocks.forEach((b, bi) => {
-                const cls = `t-strong t-big sv ${bi === 2 ? 't-alt' : ''}`, at = 0.76 + bi * 0.02;
+                const cls = `t-strong t-big sv ${bi === 2 ? 't-alt' : ''}`, at = 0.9 + bi * 0.15;
                 if (g.rowsLayout) {
                     const y = g.tops[bi] + Math.min(26, (g.bases[bi] - g.tops[bi]) * 0.45);
                     label(s, g.lx, y, texts[bi][0], cls, 'start', at);
@@ -2218,9 +2397,9 @@ const FIGS = {
             const cp = svgEl('clipPath', { id }, svgEl('defs', {}, s));
             g.clip = svgEl('rect', { x: p.x - 4, y: p.y - 40, width: 0, height: p.h + 80 }, cp);
             const lines = svgEl('g', { 'clip-path': `url(#${id})` }, s);
-            svgEl('path', { d: this.path(g, CORP), fill: 'none', stroke: 'rgba(140,137,132,.55)', 'stroke-width': 1 }, lines);
-            svgEl('path', { d: this.path(g, TOP), fill: 'none', stroke: 'rgba(236,234,229,.4)', 'stroke-width': 1 }, lines);
-            g.head = svgEl('line', { x1: p.x, x2: p.x, y1: p.y - (S.phone ? 24 : 10), y2: p.y + p.h, stroke: 'rgba(236,234,229,.55)', 'stroke-width': 1 }, s);
+            svgEl('path', { d: this.path(g, CORP), style: 'fill: none; stroke: var(--fig-gray-faint)', 'stroke-width': 1 }, lines);
+            svgEl('path', { d: this.path(g, TOP), style: 'fill: none; stroke: var(--fig-faint)', 'stroke-width': 1 }, lines);
+            g.head = svgEl('line', { x1: p.x, x2: p.x, y1: p.y - (S.phone ? 24 : 10), y2: p.y + p.h, style: 'stroke: var(--fig-head)', 'stroke-width': 1 }, s);
             g.year = label(s, p.x, p.y - (S.phone ? 30 : 16), '1913', 't-strong', 'middle');
             const notes = S.phone
                 ? [[1944, 94, '94%', 'start', 0], [1980, 70, '1980: 70%', 'start', 0], [2026, 37, '37%', 'start', 1], [2026, 21, '21%', 'start', 2]]
@@ -2228,7 +2407,7 @@ const FIGS = {
             g.notes = notes.map(([yr, v, txt, anchor, kind]) => {
                 const gg = svgEl('g', { class: 'sv' }, s);
                 const x = yr === 2026 ? g.x(2027) : g.x(yr + 0.5), y = g.y(v);
-                svgEl('circle', { cx: x, cy: y, r: S.phone ? 4.5 : 6.5, fill: 'none', stroke: kind === 2 || kind === 4 ? '#8c8984' : '#eceae5', 'stroke-width': 1.2 }, gg);
+                svgEl('circle', { cx: x, cy: y, r: S.phone ? 4.5 : 6.5, style: `fill: none; stroke: ${kind === 2 || kind === 4 ? 'var(--gray)' : 'var(--fig-ink)'}`, 'stroke-width': 1.2 }, gg);
                 const off = anchor === 'end' ? -12 : 12;
                 const dy = { 0: -12, 1: 5, 2: 5, 3: 24, 4: -12 }[kind];
                 label(gg, x + (kind === 3 || kind === 4 ? 2 : off), y + dy, txt, `t-strong ${kind === 2 || kind === 4 ? 't-alt' : ''}`, anchor);
@@ -2239,8 +2418,8 @@ const FIGS = {
                 g.notes.push({ gg: g.low, yr: 2026 });
             }
         },
-        update(g, p) {
-            const q = span(p, 0.04, 0.27), yr = 1913 + q * 114, x = g.x(yr);
+        update(g, t) {
+            const q = t < 0 ? 0 : clamp((t - 0.25) / 2.6), yr = 1913 + q * 114, x = g.x(yr);
             g.clip.setAttribute('width', Math.max(0, x - g.p.x + 4));
             g.head.setAttribute('x1', x);
             g.head.setAttribute('x2', x);
@@ -2282,22 +2461,22 @@ const FIGS = {
         draw(g, s) {
             const { small, big, Rb, rs } = g;
             svgEl('circle', { cx: big.x, cy: big.y, r: Rb + 6, fill: 'none', class: 'grid' }, s);
-            svgEl('circle', { cx: small.x, cy: small.y, r: rs + 5, fill: 'none', stroke: '#eceae5', 'stroke-width': 1 }, s);
-            svgEl('circle', { cx: small.x, cy: small.y, r: rs, fill: '#ffffff', class: 'dotfill' }, s);
+            svgEl('circle', { cx: small.x, cy: small.y, r: rs + 5, style: 'fill: none; stroke: var(--fig-ink)', 'stroke-width': 1 }, s);
+            svgEl('circle', { cx: small.x, cy: small.y, r: rs, style: 'fill: var(--fig-hi)', class: 'dotfill' }, s);
             svgEl('circle', { cx: big.x, cy: big.y, r: Rb, fill: 'rgba(140,137,132,.24)', class: 'dotfill' }, s);
             const lx = S.phone ? small.x + 24 : small.x - rs, ly = S.phone ? small.y - 4 : small.y + rs + 46;
             if (!S.phone) svgEl('line', { x1: small.x, x2: small.x, y1: small.y + rs + 8, y2: ly - 22, class: 'lead' }, s);
             const anchor = 'start';
             label(s, lx, ly, 'Top 0.1%', 't-strong', anchor);
             label(s, lx, ly + 19, 'about 5,000 households', '', anchor);
-            label(s, lx, ly + 52, '22% of income', 't-strong t-big sv', anchor, 0.43);
+            label(s, lx, ly + 52, '22% of income', 't-strong t-big sv', anchor, 0.9);
             const bx = big.x - Rb, by = big.y + Rb + 30;
             if (S.phone) {
                 label(s, big.x, big.y + Rb + 30, 'Everyone else: 99.9% of households', 't-strong t-alt', 'middle');
-                label(s, big.x, big.y + Rb + 64, '78% of income', 't-strong t-big t-alt sv', 'middle', 0.45);
+                label(s, big.x, big.y + Rb + 64, '78% of income', 't-strong t-big t-alt sv', 'middle', 1.1);
             } else {
                 label(s, bx, by, 'Everyone else: 99.9% of households', 't-strong t-alt', 'start');
-                label(s, bx, by + 34, '78% of income', 't-strong t-big t-alt sv', 'start', 0.45);
+                label(s, bx, by + 34, '78% of income', 't-strong t-big t-alt sv', 'start', 1.1);
             }
         }
     },
@@ -2316,17 +2495,16 @@ const FIGS = {
             g.bars = g.rows.map(([name, v], i) => {
                 const cy = p.y + rh * (i + 0.5), top = i >= 3;
                 label(s, p.x - 14, cy + 5, name, top ? 't-strong' : 't-strong t-alt', 'end');
-                const fill = v < 0 ? 'rgba(140,137,132,.6)' : top ? '#eceae5' : '#8c8984';
-                const rect = svgEl('rect', { x: x0, y: cy - bh / 2, width: 0, height: bh, fill }, s);
+                const fill = v < 0 ? 'var(--fig-gray-faint)' : top ? 'var(--fig-ink)' : 'var(--gray)';
+                const rect = svgEl('rect', { x: x0, y: cy - bh / 2, width: 0, height: bh, style: `fill: ${fill}` }, s);
                 const t = label(s, v < 0 ? x0 + 8 : g.x(v) + 8, cy + 5, `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`, `t-strong ${top ? '' : 't-alt'}`, 'start');
                 t.style.opacity = 0;
                 return { rect, t, v, i, w: Math.abs(g.x(v) - x0) };
             });
         },
-        update(g, p) {
-            const q = span(p, 0.64, 0.75);
+        update(g, t) {
             for (const b of g.bars) {
-                const k = smooth(span(q, b.i * 0.09, 0.4 + b.i * 0.09));
+                const k = t < 0 ? 0 : smooth(clamp((t - 0.25 - b.i * 0.13) / 0.6));
                 b.rect.setAttribute('width', b.w * k);
                 if (b.v < 0) b.rect.setAttribute('x', g.x(0) - b.w * k);
                 b.t.style.opacity = k > 0.95 ? 1 : 0;
@@ -2358,14 +2536,14 @@ const FIGS = {
             const dueTop = base - Math.ceil(264 / cols) * pitch;
             label(s, x0, base - rows * pitch - 14, '$12.58bn of U.S. profit, 2023–2025', 't-strong');
             if (S.phone) {
-                label(s, x0, base + 26, '21% rate: $2.64bn due', 't-strong sv', 'start', 0.9);
-                label(s, x0, base + 66, 'Reported: $48m', 't-strong t-big sv', 'start', 0.92);
+                label(s, x0, base + 26, '21% rate: $2.64bn due', 't-strong sv', 'start', 1.1);
+                label(s, x0, base + 66, 'Reported: $48m', 't-strong t-big sv', 'start', 1.4);
             } else {
-                svgEl('path', { d: `M${x0 + w + 10},${dueTop}h8V${base}h-8`, class: 'lead sv', 'data-at': 0.9 }, s);
-                label(s, x0 + w + 28, (dueTop + base) / 2 - 4, '21% rate:', 't-strong sv', 'start', 0.9);
-                label(s, x0 + w + 28, (dueTop + base) / 2 + 16, '$2.64bn due', 'sv', 'start', 0.9);
-                svgEl('path', { d: `M${x0 + 3 * pitch},${base + 6}v14H${x0 + w + 28}`, class: 'lead sv', 'data-at': 0.92 }, s);
-                label(s, x0 + w + 36, base + 26, 'Reported: $48m', 't-strong t-big sv', 'start', 0.92);
+                svgEl('path', { d: `M${x0 + w + 10},${dueTop}h8V${base}h-8`, class: 'lead sv', 'data-delay': 1.1 }, s);
+                label(s, x0 + w + 28, (dueTop + base) / 2 - 4, '21% rate:', 't-strong sv', 'start', 1.1);
+                label(s, x0 + w + 28, (dueTop + base) / 2 + 16, '$2.64bn due', 'sv', 'start', 1.1);
+                svgEl('path', { d: `M${x0 + 3 * pitch},${base + 6}v14H${x0 + w + 28}`, class: 'lead sv', 'data-delay': 1.4 }, s);
+                label(s, x0 + w + 36, base + 26, 'Reported: $48m', 't-strong t-big sv', 'start', 1.4);
             }
         }
     }
@@ -2373,68 +2551,94 @@ const FIGS = {
 
 // Scenes and beats
 
+// Pacing, in seconds: time to appear and to go, and the least time a beat stays once it has appeared
+const FADE_IN = 0.36, FADE_OUT = 0.24;
+// how long a beat holds once fully visible; a quote's hold includes its words appearing
+const HOLD = { text: 0.6, quote: 1.7, chart: 0.9, card: 0.6, kinetic: 0.6 };
+
+// dot formations, placed by step: [scene, step position, formation, morph length in screens, swirl]
 const KEYS = [
     ['open', 0, 'city', 0, 0],
-    ['y1936', 0.12, 'arena', 1.0, 80],
-    ['y2026', 0.26, 'theatre', 0.9, 70],
-    ['y2026', 0.98, 'city', 0.45, 40],
-    ['ask', 0.64, 'cityTop', 0.3, 14],
-    ['tofor', 0.16, 'city', 0.25, 12],
-    ['three', 0.32, 'haze', 0.9, 40],
-    ['act1', 0.4, 'warning', 0.8, 30],
-    ['flight', 0.05, 'haze', 0.5, 20],
-    ['flight', 0.31, 'mill', 0.5, 24],
-    ['flight', 0.59, 'leave', 0.5, 24],
-    ['flight', 0.86, 'haze', 0.45, 20],
-    ['business', 0.07, 'care', 0.55, 20],
-    ['business', 0.4, 'haze', 0.4, 20],
-    ['business', 0.76, 'pay', 0.5, 24],
-    ['act3', 0.35, 'haze', 0.6, 24],
-    ['fair', 0.04, 'tax', 0.45, 10],
-    ['fair', 0.42, 'conc', 0.4, 30],
-    ['fair', 0.67, 'haze', 0.4, 20],
-    ['fair', 0.89, 'tesla', 0.55, 24],
-    ['exodus', 0.08, 'city', 0.9, 30],
-    ['exodus', 0.56, 'cityLeave', 1.5, 0],
-    ['end', 0.3, 'city', 1.1, 16]
+    ['y1936', 0, 'arena', 0.85, 80],
+    ['y2026', 0, 'theatre', 0.85, 70],
+    ['y2026', 2, 'city', 0.6, 40],
+    ['ask', 1, 'cityTop', 0.45, 14],
+    ['tofor', 0, 'city', 0.35, 12],
+    ['three', 0, 'haze', 0.7, 40],
+    ['act1', 0, 'warning', 0.7, 30],
+    ['flight', 0, 'haze', 0.4, 20],
+    ['flight', 1, 'mill', 0.55, 24],
+    ['flight', 2, 'leave', 0.55, 24],
+    ['flight', 3, 'haze', 0.45, 20],
+    ['business', 0, 'care', 0.55, 20],
+    ['business', 1, 'haze', 0.45, 20],
+    ['business', 2, 'pay', 0.55, 24],
+    ['act3', 0, 'haze', 0.6, 24],
+    ['fair', 0, 'tax', 0.4, 10],
+    ['fair', 1, 'conc', 0.5, 30],
+    ['fair', 2, 'haze', 0.4, 20],
+    ['fair', 3, 'tesla', 0.55, 24],
+    ['exodus', 0, 'city', 0.8, 30],
+    ['exodus', 2, 'cityLeave', 2.4, 0],
+    ['end', 0, 'city', 0.9, 16]
 ];
+
+function splitWords(w) {
+    const parts = w.textContent.split(/(\s+)/);
+    w.textContent = '';
+    const spans = [];
+    for (const part of parts) {
+        if (/^\s+$/.test(part)) {
+            w.appendChild(document.createTextNode(part));
+        } else if (part) {
+            const sp = document.createElement('span');
+            sp.className = 'w';
+            sp.textContent = part;
+            w.appendChild(sp);
+            spans.push(sp);
+        }
+    }
+    return spans;
+}
 
 function readScenes() {
     S.scenes = $$('.scene').map((el) => ({
         el, id: el.id, frame: $('.frame', el), top: 0, h: 0, p: 0,
+        lead: Number(el.dataset.lead || 0.3), tail: Number(el.dataset.tail || 0.3),
         chapter: el.dataset.chapter, title: el.dataset.chapterTitle || '',
-        card: el.classList.contains('card-scene'),
-        ats: $$('[data-at]', el)
+        card: el.classList.contains('card-scene'), steps: [], cur: -1
     }));
     S.beats = $$('.beat').map((el) => {
-        const [a, b] = (el.dataset.in || '0 0').split(' ').map(Number);
-        const out = el.dataset.out ? el.dataset.out.split(' ').map(Number) : null;
-        const scene = S.scenes.find((s) => s.el.contains(el));
-        const words = $$('[data-words]', el).map((w) => {
-            const [wa, wb] = w.dataset.words.split(' ').map(Number);
-            const parts = w.textContent.split(/(\s+)/);
-            w.textContent = '';
-            const spans = [];
-            for (const part of parts) {
-                if (/^\s+$/.test(part)) {
-                    w.appendChild(document.createTextNode(part));
-                } else if (part) {
-                    const sp = document.createElement('span');
-                    sp.className = 'w';
-                    sp.textContent = part;
-                    w.appendChild(sp);
-                    spans.push(sp);
-                }
-            }
-            return { a: wa, b: wb, spans };
-        });
-        const counts = $$('[data-count]', el).map((c) => ({
-            el: c, to: Number(c.dataset.count), dec: Number(c.dataset.decimals || 0),
-            pre: c.dataset.prefix || '', suf: c.dataset.suffix || '',
-            span: c.dataset.span.split(' ').map(Number), last: ''
-        }));
-        return { el, a, b, out, scene, words, counts, alpha: -1, still: el.classList.contains('still') ? el : null };
+        const scene = S.scenes.find((sc) => sc.el.contains(el));
+        const kind = el.classList.contains('quote-block') ? 'quote' : el.classList.contains('card') ? 'card'
+            : el.classList.contains('kinetic') ? 'kinetic' : $('.fig', el) ? 'chart' : 'text';
+        const b = {
+            el, scene, kind,
+            step: el.dataset.step ? Number(el.dataset.step) : 0,
+            hold: el.dataset.hold ? Number(el.dataset.hold) : HOLD[kind],
+            span: el.dataset.span ? el.dataset.span.split(' ').map(Number) : null,
+            phases: el.dataset.phases ? el.dataset.phases.split(' ').map(Number) : null,
+            words: $$('[data-words]', el).flatMap(splitWords),
+            counts: $$('[data-count]', el).map((c) => ({
+                el: c, to: Number(c.dataset.count), dec: Number(c.dataset.decimals || 0),
+                pre: c.dataset.prefix || '', suf: c.dataset.suffix || '', last: ''
+            })),
+            timed: [], drift: el.matches('.lower, .title, .center-block, .card, .panel'),
+            still: el.classList.contains('still') ? el : null,
+            alpha: 0, o: -1, shown: null, full: null, y0: 0, y1: 0, dirty: true, d: ''
+        };
+        if (b.step) scene.steps.push(b);
+        return b;
     });
+    K.beat = S.beats.find((b) => b.kind === 'kinetic');
+}
+
+// a position counted in steps (1.5 = halfway through the second) as a scroll position
+function posY(sc, pos) {
+    const n = sc.steps.length;
+    if (pos >= n) return sc.contentEnd + (pos - n) * S.U;
+    const k = Math.floor(pos), b = sc.steps[k];
+    return b.y0 + (pos - k) * (b.y1 - b.y0);
 }
 
 // Layout
@@ -2452,11 +2656,30 @@ function layout() {
     S.dpr = Math.min(window.devicePixelRatio || 1, 2);
     S.phone = S.W < 1000;
     S.D = S.H / 2 / Math.tan(FOV / 2);
+    for (const sc of S.scenes) {
+        sc.pinned = sc.lead + sc.steps.reduce((t, b) => t + b.step, 0) + sc.tail;
+        sc.el.style.setProperty('--len', (sc.pinned + 1).toFixed(3));
+    }
     const scrollY = window.scrollY;
     for (const sc of S.scenes) {
         const r = sc.el.getBoundingClientRect();
         sc.top = r.top + scrollY;
         sc.h = r.height;
+    }
+    S.U = S.scenes[0].frame.clientHeight || S.H;
+    for (const sc of S.scenes) {
+        let y = sc.top + S.U * sc.lead;
+        for (const b of sc.steps) {
+            b.y0 = y;
+            y += S.U * b.step;
+            b.y1 = y;
+        }
+        sc.contentEnd = y;
+    }
+    for (const b of S.beats) {
+        if (!b.span) continue;
+        b.y0 = posY(b.scene, b.span[0]);
+        b.y1 = b.span[1] >= b.scene.steps.length ? Infinity : posY(b.scene, b.span[1]);
     }
     const credits = $('#credits');
     S.creditsTop = credits.getBoundingClientRect().top + scrollY;
@@ -2480,19 +2703,23 @@ function layout() {
             const layer = svgEl('g', { transform: `translate(${-r.x} ${-r.y})` }, svg);
             const g = spec.geom(r);
             spec.draw(g, layer);
-            return { el, spec, g, svg: layer, scene };
+            return { el, spec, g, svg: layer, scene, beat: S.beats.find((b) => b.el.contains(el)), idle: false };
         });
-        for (const sc of S.scenes) sc.ats = $$('[data-at]', sc.el);
+        for (const b of S.beats) {
+            b.timed = $$('[data-delay]', b.el);
+            b.dirty = true;
+        }
         if (dots) buildForms();
         if (S.noDots) drawFallbackDots();
     }
     if (dots) dots.size(S.W, S.H, S.dpr);
 
-    S.keys = KEYS.map(([scene, p, id, len, turb]) => {
-        const sc = S.scenes.find((s) => s.id === scene);
-        const y = sc.top + p * Math.max(1, sc.h - S.H);
-        return { id, y, start: y - len * S.H, turb };
+    S.keys = KEYS.map(([scene, pos, id, len, turb]) => {
+        const sc = S.scenes.find((x) => x.id === scene);
+        const y = posY(sc, pos);
+        return { id, y, start: y - len * S.U, turb };
     });
+    S.tau = null;
     for (let i = 1; i < S.keys.length; i++) S.keys[i].start = Math.max(S.keys[i].start, S.keys[i - 1].y + 1);
     placeTicks();
     K.lift = (K.to.offsetHeight + K.forl.offsetHeight) / 2;
@@ -2529,7 +2756,8 @@ function drawFallbackDots() {
         const step = fg.spec.counted ? 1 : Math.max(1, Math.ceil(used / 2500));
         for (let i = 0; i < used; i += step) {
             const p = i * 4, c = f.col;
-            const rgba = `rgba(${c[p]},${c[p + 1]},${c[p + 2]},${(c[p + 3] / 255).toFixed(2)})`, ring = f.pos[p + 3] < 0;
+            const k = (v) => (S.light ? 255 - v : v);
+            const rgba = `rgba(${k(c[p])},${k(c[p + 1])},${k(c[p + 2])},${(c[p + 3] / 255).toFixed(2)})`, ring = f.pos[p + 3] < 0;
             svgEl('circle', {
                 cx: f.pos[p].toFixed(1), cy: (-f.pos[p + 1]).toFixed(1), r: (Math.abs(f.pos[p + 3]) / 2 - (ring ? 0.5 : 0)).toFixed(2),
                 fill: ring ? 'none' : rgba, stroke: ring ? rgba : 'none', 'stroke-width': 1
@@ -2556,7 +2784,7 @@ function placeTicks() {
         const title = sc.title ? `${name}: ${sc.title}` : name;
         b.setAttribute('aria-label', `Go to ${title}`);
         b.title = title;
-        b.addEventListener('click', () => window.scrollTo({ top: sc.top + (sc.card ? sc.h * 0.12 : 0), behavior: reduce ? 'auto' : 'smooth' }));
+        b.addEventListener('click', () => window.scrollTo(0, (sc.steps[0] ? sc.steps[0].y0 : sc.top) + S.U * 0.05));
         track.appendChild(b);
     }
 }
@@ -2587,61 +2815,165 @@ function loadStills() {
 
 let last = performance.now(), running = true;
 
-function formAt(y) {
+// where the formations should be for a scroll position: a whole number while one holds, a fraction between two
+function tauAt(y) {
     const K = S.keys;
     let i = 0;
     while (i + 1 < K.length && K[i + 1].start <= y) i++;
     const k = K[i];
-    if (i === 0 || y >= k.y) return { a: k.id, b: k.id, mix: 1, turb: 0 };
-    return { a: K[i - 1].id, b: k.id, mix: span(y, k.start, k.y), turb: k.turb };
+    if (i === 0 || y >= k.y) return i;
+    return i - 1 + span(y, k.start, k.y);
 }
 
-function update() {
-    const H = S.H, y = S.sy;
+// a beat's fade, measured in seconds; shown is the moment it began to appear
+function fade(b, target, dt, now, pace = 1) {
+    if (reduce) {
+        set(b, target, now);
+        return;
+    }
+    const dur = (target > b.alpha ? FADE_IN : FADE_OUT) * pace;
+    b.alpha = target > b.alpha ? Math.min(target, b.alpha + dt / dur) : Math.max(target, b.alpha - dt / dur);
+    if (b.alpha > 0 && b.shown === null) {
+        b.shown = now;
+        b.rush = pace < 1;
+    }
+    if (b.alpha >= 1 && b.full === null) b.full = now;
+    if (b.alpha < 1) b.full = null;
+    if (b.alpha === 0) b.shown = null;
+}
 
-    for (const sc of S.scenes) sc.p = clamp((y - sc.top) / Math.max(1, sc.h - H));
+function set(b, v, now) {
+    if (v > 0 && b.shown === null) b.shown = now - 60000;
+    b.alpha = v;
+    b.full = v >= 1 ? now - 60000 : null;
+    if (v === 0) b.shown = null;
+}
 
-    let still = 0;
-    for (const bt of S.beats) {
-        const p = bt.scene.p;
-        let a = span(p, bt.a, bt.b);
-        if (bt.out && bt.out[0] < 1) a *= 1 - span(p, bt.out[0], bt.out[1]);
-        const near = y > bt.scene.top - H * 1.2 && y < bt.scene.top + bt.scene.h + H * 0.2;
-        if (!near) a = 0;
-        if (Math.abs(a - bt.alpha) > 0.002) {
-            bt.el.style.opacity = a.toFixed(3);
-            bt.el.style.pointerEvents = a > 0.5 ? '' : 'none';
-            bt.alpha = a;
+// the steps of a scene show one at a time. Once fully visible, a beat holds a while before the next replaces it;
+// if the reader is ahead, or the scene would leave the screen first, the holds shorten, quotes last
+function steps(sc, y, now, dt) {
+    const n = sc.steps.length;
+    if (!n) return;
+    const near = y > sc.top - S.H * 1.3 && y < sc.top + sc.h + S.H * 0.3;
+    let want = -1;
+    if (near) for (let i = 0; i < n; i++) if (y >= sc.steps[i].y0) want = i;
+    if (!near || S.snap || (sc.cur >= 0 && want - sc.cur >= 4)) {
+        sc.steps.forEach((b, i) => {
+            set(b, i === want ? 1 : 0, now);
+            b.leaving = false;
+        });
+        sc.cur = want;
+        return;
+    }
+    if (sc.cur < 0 && want >= 0) sc.cur = want <= 2 ? 0 : want - 1;
+    if (sc.cur < 0) return;
+    const b = sc.steps[sc.cur], back = want < sc.cur, behind = want - sc.cur;
+    let scale = behind >= 3 ? 0.25 : behind === 2 ? 0.45 : 1;
+    if (!back && S.vel > 60) {
+        const left = (sc.top + sc.h - S.H * 0.45 - y) / S.vel;
+        let quotes = 0, others = 0;
+        for (let i = sc.cur; i < n; i++) {
+            const st = sc.steps[i], held = i === sc.cur && st.full !== null ? (now - st.full) / 1000 : 0;
+            const need = Math.max(0, st.hold - held) + (i === sc.cur && st.alpha >= 1 ? 0 : FADE_IN) + FADE_OUT;
+            if (st.kind === 'quote') quotes += need;
+            else others += need;
         }
-        if (a <= 0) continue;
-        for (const w of bt.words) {
-            const q = span(p, w.a, w.b), n = w.spans.length;
-            w.spans.forEach((sp, i) => {
-                sp.style.opacity = (0.16 + 0.84 * clamp(q * n - i)).toFixed(3);
-            });
-        }
-        for (const c of bt.counts) {
-            const k = 1 - Math.pow(1 - span(p, c.span[0], c.span[1]), 3);
-            const str = `${c.pre}${(c.to * k).toFixed(c.dec)}${c.suf}`;
-            if (str !== c.last) c.el.textContent = c.last = str;
-        }
-        if (bt.still) {
-            bt.still.style.setProperty('--kb', (1.03 + 0.1 * p).toFixed(4));
-            if (bt.still.classList.contains('ready')) still = Math.max(still, a);
+        if (left < quotes + others) {
+            const so = clamp((left - quotes) / Math.max(0.01, others), 0.25, 1);
+            const sq = clamp((left - others * so) / Math.max(0.01, quotes), 0.25, 1);
+            scale = Math.min(scale, b.kind === 'quote' ? sq : so);
         }
     }
+    const pace = back ? 0.6 : Math.max(0.35, scale);
+    if (want === sc.cur) {
+        b.leaving = false;
+        fade(b, 1, dt, now, pace);
+        return;
+    }
+    const held = b.full !== null ? (now - b.full) / 1000 : 0;
+    if (!back && !b.leaving && b.alpha > 0 && (b.alpha < 1 || held < Math.max(0.12, b.hold * scale))) {
+        fade(b, 1, dt, now, pace);
+        return;
+    }
+    b.leaving = true;
+    fade(b, 0, dt, now, pace);
+    if (b.alpha === 0) {
+        b.leaving = false;
+        sc.cur = back ? want : sc.cur + 1;
+        if (sc.cur >= 0) fade(sc.steps[sc.cur], 1, dt, now, pace);
+    }
+}
 
-    for (const sc of S.scenes) {
-        if (y < sc.top - H || y > sc.top + sc.h) continue;
-        for (const e of sc.ats) e.classList.toggle('on', sc.p >= Number(e.dataset.at));
+function render(b, y, now) {
+    const o = b.alpha <= 0 ? 0 : b.alpha >= 1 ? 1 : smooth(b.alpha);
+    if (Math.abs(o - b.o) > 0.002 || (o === 0 && b.o !== 0)) {
+        b.el.style.opacity = o.toFixed(3);
+        b.el.style.pointerEvents = o > 0.5 ? '' : 'none';
+        b.o = o;
+    }
+    if (o <= 0) {
+        if (b.dirty) {
+            b.words.forEach((w) => (w.style.opacity = '0.12'));
+            b.counts.forEach((c) => (c.el.textContent = c.last = `${c.pre}${(0).toFixed(c.dec)}${c.suf}`));
+            b.timed.forEach((e) => e.classList.remove('on'));
+            b.dirty = false;
+        }
+        return;
+    }
+    b.dirty = true;
+    const t = b.shown === null ? 0 : (now - b.shown) / 1000;
+    if (b.drift && !reduce) {
+        const u = clamp((y - b.y0) / Math.max(1, b.y1 - b.y0));
+        const d = `${((0.5 - u) * (S.phone ? 10 : 14)).toFixed(1)}px`;
+        if (d !== b.d) {
+            b.el.style.setProperty('--drift', d);
+            b.d = d;
+        }
+    }
+    if (b.words.length) {
+        const gap = b.rush ? 0 : clamp(0.8 / b.words.length, 0.05, 0.1);
+        b.words.forEach((w, i) => {
+            const v = (0.12 + 0.88 * smooth(clamp((t - 0.15 - i * gap) / 0.35))).toFixed(3);
+            if (w.style.opacity !== v) w.style.opacity = v;
+        });
+    }
+    for (const c of b.counts) {
+        const k = 1 - Math.pow(1 - clamp((t - 0.15) / 1.1), 3);
+        const str = `${c.pre}${(c.to * k).toFixed(c.dec)}${c.suf}`;
+        if (str !== c.last) c.el.textContent = c.last = str;
+    }
+    for (const e of b.timed) e.classList.toggle('on', t >= Number(e.dataset.delay));
+    if (b.still) b.still.style.setProperty('--kb', (1.03 + 0.1 * b.scene.p).toFixed(4));
+}
+
+function update(now, dt) {
+    const H = S.H, y = S.sy;
+
+    const ry = window.scrollY;
+    for (const sc of S.scenes) sc.p = clamp((y - sc.top) / Math.max(1, sc.h - H));
+    for (const sc of S.scenes) steps(sc, ry, now, dt);
+    let still = 0;
+    for (const b of S.beats) {
+        if (b.span) {
+            const near = y > b.scene.top - H * 1.3 && y < b.scene.top + b.scene.h + H * 0.3;
+            const target = near && ry >= b.y0 && ry < b.y1 ? 1 : 0;
+            if (S.snap) set(b, target, now);
+            else fade(b, target, dt, now);
+        }
+        render(b, y, now);
+        if (b.still && b.still.classList.contains('ready')) still = Math.max(still, b.o);
     }
 
     S.reveal[2] = 0;
     for (const fg of S.figs) {
-        if (fg.spec.update && y > fg.scene.top - H && y < fg.scene.top + fg.scene.h) fg.spec.update(fg.g, fg.scene.p);
+        if (!fg.spec.update) continue;
+        const shown = fg.beat && fg.beat.shown !== null;
+        if (!shown && fg.idle) continue;
+        fg.spec.update(fg.g, shown ? (now - fg.beat.shown) / 1000 : -1);
+        fg.idle = !shown;
     }
 
-    kinetic();
+    kinetic(now, dt);
 
     // letterbox and 1936 tone
     let bar = 0;
@@ -2652,21 +2984,32 @@ function update() {
         bar = Math.max(bar, enter * (1 - exit));
     }
     root.style.setProperty('--bar', `${(bar * H * (S.phone ? 0.09 : 0.11)).toFixed(1)}px`);
-    const s36 = S.scenes.find((s) => s.id === 'y1936'), s26 = S.scenes.find((s) => s.id === 'y2026');
+    const s36 = S.scenes.find((x) => x.id === 'y1936'), s26 = S.scenes.find((x) => x.id === 'y2026');
     const mono = smooth(span(y, s36.top - H * 0.6, s36.top - H * 0.05)) * (1 - smooth(span(y, s26.top - H * 0.55, s26.top + H * 0.05)));
     root.style.setProperty('--mono', mono.toFixed(3));
     if (mono > 0.01 && !reduce) root.style.setProperty('--flick', (Math.random() * 0.05 * mono).toFixed(3));
 
     // progress bar
-    const cur = [...S.scenes].reverse().find((s) => y + H * 0.5 >= s.top) || S.scenes[0];
+    const cur = [...S.scenes].reverse().find((x) => y + H * 0.5 >= x.top) || S.scenes[0];
     const name = cur.title ? `${cur.chapter}  ${cur.title}` : cur.chapter;
     if (reelLabel.textContent !== name) reelLabel.textContent = name;
     track.style.setProperty('--prog', clamp(y / Math.max(1, S.creditsTop - H)).toFixed(4));
-    reel.classList.toggle('gone', y > S.creditsTop - H * 0.6 || y < H * 0.25);
+    reel.classList.toggle('top', y < H * 0.25);
+    reel.classList.toggle('done', y > S.creditsTop - H * 0.6);
 
     if (!dots) return;
 
-    const st = formAt(y);
+    // the dots follow the scroll, but never faster than about one formation a second
+    const goal = tauAt(y);
+    if (S.tau == null || S.snap || reduce || Math.abs(goal - S.tau) > 3) S.tau = goal;
+    else {
+        const lim = 1.1 * dt;
+        S.tau += clamp((goal - S.tau) * (1 - Math.exp(-dt * 5)), -lim, lim);
+        if (Math.abs(goal - S.tau) < 0.0005) S.tau = goal;
+    }
+    const ia = Math.floor(S.tau + 1e-6), fr = S.tau - ia;
+    const ka = S.keys[ia], kb = S.keys[Math.min(ia + 1, S.keys.length - 1)];
+    const st = fr < 0.0005 ? { a: ka.id, b: ka.id, mix: 1, turb: 0 } : { a: ka.id, b: kb.id, mix: fr, turb: kb.turb };
     if (S.intro < 1 && st.a === 'city' && st.b === 'city') {
         st.a = 'haze';
         st.mix = smooth(S.intro);
@@ -2682,43 +3025,92 @@ function update() {
         S.reveal[2] = (st.a === 'tax' ? 1 - st.mix : 0) + (st.b === 'tax' ? st.mix : 0);
         S.reveal[3] = 0;
     }
-    const fade = (1 - 0.82 * smooth(span(y, S.creditsTop - H * 1.1, S.creditsTop - H * 0.15))) * (1 - 0.5 * still);
+    const fadeOut = (1 - 0.82 * smooth(span(y, S.creditsTop - H * 1.1, S.creditsTop - H * 0.15))) * (1 - 0.5 * still);
     dots.draw({
         a: st.a, b: st.b, mix: st.mix, ma, mb,
         proj: M.persp(FOV, S.W / H, 1, S.D * 5),
         view: M.T(-cx, -cyy, -S.D),
         time: S.time, dpr: S.dpr, focal: S.D,
         turb: reduce ? 0 : st.turb, drift: reduce ? 0 : 0.55,
-        alpha: fade, pulse: S.pulse, reveal: S.reveal
+        alpha: fadeOut, pulse: S.pulse, reveal: S.reveal,
+        invert: S.light ? 1 : 0, ground: S.light ? [241 / 255, 240 / 255, 236 / 255] : [23 / 255, 22 / 255, 20 / 255]
     });
 }
 
-// to / for
+// to / for: the slogan steps back, then "to" and "for" come in, and the four things the money is for build up into a
+// list. Each part waits until the one before is fully visible and has held a moment; nothing is taken away again
 const K = {
     tax: $('.k-tax'), to: $('.k-to'), forl: $('.k-for'),
-    toObj: $$('.k-to .k-obj span'), forObj: $$('.k-for .k-obj span')
+    toObj: $$('.k-to .k-obj span'), forObj: $$('.k-for .k-obj span'),
+    ph: 0, full: -1, pace: 1, s: 0, vto: 0, vtoObj: 0, vfor: 0, obj: [0, 0, 0, 0], pulseAt: -1, live: false
 };
+const PHASE_HOLD = [0.7, 0.6, 0.5, 0.45, 0.45, 0.45];
 
-function kinetic() {
-    const sc = S.scenes.find((s) => s.id === 'tofor');
+function phaseIn(ph) {
+    if (ph === 0) return K.s < 0.02;
+    if (ph === 1) return K.s > 0.98 && K.vto > 0.98 && K.vtoObj > 0.98;
+    return K.vfor > 0.98 && K.obj[ph - 2] > 0.98;
+}
+
+function kinetic(now, dt) {
     S.pulse[2] = 0;
-    if (!sc || S.sy < sc.top - S.H || S.sy > sc.top + sc.h) return;
-    const p = sc.p, s = smooth(span(p, 0.08, 0.22));
-    const lift = K.lift || 0;
-    K.tax.style.transform = `translateY(${((1 - s) * lift - s * (K.gap || 0)).toFixed(1)}px) scale(${(1 - 0.5 * s).toFixed(3)})`;
-    K.tax.style.opacity = (1 - 0.62 * s).toFixed(3);
-    K.to.style.opacity = smooth(span(p, 0.22, 0.3)).toFixed(3);
-    K.forl.style.opacity = smooth(span(p, 0.32, 0.4)).toFixed(3);
-    K.toObj[0].style.opacity = smooth(span(p, 0.25, 0.33)).toFixed(3);
-    const w = [0.38, 0.52, 0.65, 0.78, 0.92];
-    K.forObj.forEach((el, i) => {
-        const a = smooth(span(p, w[i], w[i] + 0.03)) * (i < 3 ? 1 - smooth(span(p, w[i + 1] - 0.035, w[i + 1] - 0.005)) : 1);
-        el.style.opacity = a.toFixed(3);
-        el.style.transform = `translateY(${((1 - a) * 0.12).toFixed(3)}em)`;
-    });
-    for (let i = 0; i < 4; i++) {
-        const q = span(p, w[i], w[i] + 0.12);
-        if (q > 0 && q < 1) {
+    const b = K.beat;
+    if (!b) return;
+    if (b.alpha <= 0) {
+        if (K.live) {
+            Object.assign(K, { ph: 0, full: -1, pace: 1, s: 0, vto: 0, vtoObj: 0, vfor: 0, obj: [0, 0, 0, 0], pulseAt: -1, live: false });
+            paintKinetic();
+        }
+        return;
+    }
+    K.live = true;
+    const y = window.scrollY, last = b.phases.length - 1;
+    let goal = 0, acc = b.y0;
+    for (let i = 0; i < last; i++) {
+        acc += b.phases[i] * S.U;
+        if (y >= acc) goal = i + 1;
+    }
+    if (phaseIn(K.ph)) {
+        if (K.full < 0) K.full = now;
+    } else {
+        K.full = -1;
+    }
+    if (S.snap || reduce) {
+        K.ph = goal;
+        K.pace = 1;
+    } else if (goal < K.ph) {
+        K.ph = goal;
+        K.full = -1;
+        K.pace = 0.6;
+    } else if (goal > K.ph && K.full >= 0) {
+        let scale = goal - K.ph >= 3 ? 0.25 : goal - K.ph === 2 ? 0.45 : 1;
+        if (S.vel > 60) {
+            const sc = b.scene, left = (sc.top + sc.h - S.H * 0.45 - y) / S.vel;
+            let need = 0;
+            for (let p = K.ph; p < last; p++) need += PHASE_HOLD[p] + 0.4;
+            if (left < need) scale = Math.min(scale, clamp(left / need, 0.15, 1));
+        }
+        if ((now - K.full) / 1000 >= Math.max(0.1, PHASE_HOLD[K.ph] * scale)) {
+            K.ph += 1;
+            K.full = -1;
+            K.pace = Math.max(0.35, scale);
+            if (K.ph >= 2) K.pulseAt = now;
+        }
+    }
+    const step = (v, target, rateIn, rateOut) => {
+        if (reduce || S.snap) return target;
+        return target > v ? Math.min(target, v + dt * rateIn) : Math.max(target, v - dt * rateOut);
+    };
+    const inRate = 1 / (0.38 * K.pace), outRate = 1 / 0.22;
+    K.s = step(K.s, K.ph >= 1 ? 1 : 0, 1 / (0.55 * K.pace), outRate);
+    K.vto = step(K.vto, K.ph >= 1 && K.s > 0.5 ? 1 : 0, inRate, outRate);
+    K.vtoObj = step(K.vtoObj, K.ph >= 1 && K.vto > 0.6 ? 1 : 0, inRate, outRate);
+    K.vfor = step(K.vfor, K.ph >= 2 ? 1 : 0, inRate, outRate);
+    K.obj = K.obj.map((v, i) => step(v, K.ph >= 2 + i && (i > 0 || K.vfor > 0.6) ? 1 : 0, inRate, outRate));
+    paintKinetic();
+    if (K.pulseAt >= 0) {
+        const q = (now - K.pulseAt) / 1300;
+        if (q >= 0 && q < 1) {
             S.pulse[0] = S.W * (S.phone ? 0.5 : 0.6) + (q - 0.5) * S.W * 1.4;
             S.pulse[1] = S.W * 0.08;
             S.pulse[2] = Math.sin(q * Math.PI) * 0.9;
@@ -2726,9 +3118,23 @@ function kinetic() {
     }
 }
 
+function paintKinetic() {
+    const s = smooth(clamp(K.s));
+    K.tax.style.transform = `translateY(${((1 - s) * (K.lift || 0) - s * (K.gap || 0)).toFixed(1)}px) scale(${(1 - 0.5 * s).toFixed(3)})`;
+    K.tax.style.opacity = (1 - 0.62 * s).toFixed(3);
+    K.to.style.opacity = smooth(clamp(K.vto)).toFixed(3);
+    K.toObj[0].style.opacity = smooth(clamp(K.vtoObj)).toFixed(3);
+    K.forl.style.opacity = smooth(clamp(K.vfor)).toFixed(3);
+    K.forObj.forEach((el, i) => {
+        const a = smooth(K.obj[i]);
+        el.style.opacity = a.toFixed(3);
+        el.style.transform = `translateY(${((1 - a) * 0.12).toFixed(3)}em)`;
+    });
+}
+
 function frame(now) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     S.time = now / 1000;
     if (S.intro < 1) {
@@ -2737,16 +3143,56 @@ function frame(now) {
         root.style.setProperty('--intro', S.intro.toFixed(3));
     }
     const target = window.scrollY;
-    const jump = Math.abs(target - S.sy) > S.H * 4;
-    S.sy = reduce || jump ? target : S.sy + (target - S.sy) * (1 - Math.exp(-dt * 8.5));
+    S.snap = S.first || Math.abs(target - S.sy) > S.H * 4;
+    S.first = false;
+    const was = S.sy;
+    S.sy = reduce || S.snap ? target : S.sy + (target - S.sy) * (1 - Math.exp(-dt * 8.5));
     if (Math.abs(target - S.sy) < 0.1) S.sy = target;
-    update();
+    if (!S.snap && dt > 0) S.vel += ((S.sy - was) / dt - S.vel) * (1 - Math.exp(-dt * 4));
+    update(now, dt);
     requestAnimationFrame(frame);
+}
+
+// Light or dark: the device's setting until the reader picks one; the choice holds across the site
+
+const darkPref = window.matchMedia('(prefers-color-scheme: dark)');
+const themeNow = () => root.dataset.theme || (darkPref.matches ? 'dark' : 'light');
+
+function applyTheme() {
+    S.light = themeNow() === 'light';
+    const next = S.light ? 'dark' : 'light';
+    for (const b of $$('.theme-toggle')) {
+        b.setAttribute('aria-label', `Switch to ${next} mode`);
+        b.title = `Switch to ${next} mode`;
+    }
+    for (const m of $$('meta[name="theme-color"]')) {
+        const dark = root.dataset.theme ? !S.light : m.media.includes('dark');
+        m.content = dark ? '#171614' : '#f1f0ec';
+    }
+    if (S.noDots && S.built) {
+        S.built = '';
+        layout();
+    }
+}
+
+function switchTheme() {
+    const next = themeNow() === 'dark' ? 'light' : 'dark';
+    const device = darkPref.matches ? 'dark' : 'light';
+    try {
+        if (next === device) localStorage.removeItem('theme');
+        else localStorage.setItem('theme', next);
+    } catch (e) {}
+    if (next === device) delete root.dataset.theme;
+    else root.dataset.theme = next;
+    applyTheme();
 }
 
 // Start
 
 function start() {
+    applyTheme();
+    for (const b of $$('.theme-toggle')) b.addEventListener('click', switchTheme);
+    darkPref.addEventListener('change', applyTheme);
     readScenes();
     const canvas = $('#gl');
     try {
@@ -2796,10 +3242,8 @@ function start() {
     $('#story').addEventListener('focusin', (e) => {
         const bt = S.beats.find((b) => b.el.contains(e.target));
         if (!bt || bt.alpha > 0.9) return;
-        const sc = bt.scene, end = bt.out && bt.out[0] < 1 ? bt.out[0] : 1;
-        const p = Math.min(bt.b + 0.02, (bt.b + end) / 2);
-        window.scrollTo(0, sc.top + p * Math.max(1, sc.h - S.H));
-        S.sy = window.scrollY;
+        window.scrollTo(0, bt.y0 + S.U * 0.1);
+        S.first = true;
     });
     root.classList.add('is-ready');
     requestAnimationFrame(frame);

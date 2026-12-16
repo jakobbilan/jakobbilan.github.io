@@ -24,7 +24,9 @@
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -156,7 +158,14 @@
       ]
     }
     </script>
+    <script>
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css">
+    <script src="js/theme.js" defer></script>
 </head>
 
 <body>
@@ -170,6 +179,7 @@
             <a href="projects.html" aria-current="page">Projects</a>
             <a href="contact.html">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
     </header>
 
     <!-- class="research": same headings and entry layout as the research page -->
@@ -207,30 +217,12 @@
                                 <a href="pub-vat-cut.html">The VAT cut diners never saw</a>
                                 <span>Data story from 213,000 pub menu prices (coding challenge 8)</span>
                             </li>
-                        </ul>
-                        <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data</a>
-                    </dd>
-                </dl>
-            </article>
-
-            <!-- Visualisation of Mamdani's tax speech, standalone page -->
-            <article class="paper">
-                <h3>The Broadest Shoulders</h3>
-                <dl class="fields">
-                    <dt>Type</dt>
-                    <dd>Data visualisation</dd>
-                    <dt>Period</dt>
-                    <dd>December 2026</dd>
-                    <dt>Description</dt>
-                    <dd>Zohran Mamdani’s case for taxing New York’s richest residents, as a scrolling visualisation checked against tax returns, migration data and a century of top tax rates.</dd>
-                    <dt>Link</dt>
-                    <dd>
-                        <ul class="works">
                             <li>
                                 <a href="broadest-shoulders.html">The Broadest Shoulders</a>
-                                <span>Dot maps and charts drawn in WebGL and SVG</span>
+                                <span>Scrolling visualisation of Mamdani’s case for taxing New York’s richest</span>
                             </li>
                         </ul>
+                        <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data</a>
                     </dd>
                 </dl>
             </article>

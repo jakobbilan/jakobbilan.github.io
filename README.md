@@ -17,9 +17,10 @@ GitHub Actions workflow runs every day at 04:00 London time; a run that finds no
 | `project/data/` | Tables the charts read; written by the pipeline, not edited by hand |
 | `project/geo/` | Hexagon map of English councils, GeoJSON |
 | `project/css/`, `project/js/` | Page style; script that loads the charts and wires their controls |
-| `project/vendor/`, `project/fonts/` | Pinned Vega 5.33.1, Vega-Lite 5.23.0, vega-embed 6.29.0, and the Charis SIL and Fira Sans typefaces, with licences |
+| `project/vendor/`, `project/fonts/` | Pinned Vega 5.33.1, Vega-Lite 5.23.0, vega-embed 6.29.0, and the Charis SIL, Fira Sans and Libre Franklin typefaces, with licences |
 | `pipeline/` | Python: finds and downloads the sources, builds `project/data`, checks the result |
 | `.github/workflows/update-data.yml` | Scheduled rebuild; can also be started by hand from the Actions tab |
+| `style.css`, `js/theme.js` | Style of the regular pages; the light/dark switch, which follows the device's setting until a reader picks one and remembers the choice across the site |
 | `tests/test_pages.py`, `.github/workflows/check-pages.yml` | After every change, each page is opened in a headless browser at laptop and phone size; any error, missing chart or sideways scrolling fails the check |
 
 ### Rebuild locally
@@ -58,4 +59,4 @@ saved in `project/data/summary.json`.
 
 Data: Open Government Licence v3.0 (HM Land Registry, Valuation Office, MHCLG, DESNZ, ONS);
 postcode data also carries Ordnance Survey and Royal Mail rights. Hexagon layout: Open
-Innovations, MIT. Vega, Vega-Lite, vega-embed: BSD-3-Clause. Charis SIL, Fira Sans: SIL Open Font Licence 1.1.
+Innovations, MIT. Vega, Vega-Lite, vega-embed: BSD-3-Clause. Charis SIL, Fira Sans, Libre Franklin: SIL Open Font Licence 1.1.
