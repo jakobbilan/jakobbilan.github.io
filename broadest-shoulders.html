@@ -80,8 +80,9 @@
     --ground-deep: #e8e6e0;
     --ink: #171614;
     --ink-2: rgba(23, 22, 20, 0.74);
-    --ink-3: rgba(23, 22, 20, 0.55);
+    --ink-3: rgba(23, 22, 20, 0.64);
     --gray: #8c8984;
+    --gray-text: #6b6863;
     --rule: rgba(23, 22, 20, 0.16);
     --silver: #4a4e54;
     --fig-ink: #171614;
@@ -111,8 +112,9 @@
         --ground-deep: #0d0c0b;
         --ink: #eceae5;
         --ink-2: rgba(236, 234, 229, 0.72);
-        --ink-3: rgba(236, 234, 229, 0.5);
+        --ink-3: rgba(236, 234, 229, 0.56);
         --gray: #8c8984;
+        --gray-text: #8c8984;
         --rule: rgba(236, 234, 229, 0.15);
         --silver: #d3d6da;
         --fig-ink: #eceae5;
@@ -134,8 +136,9 @@
     --ground-deep: #0d0c0b;
     --ink: #eceae5;
     --ink-2: rgba(236, 234, 229, 0.72);
-    --ink-3: rgba(236, 234, 229, 0.5);
+    --ink-3: rgba(236, 234, 229, 0.56);
     --gray: #8c8984;
+    --gray-text: #8c8984;
     --rule: rgba(236, 234, 229, 0.15);
     --silver: #d3d6da;
     --fig-ink: #eceae5;
@@ -216,13 +219,16 @@ button:focus-visible {
 
 /* Layers */
 
+/* the canvas has the frames' height (the small viewport), so a phone's toolbar sliding in and out resizes nothing */
 #gl {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
     z-index: 0;
     display: block;
     width: 100%;
-    height: 100%;
+    height: 100vh;
+    height: 100svh;
     pointer-events: none;
 }
 
@@ -279,6 +285,9 @@ button:focus-visible {
 /* Light or dark: a small switch in the header and in the progress bar */
 
 .theme-toggle {
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
     display: inline-grid;
     place-items: center;
     align-self: center;
@@ -290,6 +299,8 @@ button:focus-visible {
     border-radius: 50%;
     background: none;
     color: var(--ink-2);
+    font: inherit;
+    line-height: 0;
     cursor: pointer;
 }
 
@@ -812,6 +823,10 @@ h1 {
 }
 
 .fig text {
+    paint-order: stroke fill;
+    stroke: var(--ground);
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
     fill: var(--ink-2);
     font-family: var(--sans);
     font-weight: 450;
@@ -830,7 +845,7 @@ h1 {
 }
 
 .fig .t-alt {
-    fill: var(--gray);
+    fill: var(--gray-text);
 }
 
 .fig .grid {
@@ -1362,7 +1377,7 @@ html:not(.js) .reel {
                 <div class="beat title" data-step="1.1">
                     <h1>The Broadest Shoulders</h1>
                     <p class="dek">On 8 December 2026, New York’s mayor made his case for taxing the city’s richest residents. This visualisation follows his three arguments and checks each against the data.</p>
-                    <p class="byline"><a href="projects.html">Projects</a><span class="sep">|</span>Jakob Kilian Bilan<span class="sep">|</span><time datetime="2026-12-15">15 December 2026</time></p>
+                    <p class="byline"><a href="projects.html">Projects</a><span class="sep" aria-hidden="true">|</span>Jakob Kilian Bilan<span class="sep" aria-hidden="true">|</span><time datetime="2026-12-15">15 December 2026</time></p>
                 </div>
                 <p class="beat cue" data-span="0 0.3">Scroll to begin</p>
                 <p class="beat legend map-legend" data-span="0 1"><span data-dots-per>Each dot is about 400 New Yorkers</span>, placed by borough population.</p>
@@ -1769,6 +1784,7 @@ const S = {
     sy: 0, docH: 0, time: 0,
     scenes: [], beats: [], keys: [], forms: {}, figs: [],
     pulse: [0, 1, 0, 0], reveal: [0, 1, 0, 0], intro: 0, introStart: 0, first: true, snap: true, tau: null, U: 0, vel: 0, light: false,
+    mask: new Float32Array(48), maskA: new Float32Array(12), range: document.createRange(),
     px: 0, py: 0, tpx: 0, tpy: 0,
     noDots: false, built: ''
 };
@@ -1821,6 +1837,10 @@ attribute vec4 aR;
 uniform mat4 uProj, uView, uMA, uMB;
 uniform float uMix, uTime, uDpr, uFocal, uStag, uTurb, uDrift, uAlpha;
 uniform vec4 uPulse, uReveal;
+uniform vec4 uMask[12];
+uniform float uMaskA[12];
+uniform float uMaskN, uSoft;
+uniform vec2 uRes;
 varying vec4 vC;
 varying float vRing;
 void main() {
@@ -1845,7 +1865,17 @@ void main() {
     c.a = min(1.0, c.a * (1.0 + pl * 1.4));
     float rv = smoothstep(uReveal.x + uReveal.y, uReveal.x - uReveal.y, p.x);
     c.a *= mix(1.0, mix(uReveal.w, 1.0, rv), uReveal.z);
-    vC = vec4(c.rgb, c.a * uAlpha);
+    float keep = 1.0;
+    if (uMaskN > 0.5) {
+        vec2 sp = (gl_Position.xy / gl_Position.w * 0.5 + 0.5) * uRes;
+        for (int i = 0; i < 12; i++) {
+            if (float(i) >= uMaskN) break;
+            vec4 r = uMask[i];
+            vec2 e = abs(sp - (r.xy + r.zw) * 0.5) - (r.zw - r.xy) * 0.5;
+            keep *= 1.0 - uMaskA[i] * (1.0 - smoothstep(0.0, uSoft, length(max(e, 0.0))));
+        }
+    }
+    vC = vec4(c.rgb, c.a * uAlpha * keep);
 }`;
 
 const FS = `
@@ -1880,7 +1910,7 @@ function makeDots(canvas) {
     gl.useProgram(prog);
     const A = {}, U = {};
     for (const n of ['aA', 'aB', 'aCA', 'aCB', 'aR']) A[n] = gl.getAttribLocation(prog, n);
-    for (const n of ['uProj', 'uView', 'uMA', 'uMB', 'uMix', 'uTime', 'uDpr', 'uFocal', 'uStag', 'uTurb', 'uDrift', 'uAlpha', 'uPulse', 'uReveal', 'uInvert']) {
+    for (const n of ['uProj', 'uView', 'uMA', 'uMB', 'uMix', 'uTime', 'uDpr', 'uFocal', 'uStag', 'uTurb', 'uDrift', 'uAlpha', 'uPulse', 'uReveal', 'uInvert', 'uMask', 'uMaskA', 'uMaskN', 'uSoft', 'uRes']) {
         U[n] = gl.getUniformLocation(prog, n);
     }
     const rand = gl.createBuffer();
@@ -1938,6 +1968,11 @@ function makeDots(canvas) {
             gl.uniform4fv(U.uPulse, st.pulse);
             gl.uniform4fv(U.uReveal, st.reveal);
             gl.uniform1f(U.uInvert, st.invert);
+            gl.uniform4fv(U.uMask, st.mask);
+            gl.uniform1fv(U.uMaskA, st.maskA);
+            gl.uniform1f(U.uSoft, st.soft);
+            gl.uniform1f(U.uMaskN, st.maskN);
+            gl.uniform2f(U.uRes, canvas.width, canvas.height);
             gl.drawArrays(gl.POINTS, 0, count);
         }
     };
@@ -2624,6 +2659,8 @@ function readScenes() {
                 pre: c.dataset.prefix || '', suf: c.dataset.suffix || '', last: ''
             })),
             timed: [], drift: el.matches('.lower, .title, .center-block, .card, .panel'),
+            text: el.matches('.still') ? [] : el.matches('.panel') ? $$('.copy > *', el)
+                : el.matches('.legend, .cue, .k-note') ? [el] : el.matches('.kinetic') ? $$('p', el) : [...el.children],
             still: el.classList.contains('still') ? el : null,
             alpha: 0, o: -1, shown: null, full: null, y0: 0, y1: 0, dirty: true, d: ''
         };
@@ -2652,7 +2689,8 @@ function rectIn(frame, el) {
 
 function layout() {
     S.W = window.innerWidth;
-    S.H = window.innerHeight;
+    // the frames' height, not the window's: on phones the window grows and shrinks with the toolbar while scrolling
+    S.H = (S.scenes[0] && S.scenes[0].frame.clientHeight) || window.innerHeight;
     S.dpr = Math.min(window.devicePixelRatio || 1, 2);
     S.phone = S.W < 1000;
     S.D = S.H / 2 / Math.tan(FOV / 2);
@@ -3026,6 +3064,21 @@ function update(now, dt) {
         S.reveal[3] = 0;
     }
     const fadeOut = (1 - 0.82 * smooth(span(y, S.creditsTop - H * 1.1, S.creditsTop - H * 0.15))) * (1 - 0.5 * still);
+    // the dots thin out behind text on screen, so words always have clear ground
+    S.mask.fill(0);
+    S.maskA.fill(0);
+    let mi = 0;
+    const pad = S.phone ? 8 : 12;
+    for (const b of S.beats) {
+        if (b.o <= 0.02 || mi >= 12) continue;
+        for (const el of b.text) {
+            if (mi >= 12) break;
+            const r = textBox(el);
+            if (!r || r.bottom < 0 || r.top > H) continue;
+            S.mask.set([(r.left - pad) * S.dpr, (H - r.bottom - pad) * S.dpr, (r.right + pad) * S.dpr, (H - r.top + pad) * S.dpr], mi * 4);
+            S.maskA[mi++] = 0.97 * b.o;
+        }
+    }
     dots.draw({
         a: st.a, b: st.b, mix: st.mix, ma, mb,
         proj: M.persp(FOV, S.W / H, 1, S.D * 5),
@@ -3033,7 +3086,8 @@ function update(now, dt) {
         time: S.time, dpr: S.dpr, focal: S.D,
         turb: reduce ? 0 : st.turb, drift: reduce ? 0 : 0.55,
         alpha: fadeOut, pulse: S.pulse, reveal: S.reveal,
-        invert: S.light ? 1 : 0, ground: S.light ? [241 / 255, 240 / 255, 236 / 255] : [23 / 255, 22 / 255, 20 / 255]
+        invert: S.light ? 1 : 0, ground: S.light ? [241 / 255, 240 / 255, 236 / 255] : [23 / 255, 22 / 255, 20 / 255],
+        mask: S.mask, maskA: S.maskA, maskN: mi, soft: 18 * S.dpr
     });
 }
 
@@ -3103,7 +3157,7 @@ function kinetic(now, dt) {
     };
     const inRate = 1 / (0.38 * K.pace), outRate = 1 / 0.22;
     K.s = step(K.s, K.ph >= 1 ? 1 : 0, 1 / (0.55 * K.pace), outRate);
-    K.vto = step(K.vto, K.ph >= 1 && K.s > 0.5 ? 1 : 0, inRate, outRate);
+    K.vto = step(K.vto, K.ph >= 1 && K.s > 0.94 ? 1 : 0, inRate, outRate);
     K.vtoObj = step(K.vtoObj, K.ph >= 1 && K.vto > 0.6 ? 1 : 0, inRate, outRate);
     K.vfor = step(K.vfor, K.ph >= 2 ? 1 : 0, inRate, outRate);
     K.obj = K.obj.map((v, i) => step(v, K.ph >= 2 + i && (i > 0 || K.vfor > 0.6) ? 1 : 0, inRate, outRate));
@@ -3151,6 +3205,26 @@ function frame(now) {
     if (!S.snap && dt > 0) S.vel += ((S.sy - was) / dt - S.vel) * (1 - Math.exp(-dt * 4));
     update(now, dt);
     requestAnimationFrame(frame);
+}
+
+// The extent of an element's visible words: the union of its text runs. Element boxes can run the full width
+// (a grid or a block), so they are not used; words still faded out (inline opacity near 0) are skipped
+function textBox(el) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+        if (!n.textContent.trim()) continue;
+        const p = n.parentElement;
+        if (p && p.style.opacity !== '' && parseFloat(p.style.opacity) < 0.05) continue;
+        S.range.selectNodeContents(n);
+        const r = S.range.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        x0 = Math.min(x0, r.left);
+        y0 = Math.min(y0, r.top);
+        x1 = Math.max(x1, r.right);
+        y1 = Math.max(y1, r.bottom);
+    }
+    return x1 > x0 ? { left: x0, top: y0, right: x1, bottom: y1 } : null;
 }
 
 // Light or dark: the device's setting until the reader picks one; the choice holds across the site

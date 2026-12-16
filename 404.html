@@ -10,13 +10,14 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
     <script>
+        document.documentElement.classList.add('themed');
         try {
             const theme = localStorage.getItem('theme');
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
         } catch (e) {}
     </script>
-    <link rel="stylesheet" href="/style.css">
-    <script src="/js/theme.js" defer></script>
+    <link rel="stylesheet" href="/style.css?v=20261216b">
+    <script src="/js/theme.js?v=20261216b" defer></script>
 </head>
 
 <body>

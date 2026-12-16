@@ -50,8 +50,8 @@
 }
 
 /* Colours: light by default, dark when the device is set to dark mode, unless the reader picks one with the
-   switch in the header (js/theme.js). Project pages (body.project-page) set their own colours in
-   project/css/project.css and stay light */
+   switch in the header (js/theme.js). Only pages whose head script marks them (html.themed) go dark; the project
+   pages set their own colours in project/css/project.css and stay light */
 :root {
     color-scheme: light;
     --paper: #f1f0ec;
@@ -65,7 +65,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]):not(:has(body.project-page)) {
+    html.themed:not([data-theme="light"]) {
         color-scheme: dark;
         --paper: #171614;
         --ink: #eceae5;
@@ -76,7 +76,7 @@
     }
 }
 
-:root[data-theme="dark"]:not(:has(body.project-page)) {
+html.themed[data-theme="dark"] {
     color-scheme: dark;
     --paper: #171614;
     --ink: #eceae5;
@@ -125,6 +125,9 @@ body > header > :first-child {
 
 /* Light/dark switch: a half-filled circle */
 .theme-toggle {
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
     display: inline-grid;
     place-items: center;
     align-self: center;
@@ -136,6 +139,8 @@ body > header > :first-child {
     border-radius: 50%;
     background: none;
     color: var(--ink-2);
+    font: inherit;
+    line-height: 0;
     cursor: pointer;
 }
 
