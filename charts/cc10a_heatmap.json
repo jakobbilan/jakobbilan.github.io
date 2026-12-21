@@ -122,11 +122,9 @@
           "format": ".2f"
         },
         "color": {
-          "condition": {
-            "test": "datum.rate > 0.95",
-            "value": "#ffffff"
-          },
-          "value": "#16191d"
+          "value": {
+            "expr": "contrast('#16191d', scale('color', datum.rate)) >= contrast('#ffffff', scale('color', datum.rate)) ? '#16191d' : '#ffffff'"
+          }
         },
         "tooltip": [
           {

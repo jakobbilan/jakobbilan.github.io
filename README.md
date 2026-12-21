@@ -21,6 +21,7 @@ GitHub Actions workflow runs every day at 04:00 London time; a run that finds no
 | `pipeline/` | Python: finds and downloads the sources, builds `project/data`, checks the result |
 | `.github/workflows/update-data.yml` | Scheduled rebuild; can also be started by hand from the Actions tab |
 | `style.css`, `js/theme.js` | Style of the regular pages; the light/dark switch, which follows the device's setting until a reader picks one and remembers the choice across the site |
+| `js/chart-theme.js` | Dark mode for the PP434 charts: the specs stay as they are, and every colour in a spec and in the project theme is moved to the dark ground by one rule (lightness mirrored between paper and ink in OKLab, hue and chroma kept, never less contrast than on white up to 4.5:1) |
 | `tests/test_pages.py`, `.github/workflows/check-pages.yml` | After every change, each page is opened in a headless browser at laptop and phone size; any error, missing chart or sideways scrolling fails the check |
 
 ### Rebuild locally

@@ -288,6 +288,9 @@
           "aggregate": {
             "argmax": "year"
           }
+        },
+        "color": {
+          "value": "#687588"
         }
       }
     },

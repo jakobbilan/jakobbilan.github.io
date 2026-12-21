@@ -11,18 +11,29 @@
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
     <link rel="preload" href="project/fonts/charis-sil-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="project/fonts/charis-sil-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Same design as the project page: site styles, project styles, then the portfolio's additions -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="project/css/project.css?v=20261221">
-    <link rel="stylesheet" href="css/portfolio.css?v=20261221">
+    <script>
+        document.documentElement.classList.add('themed');
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="project/css/project.css?v=20261221b">
+    <link rel="stylesheet" href="css/portfolio.css?v=20261221b">
     <link rel="stylesheet" href="project/css/film.css">
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="project/vendor/vega-5.33.1.min.js" defer></script>
     <script src="project/vendor/vega-lite-5.23.0.min.js" defer></script>
     <script src="project/vendor/vega-embed-6.29.0.min.js" defer></script>
+    <script src="js/chart-theme.js?v=20261221b" defer></script>
+    <script src="js/theme.js?v=20261221" defer></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -36,6 +47,7 @@
             <a href="projects.html" aria-current="true">Projects</a>
             <a href="contact.html">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
     </header>
     <main class="project portfolio" id="top">
         <div class="hero">
@@ -191,14 +203,20 @@
         async function drawDashboard() {
             const base = await pickBase();
             const theme = await fetch("project/charts/theme.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+            const draws = [];
+            // light or dark: charts already drawn are drawn again in the new colours
+            document.addEventListener("themechange", () => views.forEach((view, i) => { if (view) { view.finalize(); draws[i](); } }));
             for (let i = 0; i < SERIES.length; i++) {
                 const spec = structuredClone(TEMPLATE);              // a fresh copy for each chart
                 spec.data.url = base + SERIES[i].file;
                 document.getElementById(`title-c${i + 1}`).textContent = SERIES[i].title;
                 document.getElementById(`unit-c${i + 1}`).textContent = SERIES[i].unit;
-                const draw = () => vegaEmbed(`#c${i + 1}`, spec, Object.assign({ config: theme }, OPTIONS))
+                // in dark mode the same spec and theme, with their colours moved to the dark ground (js/chart-theme.js)
+                const draw = () => vegaEmbed(`#c${i + 1}`, chartTheme.dark() ? chartTheme.spec(spec) : spec,
+                                             Object.assign({ config: chartTheme.dark() ? chartTheme.config(theme) : theme }, OPTIONS))
                     .then(result => { views[i] = result.view; years(base, SERIES[i].file); })
                     .catch(err => console.error(`chart ${i + 1}`, err));
+                draws[i] = draw;
                 // phones show one chart at a time, so each is drawn as it comes near; wide screens draw all six
                 if (narrow && "IntersectionObserver" in window) {
                     const watch = new IntersectionObserver(entries => {

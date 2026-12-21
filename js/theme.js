@@ -13,7 +13,7 @@
         }
         for (const m of document.querySelectorAll('meta[name="theme-color"]')) {
             const dark = root.dataset.theme ? root.dataset.theme === 'dark' : m.media.includes('dark');
-            m.content = dark ? '#171614' : '#f1f0ec';
+            m.content = dark ? '#171614' : '#ffffff';
         }
     }
 
@@ -27,9 +27,13 @@
         if (next === device) delete root.dataset.theme;
         else root.dataset.theme = next;
         show();
+        document.dispatchEvent(new CustomEvent('themechange'));
     }
 
     for (const b of document.querySelectorAll('.theme-toggle')) b.addEventListener('click', flip);
-    darkPref.addEventListener('change', show);
+    darkPref.addEventListener('change', () => {
+        show();
+        if (!root.dataset.theme) document.dispatchEvent(new CustomEvent('themechange'));
+    });
     show();
 })();

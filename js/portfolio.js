@@ -276,10 +276,12 @@
                     const below = spec.usermeta && spec.usermeta.compactBelow;
                     if (narrow.matches || (below && element.clientWidth < below)) spec = compact(spec);
                     spec = layoutConcat(spec, element.clientWidth);
-                    return vegaEmbed(element, spec, {
+                    // dark mode: the same spec and theme with their colours moved to the dark ground (js/chart-theme.js)
+                    const dark = !!window.chartTheme && window.chartTheme.dark();
+                    return vegaEmbed(element, dark ? window.chartTheme.spec(spec) : spec, {
                         renderer: element.dataset.renderer || "svg",
                         actions: false,
-                        config: theme,
+                        config: dark ? window.chartTheme.config(theme) : theme,
                         formatLocale: numberLocale,
                         timeFormatLocale: timeLocale,
                         tooltip: { theme: "custom" }
@@ -486,7 +488,15 @@
         });
     }
 
+    // when the reader or the device switches between light and dark, every drawn chart is drawn again
+    function redraw() {
+        const ids = Array.from(views.keys());
+        ids.forEach(function (id) { views.get(id).finalize(); views.delete(id); });
+        ids.forEach(function (id) { embed(document.getElementById(id)); });
+    }
+
     function init() {
+        document.addEventListener("themechange", redraw);
         window.addEventListener("load", function () {
             if ("requestIdleCallback" in window) window.requestIdleCallback(loadVega, { timeout: 1500 });
             else setTimeout(loadVega, 600);

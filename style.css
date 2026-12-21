@@ -54,7 +54,7 @@
    pages set their own colours in project/css/project.css and stay light */
 :root {
     color-scheme: light;
-    --paper: #f1f0ec;
+    --paper: #ffffff;
     --ink: #171614;
     --ink-2: #55534e;
     --ink-3: #75736d;

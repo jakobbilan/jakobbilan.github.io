@@ -282,7 +282,11 @@
         "color": {
           "field": "tone",
           "type": "nominal",
-          "scale": null
+          "scale": null,
+          "condition": {
+            "test": "datum.tone === '#7a828c'",
+            "value": "#6e757e"
+          }
         }
       }
     },
@@ -309,7 +313,11 @@
         "color": {
           "field": "tone",
           "type": "nominal",
-          "scale": null
+          "scale": null,
+          "condition": {
+            "test": "datum.tone === '#7a828c'",
+            "value": "#6e757e"
+          }
         }
       }
     },

@@ -57,27 +57,6 @@
 
     // Figures 4 to 6 sit on the film's night stage: the same charts, with each colour of the day palette
     // swapped for its night counterpart (strong colours brighter, quiet ones darker, halos the stage's own colour)
-    const NIGHT = {
-        "#16191d": "#e9eef6", "#5b636d": "#a9b6c9", "#5b6068": "#a9b6c9", "#9aa3ad": "#7f8ca2", "#c9cdd2": "#46546b",
-        "#e6e8eb": "#22304a", "#eef0f2": "#26344b", "#ffffff": "#0b1320", "white": "#0b1320", "black": "#e9eef6",
-        "#1f4e8c": "#6fb1ff", "#2f5a99": "#8cc4ff", "#6b8fc4": "#4f86c9", "#a9bfdf": "#2f4a70", "#bccbe0": "#3a5a86",
-        "#c4532d": "#ff9a62", "#b8431f": "#ff9a62", "#d9785a": "#c8683f", "#f0b9a5": "#6e3b33",
-        "#b7a57a": "#d6c28e", "#7f8fa6": "#9fb0c8", "#5e8c6a": "#7fbf8f"
-    };
-    function night(value) {
-        if (typeof value === "string") {
-            const swap = NIGHT[value.toLowerCase()];
-            return swap || value;
-        }
-        if (Array.isArray(value)) return value.map(night);
-        if (value && typeof value === "object") {
-            const out = {};
-            Object.keys(value).forEach(function (key) { out[key] = night(value[key]); });
-            return out;
-        }
-        return value;
-    }
-
     function fetchJSON(url) {
         return fetch(url).then(function (response) {
             if (!response.ok) throw new Error(url + " " + response.status);
@@ -239,11 +218,12 @@
                         if (Object.prototype.hasOwnProperty.call(waiting, param.name)) param.value = waiting[param.name];
                     });
                 }
-                const dark = !!element.closest(".act");
-                return vegaEmbed(element, dark ? night(spec) : spec, {
+                // dark mode: the same spec and theme with their colours moved to the dark ground (js/chart-theme.js)
+                const dark = !!window.chartTheme && window.chartTheme.dark();
+                return vegaEmbed(element, dark ? window.chartTheme.spec(spec) : spec, {
                     renderer: element.dataset.renderer || "svg",
                     actions: false,
-                    config: dark ? night(theme) : theme,
+                    config: dark ? window.chartTheme.config(theme) : theme,
                     formatLocale: numberLocale,
                     timeFormatLocale: timeLocale,
                     tooltip: { theme: "custom" }
@@ -434,6 +414,14 @@
             if (height && height !== view.height()) view.height(height).runAsync();
         });
     }
+
+    // when the reader or the device switches between light and dark, every drawn chart is drawn again
+    document.addEventListener("themechange", function () {
+        const ids = Array.from(views.keys());
+        ids.forEach(function (id) { views.get(id).finalize(); views.delete(id); });
+        Promise.all(ids.map(function (id) { return embed(document.getElementById(id)); }))
+            .then(function () { window.dispatchEvent(new Event("scroll")); });
+    });
 
     function refitOnResize() {
         let timer = 0;

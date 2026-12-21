@@ -5,13 +5,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>The Broadest Shoulders | Jakob Kilian Bilan</title>
-    <meta name="description" content="A scrolling visualisation of Zohran Mamdani’s three arguments for taxing New York’s richest residents, checked against tax returns, migration data and a century of top tax rates.">
+    <meta name="description" content="A scrolling visualisation of Zohran Mamdani’s case for taxing New York’s richest residents and his answers to three objections, checked against tax returns, migration data and a century of top tax rates.">
     <meta name="author" content="Jakob Kilian Bilan">
     <link rel="canonical" href="https://jakobbilan.github.io/broadest-shoulders.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Jakob Kilian Bilan">
     <meta property="og:title" content="The Broadest Shoulders">
-    <meta property="og:description" content="Mamdani’s three arguments for taxing New York’s richest, tested against the data.">
+    <meta property="og:description" content="Mamdani’s answers to three objections to taxing New York’s richest, checked against the data.">
     <meta property="og:url" content="https://jakobbilan.github.io/broadest-shoulders.html">
     <meta property="og:image" content="https://jakobbilan.github.io/assets/social/broadest-shoulders-card.png">
     <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
     <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
     <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#f1f0ec" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
     <script type="application/ld+json">
     {
@@ -76,8 +76,8 @@
 
 :root {
     color-scheme: light;
-    --ground: #f1f0ec;
-    --ground-deep: #e8e6e0;
+    --ground: #ffffff;
+    --ground-deep: #f6f5f3;
     --ink: #171614;
     --ink-2: rgba(23, 22, 20, 0.74);
     --ink-3: rgba(23, 22, 20, 0.64);
@@ -90,17 +90,10 @@
     --fig-head: rgba(23, 22, 20, 0.5);
     --fig-gray-faint: rgba(120, 117, 112, 0.65);
     --fig-hi: #000000;
-    --scrim: 241, 240, 236;
-    --shade: 70, 62, 50;
-    --shade-edge: 0.12;
-    --letterbox: #d8d5ce;
-    --grain-filter: invert(1);
+    --scrim: 255, 255, 255;
     --sans: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
     --serif: "Charis SIL", Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
     --pad: clamp(20px, 5vw, 76px);
-    --bar: 0px;
-    --mono: 0;
-    --flick: 0;
     --intro: 1;
 }
 
@@ -123,10 +116,6 @@
         --fig-gray-faint: rgba(140, 137, 132, 0.55);
         --fig-hi: #ffffff;
         --scrim: 16, 15, 14;
-        --shade: 0, 0, 0;
-        --shade-edge: 0.6;
-        --letterbox: #000;
-        --grain-filter: none;
     }
 }
 
@@ -147,10 +136,6 @@
     --fig-gray-faint: rgba(140, 137, 132, 0.55);
     --fig-hi: #ffffff;
     --scrim: 16, 15, 14;
-    --shade: 0, 0, 0;
-    --shade-edge: 0.6;
-    --letterbox: #000;
-    --grain-filter: none;
 }
 
 * {
@@ -230,56 +215,6 @@ button:focus-visible {
     height: 100vh;
     height: 100svh;
     pointer-events: none;
-}
-
-.vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background:
-        radial-gradient(130% 95% at 50% 42%, transparent 50%, rgba(var(--shade), var(--shade-edge)) 100%),
-        linear-gradient(180deg, rgba(var(--shade), calc(var(--shade-edge) * 0.55)), transparent 18%, transparent 80%, rgba(var(--shade), calc(var(--shade-edge) * 0.7)));
-    opacity: calc(1 + var(--mono) * 0.25 - var(--flick) * 4);
-}
-
-.bars i {
-    position: fixed;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    height: var(--bar);
-    background: var(--letterbox);
-    pointer-events: none;
-}
-
-.bars i:first-child {
-    top: 0;
-}
-
-.bars i:last-child {
-    bottom: 0;
-}
-
-.grain {
-    position: fixed;
-    inset: -120px;
-    z-index: 30;
-    pointer-events: none;
-    opacity: calc(0.055 + var(--mono) * 0.07);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 0.9s steps(6) infinite;
-    filter: var(--grain-filter);
-}
-
-@keyframes grain {
-    0% { transform: translate(0, 0); }
-    17% { transform: translate(-37px, 23px); }
-    33% { transform: translate(29px, -41px); }
-    50% { transform: translate(-13px, -17px); }
-    67% { transform: translate(43px, 31px); }
-    83% { transform: translate(-27px, 47px); }
-    100% { transform: translate(0, 0); }
 }
 
 /* Light or dark: a small switch in the header and in the progress bar */
@@ -976,7 +911,6 @@ h1 {
     position: relative;
     z-index: 3;
     padding: 34vh var(--pad) 3rem;
-    background: linear-gradient(180deg, transparent, var(--ground-deep) 22rem);
 }
 
 .credits h2 {
@@ -1339,10 +1273,6 @@ html:not(.js) .reel {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .grain {
-        animation: none;
-    }
-
     .rv,
     .fig .sv {
         transition: none;
@@ -1355,9 +1285,6 @@ html:not(.js) .reel {
 <body>
     <a class="skip" href="#credits">Skip to sources and notes</a>
     <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="vignette" aria-hidden="true"></div>
-    <div class="bars" aria-hidden="true"><i></i><i></i></div>
-    <div class="grain" aria-hidden="true"></div>
 
     <header class="site">
         <a class="name" href="index.html">Jakob Kilian Bilan</a>
@@ -1374,11 +1301,11 @@ html:not(.js) .reel {
     <main id="story">
 
         <!-- Title -->
-        <section class="scene" id="open" data-lead="0" data-tail="0.2" data-chapter="Introduction">
+        <section class="scene" id="open" data-chapter="Introduction" data-lead="0" data-tail="0.2">
             <div class="frame">
-                <div class="beat title" data-step="1.1">
+                <div class="beat title" data-step="1.4">
                     <h1>The Broadest Shoulders</h1>
-                    <p class="dek">On 8 December 2026, New York’s mayor made his case for taxing the city’s richest residents. This visualisation follows his three arguments and checks each against the data.</p>
+                    <p class="dek">On 8 December 2026, New York’s mayor made his case for taxing the city’s richest residents. This visualisation follows his answers to three objections and checks each against the data.</p>
                     <p class="byline"><a href="projects.html">Projects</a><span class="sep" aria-hidden="true">|</span>Jakob Kilian Bilan<span class="sep" aria-hidden="true">|</span><time datetime="2026-12-15">15 December 2026</time></p>
                 </div>
                 <p class="beat cue" data-span="0 0.3">Scroll to begin</p>
@@ -1387,14 +1314,14 @@ html:not(.js) .reel {
         </section>
 
         <!-- 1936 -->
-        <section class="scene" id="y1936" data-lead="0.3" data-tail="0.2" data-chapter="Introduction">
+        <section class="scene" id="y1936" data-chapter="Introduction" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat lower" data-step="1.3">
+                <div class="beat lower" data-step="1.6">
                     <p class="date">31&nbsp;October 1936</p>
                     <p class="place">Madison Square Garden, New York</p>
                 </div>
-                <p class="beat lower prose" data-step="1.5">Three days before the election, Franklin D. Roosevelt defends the New Deal before a packed arena. His opponents, he says, want a government that looks away.</p>
-                <blockquote class="beat lower quote-block" data-step="2.4">
+                <p class="beat lower prose" data-step="1.6">Three days before the election, Franklin D. Roosevelt defends the New Deal before a packed arena. His opponents, he says, want a government that looks away.</p>
+                <blockquote class="beat lower quote-block" data-step="1.4">
                     <p class="quote" data-words>“We will keep our sleeves rolled up.”</p>
                     <footer>Franklin D. Roosevelt</footer>
                 </blockquote>
@@ -1405,15 +1332,15 @@ html:not(.js) .reel {
         </section>
 
         <!-- 2026 -->
-        <section class="scene" id="y2026" data-lead="0.3" data-tail="0.2" data-chapter="Introduction">
+        <section class="scene" id="y2026" data-chapter="Introduction" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat lower" data-step="1.4">
+                <div class="beat lower" data-step="1.6">
                     <p class="date">8&nbsp;December 2026</p>
                     <p class="place">Kings Theatre, Flatbush, Brooklyn</p>
                 </div>
                 <p class="beat lower prose" data-step="1.6">Ninety years later, New York’s mayor, Zohran Mamdani, quotes the same speech at a rally in a Brooklyn movie palace. He wants higher taxes on the city’s top earners and its most profitable firms.</p>
-                <p class="beat legend seat-legend" data-span="0.4 2">The theatre seats about 3,000; each dot is one seat.</p>
-                <p class="beat lower prose" data-step="1.2">He asks Albany for four tax increases.</p>
+                <p class="beat legend seat-legend" data-span="0.5 2">The theatre seats about 3,000; each dot is one seat.</p>
+                <p class="beat lower prose" data-step="1.4">He asks Albany for four tax increases.</p>
                 <figure class="beat still" data-span="0 2" data-src="" data-tone="night" data-credit="">
                     <div class="img" role="img" aria-label="Zohran Mamdani at the Kings Theatre, Brooklyn, 8 December 2026"></div>
                 </figure>
@@ -1421,9 +1348,9 @@ html:not(.js) .reel {
         </section>
 
         <!-- The request -->
-        <section class="scene" id="ask" data-lead="0.2" data-tail="0.2" data-chapter="Introduction">
+        <section class="scene" id="ask" data-chapter="Introduction" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat lower ledger-block" data-step="1.7">
+                <div class="beat lower ledger-block" data-step="1.6">
                     <h2 class="kicker-h">Proposed increases</h2>
                     <dl class="ledger">
                         <div><dt>2%</dt><dd>more income tax for residents earning over $1&#8239;million</dd></div>
@@ -1433,9 +1360,9 @@ html:not(.js) .reel {
                     </dl>
                     <p class="src">Rate increases as set out in the speech</p>
                 </div>
-                <div class="beat lower" data-step="1.5">
+                <div class="beat lower" data-step="1.6">
                     <p class="big">Fewer than 1 in&nbsp;100</p>
-                    <p class="prose">New Yorkers would pay any of the four. The raised ring marks one dot in every hundred.</p>
+                    <p class="prose">New Yorkers would be affected, by the mayor’s count. The raised ring marks one dot in every hundred.</p>
                 </div>
                 <div class="beat lower" data-step="1.4">
                     <p class="big"><span data-count="8" data-prefix="$" data-suffix=" billion">$8 billion</span></p>
@@ -1445,21 +1372,21 @@ html:not(.js) .reel {
         </section>
 
         <!-- To and for -->
-        <section class="scene" id="tofor" data-lead="0.15" data-tail="0.2" data-chapter="Introduction">
+        <section class="scene" id="tofor" data-chapter="Introduction" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat kinetic" data-step="4.5" data-phases="0.75 0.85 0.75 0.65 0.65 0.85" aria-label="Tax the rich to cut our costs, for universal child care, for higher wages, for homes people can afford, for free and faster buses">
+                <div class="beat kinetic" data-step="8.6" data-phases="1.6 1.6 0.8 0.8 0.8 3.0" aria-label="Tax the rich to cut our costs, for universal child care, for higher wages, for homes people can afford, for free and faster buses">
                     <p class="k-tax" aria-hidden="true">Tax the rich</p>
                     <p class="k-line k-to" aria-hidden="true"><span class="k-word">to</span><span class="k-obj"><span>cut our costs</span></span></p>
                     <p class="k-line k-for" aria-hidden="true"><span class="k-word">for</span><span class="k-obj"><span>universal child care</span><span>higher wages</span><span>homes people can afford</span><span>free, faster buses</span></span></p>
                 </div>
-                <p class="beat lower prose k-note" data-span="0.17 1">He says the words that matter in the slogan are ‘to’ and ‘for’, which name what the money would pay for.</p>
+                <p class="beat lower prose k-note" data-span="0.837 1">He says the words that matter in the slogan are ‘to’ and ‘for’, which name what the money would pay for.</p>
             </div>
         </section>
 
         <!-- The three objections -->
-        <section class="scene" id="three" data-lead="0.25" data-tail="0.2" data-chapter="Introduction">
+        <section class="scene" id="three" data-chapter="Introduction" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat center-block" data-step="2.1">
+                <div class="beat center-block" data-step="1.4">
                     <h2 class="display-h">Three objections</h2>
                     <p class="prose">He lists three arguments he expects his opponents to make. Each rests on a factual claim that can be checked against data.</p>
                     <ol class="objections">
@@ -1472,9 +1399,9 @@ html:not(.js) .reel {
         </section>
 
         <!-- Argument I -->
-        <section class="scene card-scene" id="act1" data-lead="0" data-tail="0.2" data-chapter="I" data-chapter-title="The rich will leave">
+        <section class="scene card-scene" id="act1" data-chapter="I" data-chapter-title="The rich will leave" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat card" data-step="1.35">
+                <div class="beat card" data-step="1.4">
                     <p class="numeral" aria-hidden="true">I</p>
                     <div>
                         <h2 class="card-title"><span class="sr-only">Argument I: </span>The rich will leave</h2>
@@ -1484,17 +1411,17 @@ html:not(.js) .reel {
             </div>
         </section>
 
-        <section class="scene" id="flight" data-lead="0.25" data-tail="0.2" data-chapter="I" data-chapter-title="The rich will leave">
+        <section class="scene" id="flight" data-chapter="I" data-chapter-title="The rich will leave" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat panel" data-step="1.9" data-hold="1.4">
+                <div class="beat panel" data-step="1.6" data-hold="1.4">
                     <div class="copy">
                         <h3>New York’s 2021 increase</h3>
                         <p>Albany raised the top state income-tax rate from 8.82% to 9.65% and added two brackets above it, at 10.3% and 10.9%.</p>
-                        <p class="src">Source: NYS Department of Taxation and Finance</p>
+                        <p class="src">Source: NYS Department of Taxation and Finance; thresholds for single filers</p>
                     </div>
-                    <div class="fig" data-fig="nyrates" role="img" aria-label="Top New York State income-tax rates rose in 2021 from 8.82% to 9.65% above $1.08 million, 10.3% above $5 million and 10.9% above $25 million."></div>
+                    <div class="fig" data-fig="nyrates" role="img" aria-label="Top New York State income-tax rates rose in 2021 from 8.82% to 9.65% above $1.08 million for single filers ($2.16 million for joint filers), 10.3% above $5 million and 10.9% above $25 million."></div>
                 </div>
-                <div class="beat panel" data-step="1.8">
+                <div class="beat panel" data-step="1.6">
                     <div class="copy">
                         <h3>Millionaire tax filers in New York</h3>
                         <p>Tax filers reporting $1&#8239;million or more rose 74% between 2016 and 2024, to a record 99,400. All filers rose 4%.</p>
@@ -1503,7 +1430,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="mill" role="img" aria-label="Millionaire tax filers in New York: about 57,000 in 2016 and 99,400 in 2024."></div>
                 </div>
-                <div class="beat panel" data-step="1.8">
+                <div class="beat panel" data-step="1.6">
                     <div class="copy">
                         <h3>Moving out, by income</h3>
                         <p>Net of new arrivals, about 2 in every 1,000 of the state’s top 1% leave in a typical year. For everyone else it is about 8, four times the rate.</p>
@@ -1511,7 +1438,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="leave" role="img" aria-label="Net of arrivals, about 2 in 1,000 top-1% earners leave New York each year; about 8 in 1,000 of everyone else."></div>
                 </div>
-                <div class="beat lower revenue" data-step="1.5">
+                <div class="beat lower revenue" data-step="1.4">
                     <p class="big"><span data-count="3.6" data-decimals="1" data-prefix="$" data-suffix=" billion">$3.6 billion</span></p>
                     <p class="prose">a year in extra revenue from the 2021 increase, by the state budget office’s estimate. Millionaires now pay about half of all state income tax, up from 40%, while their share of income has held at 25–30%.</p>
                     <p class="caveat">2021 was also a boom year for the stock market, and a study of California’s 2012 increase found a larger response (<a href="#note-1">note 1</a>).</p>
@@ -1521,9 +1448,9 @@ html:not(.js) .reel {
         </section>
 
         <!-- Argument II -->
-        <section class="scene card-scene" id="act2" data-lead="0" data-tail="0.2" data-chapter="II" data-chapter-title="It will hurt business">
+        <section class="scene card-scene" id="act2" data-chapter="II" data-chapter-title="It will hurt business" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat card" data-step="1.35">
+                <div class="beat card" data-step="1.4">
                     <p class="numeral" aria-hidden="true">II</p>
                     <div>
                         <h2 class="card-title"><span class="sr-only">Argument II: </span>It will hurt business</h2>
@@ -1533,15 +1460,15 @@ html:not(.js) .reel {
             </div>
         </section>
 
-        <section class="scene" id="business" data-lead="0.25" data-tail="0.2" data-chapter="II" data-chapter-title="It will hurt business">
+        <section class="scene" id="business" data-chapter="II" data-chapter-title="It will hurt business" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat panel" data-step="1.8">
+                <div class="beat panel" data-step="1.6">
                     <div class="copy">
                         <h3>Cost of living</h3>
-                        <p>He argues that taxes pay for services such as child care and transit, which let workers stay in the city and keep spending there. Since 2019, child-care prices have risen faster than both inflation and pay.</p>
+                        <p>He argues that taxes pay for services such as child care and transit, which let workers stay in the city and keep spending there. Since 2019, the price of care for infants and toddlers has risen faster than both inflation and pay.</p>
                         <p class="src">Source: NYC Comptroller (2025), from NYS Office of Children and Family Services surveys</p>
                     </div>
-                    <div class="fig" data-fig="care" role="img" aria-label="Change since 2019: family-based child care up 79%, centre-based child care up 43%, New York area prices up 20%, average hourly earnings up 13%."></div>
+                    <div class="fig" data-fig="care" role="img" aria-label="Change since 2019 in the price of care for infants and toddlers: family-based care up 79%, centre-based care up 43%; New York area prices up 20%, average hourly earnings up 13%."></div>
                 </div>
                 <div class="beat panel" data-step="1.6">
                     <div class="copy">
@@ -1551,7 +1478,7 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="afford" role="img" aria-label="Median New York City family income is $83,557; affording centre-based toddler care at 7% of income requires $334,000."></div>
                 </div>
-                <div class="beat panel" data-step="1.9">
+                <div class="beat panel" data-step="1.4">
                     <div class="copy">
                         <h3>Estimated gains from universal child care</h3>
                         <p>The Comptroller estimates yearly gains of $1.9&#8239;billion in family budgets, $900&#8239;million in mothers’ earnings as 14,200 join the workforce and others work longer hours, and $900&#8239;million in employer savings on staff turnover and absence.</p>
@@ -1564,9 +1491,9 @@ html:not(.js) .reel {
         </section>
 
         <!-- Argument III -->
-        <section class="scene card-scene" id="act3" data-lead="0" data-tail="0.2" data-chapter="III" data-chapter-title="They already pay their share">
+        <section class="scene card-scene" id="act3" data-chapter="III" data-chapter-title="They already pay their share" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat card" data-step="1.35">
+                <div class="beat card" data-step="1.4">
                     <p class="numeral" aria-hidden="true">III</p>
                     <div>
                         <h2 class="card-title"><span class="sr-only">Argument III: </span>They already pay their share</h2>
@@ -1576,9 +1503,9 @@ html:not(.js) .reel {
             </div>
         </section>
 
-        <section class="scene" id="fair" data-lead="0.25" data-tail="0.2" data-chapter="III" data-chapter-title="They already pay their share">
+        <section class="scene" id="fair" data-chapter="III" data-chapter-title="They already pay their share" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat panel wide" data-step="3" data-hold="2.7">
+                <div class="beat panel wide" data-step="1.6" data-hold="1.5">
                     <div class="copy">
                         <h3>Top federal tax rates, 1913–2026</h3>
                         <p>The top federal rate on personal income was 79% in 1936 and 70% in 1980. Today it is 37%. The corporate rate, 21%, is the lowest since 1939.</p>
@@ -1587,24 +1514,24 @@ html:not(.js) .reel {
                     </div>
                     <div class="fig" data-fig="tax" role="img" aria-label="Top federal tax rates, 1913 to 2026. Personal income: 79% in 1936, 94% in 1944, 70% in 1980, 28% in 1988, 37% in 2026. Corporate: 52.8% in 1968, 21% since 2018."></div>
                 </div>
-                <div class="beat panel" data-step="2.1">
+                <div class="beat panel" data-step="1.6">
                     <div class="copy">
                         <h3>Shares of income, 2024</h3>
-                        <p>In 2024 about 5,000 households, the top 0.1%, received 22% of all income in New York City, double the national share. Their average income was $23.7&#8239;million.</p>
-                        <p class="legend">Circle area is proportional to households; each dot is an equal slice of the city’s income.</p>
+                        <p>In 2024 about 5,000 tax units, the top 0.1%, received 22% of all income in New York City, double the national share. Their average income was $23.7&#8239;million.</p>
+                        <p class="legend">Circle area is proportional to tax units (single or joint filers); each dot is an equal slice of the city’s income.</p>
                         <p class="src">Source: NYC Comptroller (2026), from 2024 state tax returns</p>
                     </div>
-                    <div class="fig" data-fig="conc" role="img" aria-label="The top 0.1% of New York City households received 22.1% of income in 2024; the other 99.9% received 77.9%."></div>
+                    <div class="fig" data-fig="conc" role="img" aria-label="The top 0.1% of New York City tax units received 22.1% of income in 2024; the other 99.9% received 77.9%."></div>
                 </div>
-                <div class="beat panel" data-step="2.7" data-hold="1.3">
+                <div class="beat panel" data-step="1.6" data-hold="1.3">
                     <div class="copy">
                         <h3>Real income growth, 2019–2024</h3>
-                        <p>After inflation, the median New Yorker’s income fell 3.2%. The top 0.001%, about 50 households, gained 58%.</p>
+                        <p>After inflation, median income fell 3.2%. The top 0.001%, about 50 tax units, gained 58%.</p>
                         <p class="src">Source: NYC Comptroller (2026)</p>
                     </div>
                     <div class="fig" data-fig="growth" role="img" aria-label="Real income growth 2019 to 2024 in New York City: median minus 3.2%, bottom 90% minus 0.8%, top 10% plus 12.4%, top 1% plus 16.2%, top 0.1% plus 24.9%, top 0.01% plus 38.8%, top 0.001% plus 57.9%."></div>
                 </div>
-                <div class="beat panel" data-step="1.9">
+                <div class="beat panel" data-step="1.4">
                     <div class="copy">
                         <h3>Tesla’s federal income tax, 2023–2025</h3>
                         <p>Tesla reported $12.58&#8239;billion of U.S. profit over 2023–2025. At the 21% statutory rate that implies $2.64&#8239;billion in federal income tax. It reported $48&#8239;million, or 0.4%.</p>
@@ -1618,18 +1545,18 @@ html:not(.js) .reel {
         </section>
 
         <!-- Conclusion -->
-        <section class="scene" id="exodus" data-lead="0.25" data-tail="0.2" data-chapter="Conclusion">
+        <section class="scene" id="exodus" data-chapter="Conclusion" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat lower" data-step="1.5">
+                <div class="beat lower" data-step="1.6">
                     <h2 class="display-h">Families leaving the city</h2>
                     <p class="prose">Families with children under six are twice as likely to leave New York City as other households.</p>
                     <p class="src">Source: Fiscal Policy Institute (2024)</p>
                 </div>
-                <div class="beat lower stats" data-step="1.5">
+                <div class="beat lower stats" data-step="1.6">
                     <div><p class="big">−19%</p><p>children aged three and under in the city, 2020 to 2023</p><p class="src">NYC Comptroller (2025)</p></div>
-                    <div><p class="big">−9%</p><p>Black New Yorkers between 2000 and 2020, nearly 200,000 people</p><p class="src">U.S. Census Bureau (<a href="#note-6">note 6</a>)</p></div>
+                    <div><p class="big">−9%</p><p>Black New Yorkers between 2000 and 2020, about 186,000 people</p><p class="src">U.S. Census Bureau (<a href="#note-6">note 6</a>)</p></div>
                 </div>
-                <blockquote class="beat lower quote-block" data-step="2.4">
+                <blockquote class="beat lower quote-block" data-step="1.4">
                     <p class="quote" data-words>“It is time that we place the burden on the broadest shoulders.”</p>
                     <footer>Zohran Mamdani, Kings Theatre, 8 December 2026</footer>
                 </blockquote>
@@ -1639,9 +1566,9 @@ html:not(.js) .reel {
             </div>
         </section>
 
-        <section class="scene" id="end" data-lead="0.2" data-tail="0.6" data-chapter="Conclusion">
+        <section class="scene" id="end" data-chapter="Conclusion" data-lead="0.6" data-tail="0.6">
             <div class="frame">
-                <div class="beat title coda" data-step="1.3">
+                <div class="beat title coda" data-step="1.0">
                     <p class="coda-title">The Broadest Shoulders</p>
                     <p class="prose">From the ‘Tax the Rich to Cut Our Costs’ rally, Kings Theatre, Brooklyn.</p>
                     <p class="src">Sources, notes and method below.</p>
@@ -1666,17 +1593,17 @@ html:not(.js) .reel {
             <div><dt>Income in the city</dt><dd>NYC Comptroller, “Recent trends in personal income and wage inequality”, September 2026</dd></div>
             <div><dt>Tesla</dt><dd>Institute on Taxation and Economic Policy, January 2026, from Tesla’s annual reports</dd></div>
             <div><dt>Families leaving</dt><dd>Fiscal Policy Institute, “Who is leaving New York State?”, part 2, June 2024</dd></div>
-            <div><dt>Children and Black residents</dt><dd>NYC Comptroller, 2025; U.S. Census Bureau, 2000 and 2020 censuses</dd></div>
+            <div><dt>Children and Black residents</dt><dd>NYC Comptroller, 2025; U.S. Census Bureau, 2000 and 2020 censuses; NYC Department of City Planning, December 2023</dd></div>
             <div class="photo-credits" hidden><dt>Photographs</dt><dd></dd></div>
         </dl>
 
         <ol class="notes">
-            <li id="note-1"><strong>Tax flight.</strong> Millionaire counts swing with markets. By the Empire Center’s reading of IRS data, the number of New York income millionaires rose 37% in 2021 alone, on stock prices, bonuses and capital gains, and New York’s share of the nation’s millionaires has slipped as Florida and California added them faster. A leading study of a comparable increase, California’s Proposition 30 of 2012 (up to 3 points), found that an extra 0.8% of top-bracket filers left, and that departures and lower reported income among those who stayed eroded 45% of the expected revenue in the first year and 61% within two (Rauh and Shyu, <i>American Economic Journal: Economic Policy</i>, 2024). The New York figures shown here describe what happened; they do not isolate the effect of the tax.</li>
+            <li id="note-1"><strong>Tax flight.</strong> Millionaire counts swing with markets. By the Empire Center’s reading of IRS data, the number of New York income millionaires rose 37% in 2021 alone, on stock prices, bonuses and capital gains, and New York’s share of the nation’s millionaires has slipped as Florida and California added them faster. A leading study of a comparable increase, California’s Proposition 30 of 2012 (up to 3 points), found that an extra 0.8% of top-bracket filers left, and that departures and lower reported income among those who stayed eroded 45% of the expected revenue in the first year and 61% within two (Rauh and Shyu, <i>American Economic Journal: Economic Policy</i>, 2024). The state’s counts include non-residents who pay New York income tax, and the 2024 figure is preliminary. The New York figures shown here describe what happened; they do not isolate the effect of the tax.</li>
             <li id="note-2"><strong>Leaving rates.</strong> The rates are net of people arriving from other states and leave out the pandemic years. The top 1% means incomes above about $815,000. The figure of 8 in 1,000 for everyone else follows from the Fiscal Policy Institute’s finding that top earners leave at a quarter of the rate of the rest of the population.</li>
             <li id="note-3"><strong>Child care.</strong> The Comptroller’s gains are model estimates built on published labour-supply elasticities. The report notes that they are not a full cost–benefit analysis and leave out the cost of the programme.</li>
-            <li id="note-4"><strong>Top rates.</strong> The statutory rate applies to the last dollar of the highest incomes. It ignores deductions, lower rates on capital gains and how many people faced it; when the top rate was 70%, a separate maximum of 50% applied to earned income. Those who argue the rich already pay enough usually point to average rates and to the share of all tax the rich pay.</li>
+            <li id="note-4"><strong>Top rates.</strong> The statutory rate applies to the last dollar of the highest incomes. It ignores deductions, lower rates on capital gains and how many people faced it; in 1980, when the top rate was 70%, a separate maximum of 50% applied to earned income. Those who argue the rich already pay enough usually point to average rates and to the share of all tax the rich pay.</li>
             <li id="note-5"><strong>Tesla.</strong> The rate compares current federal income tax, the company’s estimate of tax due on each year’s income, with U.S. pre-tax profit. It leaves out deferred tax and the taxes Tesla pays abroad. The breaks involved, among them accelerated depreciation, research credits and deductions for executive stock options, are legal.</li>
-            <li id="note-6"><strong>Black New Yorkers.</strong> The count depends on the definition. Counting only non-Hispanic Black residents, the fall between 2000 and 2020 was about 125,000.</li>
+            <li id="note-6"><strong>Black New Yorkers.</strong> The figures count residents who gave Black as their only race, of any ethnicity: 2,129,762 in 2000 and 1,943,645 in 2020. Counting only non-Hispanic Black residents, the fall was about 185,000. Part of it reflects how race was recorded: a change to the 2020 census form counted some Black respondents as multiracial, and once New Yorkers who gave Black alongside another race are included, the city’s planning department finds that the fall in the non-Hispanic count between 2010 and 2020 shrinks from 84,400 to 9,300.</li>
         </ol>
 
         <div class="method">
@@ -2456,7 +2383,7 @@ const FIGS = {
             }
         },
         update(g, t) {
-            const q = t < 0 ? 0 : clamp((t - 0.25) / 2.6), yr = 1913 + q * 114, x = g.x(yr);
+            const q = t < 0 ? 0 : clamp((t - 0.25) / 1.6), yr = 1913 + q * 114, x = g.x(yr);
             g.clip.setAttribute('width', Math.max(0, x - g.p.x + 4));
             g.head.setAttribute('x1', x);
             g.head.setAttribute('x2', x);
@@ -2505,14 +2432,14 @@ const FIGS = {
             if (!S.phone) svgEl('line', { x1: small.x, x2: small.x, y1: small.y + rs + 8, y2: ly - 22, class: 'lead' }, s);
             const anchor = 'start';
             label(s, lx, ly, 'Top 0.1%', 't-strong', anchor);
-            label(s, lx, ly + 19, 'about 5,000 households', '', anchor);
+            label(s, lx, ly + 19, 'about 5,000 tax units', '', anchor);
             label(s, lx, ly + 52, '22% of income', 't-strong t-big sv', anchor, 0.9);
             const bx = big.x - Rb, by = big.y + Rb + 30;
             if (S.phone) {
-                label(s, big.x, big.y + Rb + 30, 'Everyone else: 99.9% of households', 't-strong t-alt', 'middle');
+                label(s, big.x, big.y + Rb + 30, 'Everyone else: 99.9% of tax units', 't-strong t-alt', 'middle');
                 label(s, big.x, big.y + Rb + 64, '78% of income', 't-strong t-big t-alt sv', 'middle', 1.1);
             } else {
-                label(s, bx, by, 'Everyone else: 99.9% of households', 't-strong t-alt', 'start');
+                label(s, bx, by, 'Everyone else: 99.9% of tax units', 't-strong t-alt', 'start');
                 label(s, bx, by + 34, '78% of income', 't-strong t-big t-alt sv', 'start', 1.1);
             }
         }
@@ -3028,20 +2955,6 @@ function update(now, dt) {
 
     kinetic(now, dt);
 
-    // letterbox and 1936 tone
-    let bar = 0;
-    for (const sc of S.scenes) {
-        if (!sc.card) continue;
-        const enter = smooth(span(y, sc.top - H * 0.55, sc.top + H * 0.05));
-        const exit = smooth(span(y, sc.top + sc.h - H * 1.05, sc.top + sc.h - H * 0.45));
-        bar = Math.max(bar, enter * (1 - exit));
-    }
-    root.style.setProperty('--bar', `${(bar * H * (S.phone ? 0.09 : 0.11)).toFixed(1)}px`);
-    const s36 = S.scenes.find((x) => x.id === 'y1936'), s26 = S.scenes.find((x) => x.id === 'y2026');
-    const mono = smooth(span(y, s36.top - H * 0.6, s36.top - H * 0.05)) * (1 - smooth(span(y, s26.top - H * 0.55, s26.top + H * 0.05)));
-    root.style.setProperty('--mono', mono.toFixed(3));
-    if (mono > 0.01 && !reduce) root.style.setProperty('--flick', (Math.random() * 0.05 * mono).toFixed(3));
-
     // progress bar
     const cur = [...S.scenes].reverse().find((x) => y + H * 0.5 >= x.top) || S.scenes[0];
     const name = cur.title ? `${cur.chapter}  ${cur.title}` : cur.chapter;
@@ -3117,7 +3030,7 @@ function update(now, dt) {
         time: S.time, dpr: S.dpr, focal: S.D,
         turb: reduce ? 0 : st.turb, drift: reduce ? 0 : 0.55,
         alpha: fadeOut, pulse: S.pulse, reveal: S.reveal,
-        invert: S.light ? 1 : 0, ground: S.light ? [241 / 255, 240 / 255, 236 / 255] : [23 / 255, 22 / 255, 20 / 255],
+        invert: S.light ? 1 : 0, ground: S.light ? [1, 1, 1] : [23 / 255, 22 / 255, 20 / 255],
         mask: S.mask, maskA: S.maskA, maskN: mi, soft: 18 * S.dpr
     });
 }
@@ -3272,7 +3185,7 @@ function applyTheme() {
     }
     for (const m of $$('meta[name="theme-color"]')) {
         const dark = root.dataset.theme ? !S.light : m.media.includes('dark');
-        m.content = dark ? '#171614' : '#f1f0ec';
+        m.content = dark ? '#171614' : '#ffffff';
     }
     if (S.noDots && S.built) {
         S.built = '';

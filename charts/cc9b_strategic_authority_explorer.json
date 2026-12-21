@@ -240,7 +240,7 @@
         "dx": 4,
         "dy": 2,
         "fontSize": 11,
-        "color": "#7a828c",
+        "color": "#6e757e",
         "opacity": {
           "expr": "xind == 'employment_rate' ? 0 : 1"
         }
