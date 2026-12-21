@@ -38,7 +38,7 @@
         // chart text: titles, keys and the notes that step through each figure, including the film's steps;
         // never the capped sections themselves, and never sources, links or controls
         const chartParts = Array.from(main.querySelectorAll(
-            ".chart-title, .chart-subtitle, .chart-key, .step p, .chart-notes p, .movie-beat .beat-card > p"))
+            ".chart-title, .chart-subtitle, .chart-key, .step p, .chart-notes p, .movie-beat .beat-card > p, .verdict-text"))
             .filter(function (element, i, all) {
                 return all.indexOf(element) === i && !element.closest("[data-cap], .hero") &&
                     !element.matches(".chart-number, .chart-actions, .chart-source, .locate-note, .field, .place, .credit");

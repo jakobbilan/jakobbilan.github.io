@@ -132,11 +132,11 @@
 <link as="font" crossorigin="" href="project/fonts/charis-sil-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="project/fonts/charis-sil-latin-700-normal.woff2" rel="preload" type="font/woff2"/>
 <link href="style.css" rel="stylesheet"/>
-<link href="project/css/project.css" rel="stylesheet"/>
+<link href="project/css/project.css?v=20261221" rel="stylesheet"/>
 <link href="project/css/film.css" rel="stylesheet"/>
 <!-- Vega, Vega-Lite and vega-embed are pinned, served from this repository and loaded by the page script -->
-<script defer="" src="project/js/project.js"></script>
-<script defer="" src="project/js/words.js"></script>
+<script defer="" src="project/js/project.js?v=20261221"></script>
+<script defer="" src="project/js/words.js?v=20261221"></script>
 </head>
 <body class="project-page">
 <div aria-hidden="true" class="progress"></div>
@@ -266,7 +266,7 @@
 </figure>
 </section>
 <section aria-labelledby="title-3">
-<aside aria-label="Claim tested in figure 2" class="claim">
+<aside aria-label="Claim tested in figure 3" class="claim">
 <blockquote cite="https://www.mpamag.com/uk/news/general/council-tax-by-town-full-2026-rankings-vs-house-value/583878"><p>“roughly 15 times larger”</p></blockquote>
 <p class="who"><a href="https://www.mpamag.com/uk/news/general/council-tax-by-town-full-2026-rankings-vs-house-value/583878">Mortgage Introducer, 2026</a><br/>Tested in <a href="#figure-3">figure 3</a></p>
 </aside>
@@ -308,6 +308,11 @@
 </details>
 </footer>
 </figure>
+<aside aria-labelledby="verdict-3-title" class="verdict" id="verdict-3">
+<p class="verdict-title" id="verdict-3-title">Verdict</p>
+<table class="facts verdict-facts"><caption>Burnley’s council tax as a multiple of Westminster’s, each as a share of home value</caption><tbody><tr><th scope="row">Mortgage Introducer: Band D ÷ average price</th><td>“roughly 15 times”</td></tr><tr><th scope="row">This project, same measure</th><td><span data-format="times" data-stat="facts.pair.gap_press">14.2×</span></td></tr><tr><th scope="row">This project, average bill ÷ average value</th><td><span data-format="times" data-stat="facts.pair.gap_mix">7.8×</span></td></tr></tbody></table>
+<p class="verdict-text"><span class="draft">[Your verdict on the claim, one sentence]</span></p>
+</aside>
 </section>
 <section aria-labelledby="title-4">
 <aside aria-label="Claim tested in figure 4" class="claim">
@@ -339,6 +344,11 @@
 </p>
 </footer>
 </figure>
+<aside aria-labelledby="verdict-4-title" class="verdict" id="verdict-4">
+<p class="verdict-title" id="verdict-4-title">Verdict</p>
+<table class="facts verdict-facts"><caption>The 2028 surcharge on homes worth £2m or more</caption><tbody><tr><th scope="row">£2m+ homes sold since January 2024, share of all sales</th><td><span data-format="pct1" data-stat="facts.fig4.share_of_sales">0.5%</span></td></tr><tr><th scope="row">Share of those sales in London</th><td><span data-format="pct0" data-stat="facts.fig4.london_share">67%</span></td></tr><tr><th scope="row">Bill as share of value: £10m Westminster home, with the surcharge</th><td><span data-format="pct3" data-stat="facts.fig4.rate_10m_with">0.096%</span></td></tr><tr><th scope="row">Bill as share of value: average Burnley home</th><td><span data-format="pct2" data-stat="facts.pair.a_rate">1.21%</span></td></tr></tbody></table>
+<p class="verdict-text"><span class="draft">[Your verdict on the claim, one sentence]</span></p>
+</aside>
 </section>
 <section aria-labelledby="title-5">
 <aside aria-label="Claim tested in figure 5" class="claim">
@@ -368,7 +378,7 @@
 </div>
 <div aria-label="Scatter plot of councils: share of homes in Bands A to D against the fuel poverty rate." class="chart-body" data-height="440 340" data-spec="project/charts/05-energy-payment.vl.json" id="chart-5" role="img"></div>
 <footer class="chart-foot">
-<p class="chart-key chart-check">Fuel-poor households in Bands A–D, this estimate: <span data-format="pct0" data-stat="facts.fig5.inside_share_est">84%</span> (bounds <span data-format="pct0" data-stat="facts.fig5.inside_share_min">45%</span>–<span data-format="pct1" data-stat="facts.fig5.inside_share_max">99.8%</span>); the energy department’s figure: 83%.</p><p class="chart-key">Circles sized by fuel-poor households; dashed lines: England. Labelled: in each quarter of the chart, the council furthest into it on both measures, among councils with at least 1,000 fuel-poor households, with the estimated share of its fuel-poor households outside Bands A–D (“missed”).</p>
+<p class="chart-key">Circles sized by fuel-poor households; dashed lines: England. Labelled: in each quarter of the chart, the council furthest into it on both measures, among councils with at least 1,000 fuel-poor households, with the estimated share of its fuel-poor households outside Bands A–D (“missed”).</p>
 <p>Sources: DESNZ (Sub-regional fuel poverty, 2026, 2024 data; Household Energy Payment, 28 October 2026); Valuation Office (Council Tax stock of properties, 2026).</p>
 <p class="chart-actions">
 <a download="" href="project/data/councils.csv">Data (CSV)</a>
@@ -381,6 +391,11 @@
 </details>
 </footer>
 </figure>
+<aside aria-labelledby="verdict-5-title" class="verdict" id="verdict-5">
+<p class="verdict-title" id="verdict-5-title">Verdict</p>
+<table class="facts verdict-facts"><caption>Households eligible for the £100 payment (Bands A–D)</caption><tbody><tr><th scope="row">Energy department: fuel-stressed households</th><td>83%</td></tr><tr><th scope="row">This project: fuel-poor households (bounds)</th><td><span data-format="pct0" data-stat="facts.fig5.inside_share_est">84%</span> (<span data-format="pct0" data-stat="facts.fig5.inside_share_min">45%</span>–<span data-format="pct1" data-stat="facts.fig5.inside_share_max">99.8%</span>)</td></tr><tr><th scope="row">All homes</th><td><span data-format="pct0" data-stat="england.share_ad">81%</span></td></tr></tbody></table>
+<p class="verdict-text"><span class="draft">[Your verdict on the claim, one sentence]</span></p>
+</aside>
 </section>
 <section aria-labelledby="title-6">
 <aside aria-label="Claim tested in figure 6" class="claim">
@@ -445,6 +460,11 @@
 </details>
 </footer>
 </figure>
+<aside aria-labelledby="verdict-6-title" class="verdict" id="verdict-6">
+<p class="verdict-title" id="verdict-6-title">Verdict</p>
+<table class="facts verdict-facts"><caption>Homes whose bills would fall</caption><tbody><tr><th scope="row">Fairer Share: households</th><td>77%</td></tr><tr><th scope="row">This project, at 0.48% (raises <span data-format="pct0" data-stat="facts.fig6.fs_revenue">75%</span> of today’s total)</th><td><span data-format="pct0" data-stat="facts.fig6.fs_less">87%</span></td></tr><tr><th scope="row">This project, at <span data-format="pct2" data-stat="england.revenue_neutral_rate">0.64%</span> (raises today’s total)</th><td><span data-format="pct0" data-stat="facts.fig6.neutral_less">66%</span></td></tr></tbody></table>
+<p class="verdict-text"><span class="draft">[Your verdict on the claim, one sentence]</span></p>
+</aside>
 </section>
 <section aria-labelledby="conclusions-title" data-cap="200" data-cap-label="Conclusions" id="conclusions">
 <h2 id="conclusions-title">Conclusions</h2>
@@ -466,6 +486,7 @@ python -m pipeline.build</code></pre>
 <h2 id="tools-title">Tools</h2>
 <p class="draft">[Tools]</p>
 </section><footer class="page-foot">
+<p class="ai-use"><span class="draft">[Use of generative AI: your citation, in your own words: tool and provider, period, what it was used for, and that the text is yours]</span></p>
 <p>Contains HM Land Registry data © Crown copyright and database right 2026. This data is licensed under the Open Government Licence v3.0.</p>
 <p>Contains Valuation Office, MHCLG, DESNZ and ONS data © Crown copyright and database right 2026, licensed under the Open Government Licence v3.0.
                 Contains OS data © Crown copyright and database right 2026. Contains Royal Mail data © Royal Mail copyright and database right 2026.</p>

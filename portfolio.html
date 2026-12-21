@@ -16,11 +16,11 @@
     <link rel="preload" href="project/fonts/charis-sil-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Same design as the project page: site styles, project styles, then the portfolio's additions -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="project/css/project.css">
-    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="project/css/project.css?v=20261221">
+    <link rel="stylesheet" href="css/portfolio.css?v=20261221">
     <link rel="stylesheet" href="project/css/film.css">
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
-    <script src="js/portfolio.js" defer></script>
+    <script src="js/portfolio.js?v=20261221" defer></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -432,6 +432,7 @@
         </figure>
             <h3 class="cc-part">Machine learning</h3>
             <p class="hypothesis" data-maxwords="25"><span class="draft">[Hypothesis]</span></p>
+            <p class="link-row"><a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Colab notebook: k-means clustering of England’s councils</a></p>
         <figure class="chart wide" id="figure-cc10-2">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 2</p>
@@ -449,6 +450,7 @@
             <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
         </section>
         <footer class="page-foot">
+            <p class="ai-use"><span class="draft">[Use of generative AI: your citation, in your own words, covering all ten challenges including the dashboard: tool and provider, period, what it was used for, and that the text is yours]</span></p>
             <p><strong>Sources.</strong> Balkir, A., Saez, E., Yagan, D. and Zucman, G. (2025), How Much Tax Do US Billionaires Pay? Evidence from Administrative Data, NBER Working Paper 34170.
                 Splinter, D. (2025), Comment on “How Much Tax Do Billionaires Pay?”, working paper, August.
                 Smith, M., Zidar, O. and Zwick, E. (2023), Top Wealth in America: New Estimates under Heterogeneous Returns, Quarterly Journal of Economics 138(1), 515–573.
@@ -466,6 +468,6 @@
             <p>Charts made with Vega-Lite; data prepared in Python notebooks. <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a>.</p>
         </footer>
     </main>
-    <script src="project/js/words.js" defer></script>
+    <script src="project/js/words.js?v=20261221" defer></script>
 </body>
 </html>

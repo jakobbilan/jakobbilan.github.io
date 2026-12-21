@@ -95,6 +95,7 @@
                 : (number < 0 ? "−£" : "+£") + Math.abs(Math.round(number)).toLocaleString("en-GB");
             case "pct1": return (100 * number).toFixed(1) + "%";
             case "pct2": return (100 * number).toFixed(2) + "%";
+            case "pct3": return (100 * number).toFixed(3) + "%";
             case "gbp100": return "£" + (Math.round(number / 100) * 100).toLocaleString("en-GB");
             case "gbp": return "£" + Math.round(number).toLocaleString("en-GB");
             case "gbpk": return number >= 1e6

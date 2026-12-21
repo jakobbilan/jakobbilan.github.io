@@ -15,7 +15,7 @@ GitHub Actions workflow runs every day at 04:00 London time; a run that finds no
 | `project.html` | The page |
 | `project/charts/` | One Vega-Lite specification per chart, and `theme.json`, the shared chart style |
 | `project/data/` | Tables the charts read; written by the pipeline, not edited by hand |
-| `project/geo/` | Hexagon map of English councils, GeoJSON |
+| `project/geo/` | Council boundaries for figure 3 (with an enlarged London inset) and a hexagon layout of councils (used in the portfolio, CC10), GeoJSON |
 | `project/css/`, `project/js/` | Page style; script that loads the charts and wires their controls |
 | `project/vendor/`, `project/fonts/` | Pinned Vega 5.33.1, Vega-Lite 5.23.0, vega-embed 6.29.0, and the Charis SIL, Fira Sans and Libre Franklin typefaces, with licences |
 | `pipeline/` | Python: finds and downloads the sources, builds `project/data`, checks the result |
@@ -55,8 +55,28 @@ at least 6,500 small areas get a value; the number of homes in England is betwee
 million; the flat-tax rate that raises today's total lies between 0.3% and 1.2%. Results are
 saved in `project/data/summary.json`.
 
-### Licences
+
+## Portfolio page (PP434): ten coding challenges
+
+`portfolio.html` holds challenges CC1 to CC10; CC6 is its own page, `DevolutionDashboard.html`. Charts are Vega-Lite
+specifications in `charts/`, their data in `data/`, and the notebooks that made the data in `notebooks/` (each opens in
+Google Colab from its link on the page). `js/portfolio.js` loads the charts and fills the CC2 table from its CSV.
+
+| Challenge | Charts | Data and how it is accessed |
+| --- | --- | --- |
+| CC1 Hosting | Two charts by Richard Davies (e4e collection), embedded from his repository's raw files | World Inequality Database; US Census Bureau. Map outline: `data/world-110m.json`, a copy of world-atlas 1.1.4 |
+| CC2 Building | `cc2a_wid_top1_pretax.json`, `cc2b_uk_marginal_rates.json` | `notebooks/cc2a_wid_download.ipynb` downloads the WID series through the Our World in Data chart API; Economics Observatory raw CSV |
+| CC3 Policy debate | `cc3a_bsyz_components.json`, `cc3b_splinter_bridge.json` | `data/cc3_*.csv`, from Balkir, Saez, Yagan and Zucman (2025) and Splinter (2025) |
+| CC4 Replication | `img/cc4_original.png`, `cc4a_replica.json`, `cc4b_improved.json` | `data/cc4_ft_tax_shares.csv`, from Péligry and Ragot (2025), LIS Working Paper 895, Tables A1a and A1b |
+| CC5 API and scraper | `cc5a_worldbank_top10_live.json` (live World Bank Indicators API), `cc5b_tax_rates_scraped.json` | The API call is in the chart; `data/cc5_worldbank_snapshot.json` is a daily saved copy used if the API does not answer. Scraper: Colab notebook linked on the page, output `data/cc5_tax_rates_tidy.csv` |
+| CC6 Loops | `DevolutionDashboard.html`: one embed call in a JavaScript loop, six charts | `data/devolution/*.json`, six series downloaded in a loop (Colab notebook linked on the page) from the PP434 course files, read as raw GitHub files |
+| CC7 Maps | `cc7a_scotland_income_tax_points.json` (coordinates), `cc7b_gm_deprivation.json` (choropleth) | `notebooks/cc7_scotland_points.ipynb`; course files (jhellingsdata/LSE-PP434, week 7) and boundaries (jhellingsdata/map-data) |
+| CC8 Big data | `cc8a_prices.json`, `cc8b_prices.json` | `notebooks/cc8_vat_passthrough.ipynb` reads the course's menu-price files (week 8) at a fixed commit and writes `data/cc8_vat_*` |
+| CC9 Interactivity | `cc9a_top_rates.json` (year slider, country menu), `cc9b_strategic_authority_explorer.json` (menus, year slider) | `notebooks/cc9_top_rates.ipynb` (OECD data via datasets/oecd-personal-income-tax); `data/cc9_strategic_authorities.csv` from the CC6 loop |
+| CC10 Advanced analysis and ML | `cc10a_heatmap.json`, `cc10b_clusters.json` | `notebooks/cc10_council_clusters.ipynb` (scikit-learn: standardised X, k-means, silhouette, PCA) reads the project's data at a fixed commit and writes `data/cc10_*` |
+
+## Licences
 
 Data: Open Government Licence v3.0 (HM Land Registry, Valuation Office, MHCLG, DESNZ, ONS);
 postcode data also carries Ordnance Survey and Royal Mail rights. Hexagon layout: Open
-Innovations, MIT. Vega, Vega-Lite, vega-embed: BSD-3-Clause. Charis SIL, Fira Sans, Libre Franklin: SIL Open Font Licence 1.1.
+Innovations, MIT. World outline (CC1): world-atlas 1.1.4, BSD-3-Clause, from Natural Earth (public domain). Vega, Vega-Lite, vega-embed: BSD-3-Clause. Charis SIL, Fira Sans, Libre Franklin: SIL Open Font Licence 1.1.

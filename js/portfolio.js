@@ -102,6 +102,8 @@
 
     // CC1: the two found charts (Richard Davies) keep their content; only display fixes ------------------
 
+    const WORLD_ATLAS = "data/world-110m.json";
+
     const FIXES = {
         // One colour scale for every year, so a colour means the same Gini in 1980 and 2021; country borders
         // (the source's stroke colour "gbp(...)" is invalid); one tooltip line per field; full width
@@ -126,8 +128,13 @@
                 tooltip: { field: "card", type: "nominal" }
             });
             out.transform = out.transform.concat([{ calculate: "{'title': datum.name, 'Gini coefficient': format(datum.Value_N, '.2f')}", as: "card" }]);
-            if (!csv) return out;
-            return fetch(csv).then(function (r) { return r.text(); }).then(function (text) {
+            // the world outline (world-atlas 1.1.4, 110m) is read from this site's copy, so the map does not depend
+            // on unpkg; if the copy is missing, the source's own link stays
+            const outline = v.data && /world-atlas@1\.1\.4\/world\/110m\.json$/.test(v.data.url || "")
+                ? exists(WORLD_ATLAS).then(function (ok) { if (ok) out.data = Object.assign({}, v.data, { url: WORLD_ATLAS }); })
+                : Promise.resolve();
+            if (!csv) return outline.then(function () { return out; });
+            return outline.then(function () { return fetch(csv); }).then(function (r) { return r.text(); }).then(function (text) {
                 lookup.from.data = { values: vega.read(text.replace(/^\uFEFF/, ""), { type: "csv" }) };
                 return out;
             });
@@ -432,6 +439,42 @@
         });
     }
 
+    // CC2: the table under chart 1 is filled from the chart's own CSV, so the two always agree. Cells name a
+    // country (data-wid) and a year (data-year, or "latest": the last year with an estimate, shown in brackets)
+    function fillWidTable() {
+        const cells = document.querySelectorAll("[data-wid]");
+        if (!cells.length) return;
+        fetch("data/cc2a_wid_top1_pretax.csv").then(function (response) {
+            if (!response.ok) throw new Error(response.status);
+            return response.text();
+        }).then(function (text) {
+            const lines = text.trim().split(/\r?\n/);
+            const head = lines.shift().split(",");
+            const col = { country: head.indexOf("country"), year: head.indexOf("year"), share: head.indexOf("share") };
+            const series = {};
+            lines.forEach(function (line) {
+                const cell = line.split(",");
+                const share = Number(cell[col.share]);
+                if (!isFinite(share)) return;
+                (series[cell[col.country]] = series[cell[col.country]] || {})[cell[col.year]] = share;
+            });
+            cells.forEach(function (cell) {
+                const values = series[cell.dataset.wid];
+                if (!values) return;
+                const latest = cell.dataset.year === "latest";
+                const year = latest ? String(Math.max.apply(null, Object.keys(values).map(Number))) : cell.dataset.year;
+                if (!(year in values)) return;
+                cell.textContent = values[year].toFixed(1) + "%";
+                if (latest) {
+                    const when = document.createElement("span");
+                    when.className = "facts-year";
+                    when.textContent = " (" + year + ")";
+                    cell.appendChild(when);
+                }
+            });
+        }).catch(function () { /* the dashes stay */ });
+    }
+
     // For the author, in the browser console: text still to write, and the brief's word limits
     function checkText() {
         const drafts = document.querySelectorAll(".draft");
@@ -453,6 +496,7 @@
         wireTooltipDismissal();
         wireSaveButtons();
         showImages();
+        fillWidTable();
         checkText();
         fetchJSON(THEME).catch(function () { return {}; }).then(function (loaded) {
             theme = loaded;

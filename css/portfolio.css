@@ -214,7 +214,7 @@
 .dash-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.25rem 2rem;
+    gap: 1.75rem 2rem;
 }
 
 .dash-cell .chart-head {
@@ -222,6 +222,7 @@
 }
 
 .dash-cell .chart-title {
+    margin: 0 0 0.25rem;   /* the page's section-heading margin (4.5rem) left a gap above every chart */
     font-size: 1rem;
 }
 
@@ -337,3 +338,15 @@
 .contents a[aria-current="true"] {
     border-bottom-color: var(--ink);
 }
+
+/* CC2 table: year headings sit over their right-aligned values */
+.facts-years thead th:not(:first-child) {
+    text-align: right;
+}
+
+/* CC2 table: the year of each country's latest estimate */
+.facts-year {
+    color: var(--ink-3);
+    font-weight: 400;
+}
+

@@ -1217,3 +1217,36 @@ body.project-page > header {
         gap: 2rem;
     }
 }
+
+/* Verdicts: each claim's test ends with the claim's own figure beside this project's, then one line in the
+   author's words. Same left rule as the claim it answers */
+.verdict {
+    margin: 2.4rem 0 0;
+    padding: 0.1rem 0 0.1rem 1.25rem;
+    border-left: 3px solid var(--ink);
+}
+
+.project .verdict-title {
+    margin: 0 0 0.35rem;
+    font: 600 0.9375rem/1.3 var(--sans);
+    color: var(--ink);
+}
+
+.verdict .facts {
+    max-width: 36rem;
+}
+
+.verdict .facts th {
+    padding-right: 1.25rem;
+}
+
+.project .verdict-text {
+    margin: 0.85rem 0 0;
+    font: 1.0625rem/1.5 var(--serif);
+}
+
+/* Citation of generative AI use, required by the course's AI policy */
+.project .page-foot .ai-use {
+    color: var(--ink-2);
+}
+
