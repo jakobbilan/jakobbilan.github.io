@@ -109,7 +109,8 @@
             "titleFontSize": 11.5,
             "symbolType": "square",
             "symbolSize": 110,
-            "labelExpr": "datum.label"
+            "labelExpr": "abs(datum.value - 0.0064) < 1e-9 ? 'England ' + datum.label : (abs(datum.value - 0.003) < 1e-9 || abs(datum.value - 0.012) < 1e-9 ? datum.label : '')",
+            "labelOverlap": false
           }
         },
         "tooltip": [
@@ -222,7 +223,8 @@
             "titleFontSize": 11.5,
             "symbolType": "square",
             "symbolSize": 110,
-            "labelExpr": "datum.label"
+            "labelExpr": "abs(datum.value - 0.0064) < 1e-9 ? 'England ' + datum.label : (abs(datum.value - 0.003) < 1e-9 || abs(datum.value - 0.012) < 1e-9 ? datum.label : '')",
+            "labelOverlap": false
           }
         },
         "tooltip": [

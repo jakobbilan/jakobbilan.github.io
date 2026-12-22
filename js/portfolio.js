@@ -277,7 +277,8 @@
                     if (narrow.matches || (below && element.clientWidth < below)) spec = compact(spec);
                     spec = layoutConcat(spec, element.clientWidth);
                     // dark mode: the same spec and theme with their colours moved to the dark ground (js/chart-theme.js)
-                    const dark = !!window.chartTheme && window.chartTheme.dark();
+                    // a replica keeps the colours of the chart it copies (data-fixed-colours), so it can be compared
+                    const dark = !!window.chartTheme && window.chartTheme.dark() && !element.hasAttribute("data-fixed-colours");
                     return vegaEmbed(element, dark ? window.chartTheme.spec(spec) : spec, {
                         renderer: element.dataset.renderer || "svg",
                         actions: false,

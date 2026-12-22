@@ -248,7 +248,6 @@ try {
 <div aria-label="Layers" class="segmented" data-chart="chart-1" data-signal="step" data-type="number" role="group">
 <button aria-pressed="true" data-value="0" type="button">Every area</button>
 <button aria-pressed="false" data-value="1" type="button">Burnley and Westminster</button>
-<button aria-pressed="false" data-value="2" type="button">Each council</button>
 <button aria-pressed="false" data-value="3" type="button">Flat rates</button>
 </div>
 </div>
@@ -257,13 +256,11 @@ try {
 <div class="steps">
 <div class="step" data-step="0"><div><p>Each point represents one of 6,856 small areas. The line runs along the median. Thus, the more expensive the area, the smaller the share of the value that property owners must pay.</p></div></div>
 <div class="step" data-step="1"><div><p>In Burnley, the property tax for an average home valued at <span data-format="gbp100" data-stat="facts.pair.a_value">£158,300</span> is <span data-format="gbp" data-stat="facts.pair.a_bill">£1,955</span> per year, which is <span data-format="pct2" data-stat="facts.pair.a_rate">1.23%</span> of its value. In Westminster, the average home is valued at <span data-format="gbp100" data-stat="facts.pair.b_value">£948,400</span> and pays <span data-format="gbp" data-stat="facts.pair.b_bill">£1,399</span> per year: <span data-format="pct2" data-stat="facts.pair.b_rate">0.15%</span>, or less than one-eighth of the rate in Burnley.</p></div></div>
-<div class="step" data-step="2"><div><p class="draft">[Your note on councils and bands]</p></div></div>
 <div class="step" data-step="3"><div><p>A flat rate of <span data-format="pct2" data-stat="england.revenue_neutral_rate">0.64%</span> of the current value would yield the same total as today. The 0.48% rate proposed by “Fairer Share” would raise three-quarters of that amount.</p></div></div>
 </div>
 </div>
 <footer class="chart-foot">
-<p class="chart-key">Dots: small areas. Line: median by home value; shading: middle half of areas. Bills before discounts.</p>
-<p class="chart-key">Weighted by homes. Within a council: areas compared with others in the same council. Between councils: each council’s average bill against its average home value.</p>
+<p class="chart-key">Dots: small areas. Line: median by home value; shading: middle half of areas. Weighted by homes; bills before discounts.</p>
 <p class="chart-source">Sources: Valuation Office (Council Tax stock of properties, 2026); MHCLG (Council Tax levels 2026-27, Table 9); HM Land Registry (Price Paid Data, UK House Price Index); ONS (postcode lookup).</p>
 <p class="chart-actions">
 <a download="" href="project/data/msoa.csv">Data (CSV)</a>
@@ -358,7 +355,7 @@ try {
 </figure>
 <aside aria-labelledby="verdict-4-title" class="verdict" id="verdict-4">
 <p class="verdict-title" id="verdict-4-title">Verdict</p>
-<table class="facts verdict-facts"><caption>The 2028 surcharge on homes worth £2m or more</caption><tbody><tr><th scope="row">£2m+ homes sold since January 2024, share of all sales</th><td><span data-format="pct1" data-stat="facts.fig4.share_of_sales">0.5%</span></td></tr><tr><th scope="row">Share of those sales in London</th><td><span data-format="pct0" data-stat="facts.fig4.london_share">67%</span></td></tr><tr><th scope="row">Bill as share of value: £10m Westminster home, with the surcharge</th><td><span data-format="pct3" data-stat="facts.fig4.rate_10m_with">0.096%</span></td></tr><tr><th scope="row">Bill as share of value: average Burnley home</th><td><span data-format="pct2" data-stat="facts.pair.a_rate">1.21%</span></td></tr></tbody></table>
+<table class="facts verdict-facts"><caption>The 2028 surcharge on homes worth £2m or more</caption><tbody><tr><th scope="row">£2m+ homes sold since January 2024, share of all sales</th><td><span data-format="pct1" data-stat="facts.fig4.share_of_sales">0.5%</span></td></tr><tr><th scope="row">Bill as share of value: £10m Westminster home, with the surcharge</th><td><span data-format="pct3" data-stat="facts.fig4.rate_10m_with">0.096%</span></td></tr><tr><th scope="row">Bill as share of value: average Burnley home</th><td><span data-format="pct2" data-stat="facts.pair.a_rate">1.21%</span></td></tr></tbody></table>
 <p class="verdict-text"><span class="draft">[Your verdict on the claim, one sentence]</span></p>
 </aside>
 </section>
@@ -371,7 +368,7 @@ try {
 <div class="chart-head">
 <p class="chart-number">Figure 5</p>
 <h3 class="chart-title draft" id="title-5">[Headline]</h3>
-<p class="chart-subtitle">Homes in Bands A–D against fuel poverty, by council</p>
+<p class="chart-subtitle">Households in fuel poverty against homes in Bands A–D, by council</p>
 </div>
 <div class="controls">
 <label class="field">Highlight

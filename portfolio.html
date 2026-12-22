@@ -31,7 +31,7 @@
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="js/chart-theme.js?v=20261221b" defer></script>
     <script src="js/theme.js?v=20261221" defer></script>
-    <script src="js/portfolio.js?v=20261221b" defer></script>
+    <script src="js/portfolio.js?v=20261222b" defer></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -216,7 +216,7 @@
                 </div>
                 <div>
                     <p class="panel-title">Replica, Vega-Lite</p>
-                    <div class="chart-body" id="cc4a" data-spec="charts/cc4a_replica.json" data-renderer="canvas"
+                    <div class="chart-body" id="cc4a" data-fixed-colours="" data-spec="charts/cc4a_replica.json" data-renderer="canvas"
                         role="img" aria-label="Replica of the FT chart: 100% stacked bars of tax revenue by source, eight countries, 2006 and 2019."></div>
                 </div>
             </div>
@@ -428,9 +428,11 @@
         <section id="cc10" aria-labelledby="cc10-title">
             <h2 id="cc10-title">CC10. Advanced analysis and machine learning</h2>
             <h3 class="cc-part">Advanced analytics chart</h3>
-        <figure class="chart wide" id="figure-cc10-1">
+        <figure class="chart wide" id="figure-cc10-1" aria-labelledby="title-figure-cc10-1">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 1</p>
+                    <h3 class="chart-title" id="title-figure-cc10-1"><span class="draft">[Headline]</span></h3>
+                    <p class="chart-subtitle">Bill as % of home value, by region and average home value of the area, 2026-27</p>
             </div>
             <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340" role="img" aria-label="Heatmap of council tax as a share of home value in 2026-27, by English region and by band of average home value in the area: the median runs from 1.42% in the North East’s cheapest areas to 0.19% in London’s areas averaging over £1m. Cells with fewer than five areas are blank."></div>
             <footer class="chart-foot">
@@ -445,9 +447,11 @@
             <h3 class="cc-part">Machine learning</h3>
             <p class="hypothesis" data-maxwords="25"><span class="draft">[Hypothesis]</span></p>
             <p class="link-row"><a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Colab notebook: k-means clustering of England’s councils</a></p>
-        <figure class="chart wide" id="figure-cc10-2">
+        <figure class="chart wide" id="figure-cc10-2" aria-labelledby="title-figure-cc10-2">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 2</p>
+                    <h3 class="chart-title" id="title-figure-cc10-2"><span class="draft">[Headline]</span></h3>
+                    <p class="chart-subtitle">England’s councils, one hexagon each, by k-means group (k = 2)</p>
             </div>
             <div class="chart-body" id="cc10b" data-spec="charts/cc10b_clusters.json" data-height="520 420" role="img" aria-label="Hex map of 296 English council areas in two groups found by clustering five measures: bill as a share of home value, home value, share of homes in Bands A to D, fuel poverty and household income. Group 1, 161 councils, 73% of them in the North and Midlands, pays 0.87% of home value on average; group 2, 135 councils, 93% of them in London, the South and the East, pays 0.55%."></div>
             <footer class="chart-foot">
