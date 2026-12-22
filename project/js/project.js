@@ -424,8 +424,13 @@
     });
 
     function refitOnResize() {
-        let timer = 0;
+        let timer = 0, width = window.innerWidth, height = window.innerHeight;
         window.addEventListener("resize", function () {
+            // a phone's toolbar showing or hiding changes only the height, a little: nothing is refitted, so the page
+            // does not shift when the reader scrolls back up
+            if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 120) return;
+            width = window.innerWidth;
+            height = window.innerHeight;
             clearTimeout(timer);
             timer = setTimeout(refit, 150);
         });

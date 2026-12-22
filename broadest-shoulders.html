@@ -2593,7 +2593,7 @@ function readScenes() {
             text: el.matches('.still') ? [] : el.matches('.panel') ? $$('.copy > *', el)
                 : el.matches('.legend, .cue, .k-note') ? [el] : el.matches('.kinetic') ? $$('p', el) : [...el.children],
             still: el.classList.contains('still') ? el : null,
-            alpha: 0, o: -1, shown: null, full: null, formed: null, keyIx: null, y0: 0, y1: 0, dirty: true, d: ''
+            alpha: 0, o: -1, shown: null, full: null, seen: false, formed: null, keyIx: null, y0: 0, y1: 0, dirty: true, d: ''
         };
         if (b.step) scene.steps.push(b);
         return b;
@@ -2809,10 +2809,13 @@ function fade(b, target, dt, now, pace = 1) {
     const dur = (target > b.alpha ? FADE_IN : FADE_OUT) * pace;
     b.alpha = target > b.alpha ? Math.min(target, b.alpha + dt / dur) : Math.max(target, b.alpha - dt / dur);
     if (b.alpha > 0 && b.shown === null) {
-        b.shown = now;
+        b.shown = b.seen ? now - 60000 : now;
         b.rush = pace < 1;
     }
-    if (b.alpha >= 1 && b.full === null) b.full = now;
+    if (b.alpha >= 1 && b.full === null) {
+        b.full = now;
+        b.seen = true;
+    }
     if (b.alpha < 1) b.full = null;
     if (b.alpha === 0) b.shown = null;
 }
@@ -2821,6 +2824,7 @@ function set(b, v, now) {
     if (v > 0 && b.shown === null) b.shown = now - 60000;
     b.alpha = v;
     b.full = v >= 1 ? now - 60000 : null;
+    if (v >= 1) b.seen = true;
     if (v === 0) b.shown = null;
 }
 
@@ -2840,7 +2844,18 @@ function steps(sc, y, now, dt) {
         sc.cur = want;
         return;
     }
-    if (sc.cur < 0 && want >= 0) sc.cur = want <= 2 ? 0 : want - 1;
+    if (sc.cur < 0 && want >= 0) {
+        // coming back up into a scene: the beat the reader is at is there, whole, as it was left
+        if (S.vel < -5) {
+            sc.steps.forEach((st, i) => {
+                set(st, i === want ? 1 : 0, now);
+                st.leaving = false;
+            });
+            sc.cur = want;
+            return;
+        }
+        sc.cur = want <= 2 ? 0 : want - 1;
+    }
     if (sc.cur < 0) return;
     const b = sc.steps[sc.cur], back = want < sc.cur, behind = want - sc.cur;
     let scale = behind >= 3 ? 0.25 : behind === 2 ? 0.45 : 1;
@@ -2859,7 +2874,7 @@ function steps(sc, y, now, dt) {
             scale = Math.min(scale, b.kind === 'quote' ? sq : so);
         }
     }
-    const pace = back ? 0.6 : Math.max(0.35, scale);
+    const pace = back ? 0.5 : Math.max(0.35, scale);
     if (want === sc.cur) {
         b.leaving = false;
         fade(b, 1, dt, now, pace);
@@ -2880,7 +2895,11 @@ function steps(sc, y, now, dt) {
     if (b.alpha === 0) {
         b.leaving = false;
         sc.cur = back ? want : sc.cur + 1;
-        if (sc.cur >= 0) fade(sc.steps[sc.cur], 1, dt, now, pace);
+        if (sc.cur >= 0) {
+            const next = sc.steps[sc.cur];
+            if (back && next.shown === null) next.shown = now - 60000;   // going back: whole, never replayed
+            fade(next, 1, dt, now, pace);
+        }
     }
 }
 
@@ -3061,12 +3080,18 @@ function kinetic(now, dt) {
         }
         return;
     }
+    const entering = !K.live;
     K.live = true;
     const y = window.scrollY, last = b.phases.length - 1;
     let goal = 0, acc = b.y0;
     for (let i = 0; i < last; i++) {
         acc += b.phases[i] * S.U;
         if (y >= acc) goal = i + 1;
+    }
+    if (entering && goal > 0) {
+        Object.assign(K, { ph: goal, full: -1, pace: 1, s: 1, vto: 1, vtoObj: 1, vfor: goal >= 2 ? 1 : 0,
+            obj: [0, 1, 2, 3].map((i) => (goal >= 2 + i ? 1 : 0)) });
+        paintKinetic();
     }
     if (phaseIn(K.ph)) {
         if (K.full < 0) K.full = now;
@@ -3137,7 +3162,7 @@ function frame(now) {
     S.time = now / 1000;
     if (S.intro < 1) {
         if (!S.introStart) S.introStart = now;
-        S.intro = reduce ? 1 : clamp((now - S.introStart) / 3200);
+        S.intro = reduce ? 1 : clamp((now - S.introStart) / 1000);
         root.style.setProperty('--intro', S.intro.toFixed(3));
     }
     const target = window.scrollY;
@@ -3234,7 +3259,7 @@ function start() {
     layout();
     loadStills();
     S.sy = window.scrollY;
-    if (document.fonts && document.fonts.ready) {
+    if (document.fonts && [...document.fonts].some((f) => f.status !== 'loaded')) {
         document.fonts.ready.then(() => {
             S.built = '';
             layout();
@@ -3268,7 +3293,15 @@ function start() {
     requestAnimationFrame(frame);
 }
 
-start();
+// start once the embedded fonts have loaded (a few milliseconds), and never wait longer than 600 ms
+let booted = false;
+const boot = () => {
+    if (booted) return;
+    booted = true;
+    start();
+};
+Promise.all((document.fonts ? [...document.fonts] : []).map((f) => f.load().catch(() => null))).then(boot);
+setTimeout(boot, 600);
 })();
 
     </script>
