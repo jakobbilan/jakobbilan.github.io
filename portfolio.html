@@ -31,7 +31,7 @@
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="js/chart-theme.js?v=20261221b" defer></script>
     <script src="js/theme.js?v=20261221" defer></script>
-    <script src="js/portfolio.js?v=20261222b" defer></script>
+    <script src="js/portfolio.js?v=20261223" defer></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -74,16 +74,16 @@
         <figure class="chart wide" id="figure-cc1-1" aria-labelledby="title-figure-cc1-1">
             <div class="chart-head">
                 <p class="chart-number">CC1, found chart 1</p>
-                <h3 class="chart-title" id="title-figure-cc1-1">Income inequality around the world, 1980–2021</h3>
-                <p class="chart-subtitle">Gini coefficient by country; move the slider to change the year</p>
+                <h3 class="chart-title" id="title-figure-cc1-1">Percentage of impacts on distributional outcomes by policy instrument type</h3>
+                <p class="chart-subtitle">Positive impacts (blue), no impact (grey), negative impacts (red)</p>
             </div>
-            <div class="chart-body" id="cc1a" data-spec="https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/e4e/ch3_Work/chart3_X_inequalityGINImapSlider.json" data-height="320 220" data-fix="gini"
-                role="img" aria-label="World map of Gini coefficients by country with a year slider."></div>
+            <div class="chart-body" id="cc1a" data-fixed-colours="" data-spec="https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/what-are-the-implications-of-decarbonisation-for-inequality/visualisation/fig1_outcomes.json" data-height="400 380" data-fix="decarb"
+                role="img" aria-label="Stacked bars of the share of evaluations finding negative, no or positive distributional impacts for ten types of decarbonisation policy, with the number of evaluations for each below."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Chart by Richard Davies (e4e chart collection), embedded with its colour scale fixed across years, so a colour means the same Gini in every year.</p>
-                <p>Source: World Inequality Database.</p>
+                <p class="chart-key">Chart by the Economics Observatory, from <a href="https://economicsobservatory.com/how-can-we-make-green-growth-fair">How can we make green growth fair?</a></p>
+                <p>Source: Peñasco et al. (2021).</p>
                 <p class="chart-actions">
-                    <a href="https://github.com/RDeconomist/RDeconomist.github.io/blob/main/charts/e4e/ch3_Work/chart3_X_inequalityGINImapSlider.json">Chart specification</a>
+                    <a href="https://github.com/EconomicsObservatory/ECOvisualisations/blob/main/articles/what-are-the-implications-of-decarbonisation-for-inequality/visualisation/fig1_outcomes.json">Chart specification</a>
                     <button type="button" data-save="cc1a">Save image</button>
                 </p>
             </footer>
