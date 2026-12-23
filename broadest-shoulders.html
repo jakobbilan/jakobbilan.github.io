@@ -2366,15 +2366,19 @@ const FIGS = {
             g.head = svgEl('line', { x1: p.x, x2: p.x, y1: p.y - (S.phone ? 24 : 10), y2: p.y + p.h, style: 'stroke: var(--fig-head)', 'stroke-width': 1 }, s);
             g.year = label(s, p.x, p.y - (S.phone ? 30 : 16), '1913', 't-strong', 'middle');
             const notes = S.phone
-                ? [[1944, 94, '94%', 'start', 0], [1980, 70, '1980: 70%', 'start', 0], [2026, 37, '37%', 'start', 1], [2026, 21, '21%', 'start', 2]]
-                : [[1936, 79, '1936: 79%', 'start', 3], [1944, 94, 'Peak, 1944: 94%', 'start', 0], [1968, 52.8, '1968: 52.8%', 'start', 4], [1980, 70, '1980: 70%', 'start', 0], [1988, 28, '1988: 28%', 'start', 3], [2026, 37, '37% on income', 'start', 1], [2026, 21, '21% on profits', 'start', 2]];
-            g.notes = notes.map(([yr, v, txt, anchor, kind]) => {
+                ? [[1944, 94, '1944: 94%', 'start', 0], [1980, 70, '1980: 70%', 'start', 0], [2026, 37, '37%', 'start', 1, 'income'], [2026, 21, '21%', 'start', 2, 'profits']]
+                : [[1936, 79, '1936: 79%', 'start', 3], [1944, 94, 'Peak, 1944: 94%', 'start', 0], [1968, 52.8, '1968: 52.8%', 'end', 4], [1980, 70, '1980: 70%', 'start', 0], [1988, 28, '1988: 28%', 'start', 3], [2026, 37, '37% on income', 'start', 1], [2026, 21, '21% on profits', 'start', 2]];
+            // phones: 1936 is labelled up and to the left, which needs room between the 100% tick label and the line
+            if (S.phone && (g.y(79) - g.y(100) > 34 || g.x(1936.5) - 78 > p.x - 10)) notes.unshift([1936, 79, '1936: 79%', 'end', 0]);
+            g.notes = notes.map(([yr, v, txt, anchor, kind, sub]) => {
                 const gg = svgEl('g', { class: 'sv' }, s);
                 const x = yr === 2026 ? g.x(2027) : g.x(yr + 0.5), y = g.y(v);
                 svgEl('circle', { cx: x, cy: y, r: S.phone ? 4.5 : 6.5, style: `fill: none; stroke: ${kind === 2 || kind === 4 ? 'var(--gray)' : 'var(--fig-ink)'}`, 'stroke-width': 1.2 }, gg);
                 const off = anchor === 'end' ? -12 : 12;
                 const dy = { 0: -12, 1: 5, 2: 5, 3: 24, 4: -12 }[kind];
                 label(gg, x + (kind === 3 || kind === 4 ? 2 : off), y + dy, txt, `t-strong ${kind === 2 || kind === 4 ? 't-alt' : ''}`, anchor);
+                // series name on phones, on the side away from the other end label
+                if (sub) label(gg, x + off, y + dy + (kind === 1 ? -15 : 15), sub, kind === 2 ? 't-alt' : '', anchor);
                 return { gg, yr };
             });
             if (!S.phone) {
