@@ -84,6 +84,7 @@
             case "thousands": return (Math.round(number / 1000) * 1000).toLocaleString("en-GB");
             case "millions": return (number / 1e6).toFixed(1) + "m";
             case "millions2": return (number / 1e6).toFixed(2) + "m";
+            case "dec1": return number.toFixed(1);
             case "times": return number.toFixed(1) + "×";
             case "times0": return Math.round(number) + "×";
             case "year": return String(value).slice(0, 4);
