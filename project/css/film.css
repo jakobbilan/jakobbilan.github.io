@@ -117,41 +117,6 @@
     white-space: nowrap;
 }
 
-/* Verdict tables: the number first, then what it is in plain words, with the method in small type */
-.verdict .verdict-facts caption {
-    padding-bottom: 0.5rem;
-    color: var(--ink);
-    font-size: 0.9375rem;
-}
-
-.verdict .verdict-facts td {
-    width: 6.75rem;
-    padding: 0.6rem 1rem 0.6rem 0;
-    font: 700 1.3rem/1.2 var(--sans);
-    font-variant-numeric: tabular-nums lining-nums;
-    text-align: left;
-    white-space: nowrap;
-}
-
-.verdict .verdict-facts th {
-    padding: 0.6rem 0;
-    color: var(--ink);
-    font-weight: 500;
-}
-
-.verdict .verdict-facts .how {
-    display: block;
-    margin-top: 0.15rem;
-    color: var(--ink-3);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1.4;
-}
-
-.verdict .verdict-facts tr:first-child > * {
-    border-top-color: var(--rule);
-}
-
 /* Figure labels: plain text, as in a report */
 
 .project .chart-number {
@@ -333,8 +298,10 @@ html.film .scene-open .scrolly-graphic.is-veiled > :not(.opening) {
     text-wrap: pretty;
 }
 
+/* the source's own words: italic, in the page's double curly quotation marks whatever the browser's locale */
 .claim q {
     font-style: italic;
+    quotes: "\201C" "\201D" "\2018" "\2019";
 }
 
 .claim .nobr {

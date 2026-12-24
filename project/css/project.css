@@ -1310,8 +1310,8 @@ body.project-page > header {
     }
 }
 
-/* Verdicts: each claim's test ends with the claim's own figure beside this project's, then one line in the
-   author's words. Same left rule as the claim it answers */
+/* Verdicts: each test ends with a one-line verdict in the author's words, the claim's numbers set beside this
+   project's. Same left rule as the claim it answers */
 .verdict {
     margin: 2.4rem 0 0;
     padding: 0.1rem 0 0.1rem 1.25rem;
@@ -1324,17 +1324,31 @@ body.project-page > header {
     color: var(--ink);
 }
 
-.verdict .facts {
-    max-width: 36rem;
-}
-
-.verdict .facts th {
-    padding-right: 1.25rem;
-}
-
 .project .verdict-text {
-    margin: 0.85rem 0 0;
+    margin: 0.4rem 0 0;
     font: 1.0625rem/1.5 var(--serif);
+}
+
+/* The four claims, listed in the aims and again in the conclusions, numbered as in the claim boxes */
+.project .claims-list {
+    margin: 0 0 1.1rem;
+    padding-left: 1.4rem;
+}
+
+.project .claims-list li {
+    margin: 0 0 0.35rem;
+    padding-left: 0.15rem;
+}
+
+.project section > .claims-list:last-child {
+    margin-bottom: 0;
+}
+
+/* The page's two parts, the evidence (figures 1 and 2) and the four claims (figures 3 to 6): each heading sits
+   close to the figure or claim that opens its part */
+#evidence-title + section > .chart:first-child,
+#claims-title + section > .claim:first-child {
+    margin-top: 1.5rem;
 }
 
 /* Citation of generative AI use, required by the course's AI policy */

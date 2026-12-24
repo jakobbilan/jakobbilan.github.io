@@ -35,10 +35,11 @@
             const section = element.closest("section[id]");
             rows.push([element.dataset.capLabel || (section ? section.id.toUpperCase() + " " : "") + (element.className || "text").split(" ")[0], words, cap]);
         });
-        // chart text: titles, keys and the notes that step through each figure, including the film's steps;
-        // never the capped sections themselves, and never sources, links or controls
+        // chart text: titles, keys and the notes that step through each figure, including the film's steps, and
+        // each claim as stated before its test; never the capped sections themselves, and never sources, links or
+        // controls
         const chartParts = Array.from(main.querySelectorAll(
-            ".chart-title, .chart-subtitle, .chart-key, .step p, .chart-notes p, .movie-beat .beat-card > p, .verdict-text"))
+            ".chart-title, .chart-subtitle, .chart-key, .step p, .chart-notes p, .movie-beat .beat-card > p, .verdict-text, .claim-text"))
             .filter(function (element, i, all) {
                 return all.indexOf(element) === i && !element.closest("[data-cap], .hero") &&
                     !element.matches(".chart-number, .chart-actions, .chart-source, .locate-note, .field, .place, .credit");
@@ -60,7 +61,8 @@
             const key = beat ? ofBeat.get(beat) : own ? "Figure " + own.id.split("-")[1] : "Other";
             byFigure.set(key, (byFigure.get(key) || 0) + count(textOf([element])));
         });
-        const quoted = count(textOf(Array.from(main.querySelectorAll(".claim blockquote"))));
+        // the sources' own words, inside the claims (counted within chart text too)
+        const quoted = count(textOf(Array.from(main.querySelectorAll(".claim blockquote, .claim q"))));
         const placeholders = (main.textContent.match(/\[[^\]\n]{2,}\]/g) || []).length;
 
         const panel = document.createElement("aside");
