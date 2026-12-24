@@ -100,29 +100,36 @@
         return fetch(url, { method: "HEAD" }).then(function (r) { return r.ok; }).catch(function () { return false; });
     }
 
-    // CC1: the two found charts (Economics Observatory; Richard Davies): display fixes, and one value corrected ------
+    // CC1: the two found charts (Economics Observatory; Richard Davies) keep their content; only display fixes ------
 
     const FIXES = {
-        // Title in the page; full width; Canada at the 0.19 Corak (2013) publishes, where the source, traced from his
-        // figure, has 0.25 (the fitted line follows); "→" for the arrow emoji in the axis titles; a hover card per country
-        gatsby: function (s) {
+        // Title in the page; the two stacked panels share the chart's width (layoutConcat); a hover card per bar
+        // segment with the number of evaluations behind it, which the source shows only in its lower panel
+        decarb: function (s) {
             const out = Object.assign({}, s);
             delete out.title;
-            out.width = "container";
-            out.transform = [
-                { calculate: "toNumber(datum.inequality)", as: "inequality" },
-                { calculate: "datum.country == 'Canada' ? 0.19 : toNumber(datum.elasticity)", as: "elasticity" }
-            ].concat(s.transform || []);
-            out.layer = s.layer.map(function (l) {
-                const type = typeof l.mark === "string" ? l.mark : l.mark && l.mark.type;
-                if (type !== "circle") return l;
-                return Object.assign({}, l, {
-                    transform: (l.transform || []).concat([{ calculate: "{'title': datum.country, 'Income inequality (Gini)': format(datum.inequality, '.0f'),"
-                        + " 'Earnings elasticity': format(datum.elasticity, '.2f')}", as: "card" }]),
-                    encoding: Object.assign({}, l.encoding, { tooltip: { field: "card", type: "nominal" } })
-                });
+            out.usermeta = Object.assign({}, s.usermeta, { concatLayout: { fitVconcat: true, labelRoom: 80 } });
+            const top = out.vconcat[0];
+            const bars = Object.assign({}, top.layer[0]);
+            const keep = bars.transform.filter(function (t) { return !/datum\.a\s*!==?\s*["']total["']/.test(t.filter || ""); });
+            bars.transform = keep.concat([
+                { calculate: "datum.a == 'total' ? toNumber(datum.value) : 0", as: "evaluations" },
+                { joinaggregate: [{ op: "max", field: "evaluations", as: "n" }], groupby: ["cat"] },
+                { filter: "datum.a != 'total'" },
+                { calculate: "{'title': datum.cat, 'Impact': datum.a == 'neg' ? 'negative' : datum.a == 'pos' ? 'positive' : 'none',"
+                    + " 'Share of evaluations': format(datum.value, '.0%'), 'Evaluations': format(datum.n, 'd')}", as: "card" }
+            ]);
+            bars.encoding = Object.assign({}, bars.encoding, { tooltip: { field: "card", type: "nominal" } });
+            // the lower panel hides its x ticks by drawing them white, which shows on the dark page: drop them instead
+            const lower = out.vconcat.slice(1).map(function (panel) {
+                return Object.assign({}, panel, { layer: (panel.layer || []).map(function (l) {
+                    const x = l.encoding && l.encoding.x;
+                    if (!x || !x.axis || String(x.axis.tickColor).toLowerCase() !== "#ffffff") return l;
+                    return Object.assign({}, l, { encoding: Object.assign({}, l.encoding, { x: Object.assign({}, x, { axis: Object.assign({}, x.axis, { ticks: false }) }) }) });
+                }) });
             });
-            return JSON.parse(JSON.stringify(out).replace(/\u27a1\ufe0f?/g, "\u2192"));
+            out.vconcat = [Object.assign({}, top, { layer: [bars].concat(top.layer.slice(1)) })].concat(lower);
+            return out;
         },
         // Full width, title in the page. Each series' colour comes from the data (percentiles as an ordered blue
         // ramp, the median in red, other views in the page's categorical colours), so the legend lists only the
@@ -193,6 +200,12 @@
     // Multi-panel charts (CC4, improved): the panels share the width available; on narrow screens they stack
     function layoutConcat(spec, width) {
         const L = spec.usermeta && spec.usermeta.concatLayout;
+        // stacked panels (CC1, found chart 1) take the width available
+        if (L && L.fitVconcat && spec.vconcat) {
+            const w = Math.max(200, width - L.labelRoom);
+            spec.vconcat.forEach(function (panel) { panel.width = w; });
+            return spec;
+        }
         if (!L || !spec.hconcat) return spec;
         if (width < L.stackBelow) {
             spec.vconcat = spec.hconcat;
