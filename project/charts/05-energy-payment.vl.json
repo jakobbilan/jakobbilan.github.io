@@ -470,7 +470,7 @@
         "fontSize": 11.5,
         "fill": "#ffffff",
         "stroke": "#ffffff",
-        "strokeWidth": 4,
+        "strokeWidth": 6,
         "strokeJoin": "round",
         "lineBreak": "\n"
       },
@@ -787,7 +787,7 @@
         "fontSize": 11.5,
         "fill": "#ffffff",
         "stroke": "#ffffff",
-        "strokeWidth": 4,
+        "strokeWidth": 6,
         "strokeJoin": "round",
         "lineBreak": "\n"
       },

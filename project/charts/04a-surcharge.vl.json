@@ -509,11 +509,13 @@
       },
       "encoding": {
         "x": {
-          "value": 6
+          "value": {
+            "expr": "containerSize()[0] < 560 ? 0 : 6"
+          }
         },
         "y": {
           "value": {
-            "expr": "height - 3 * 16 - 6"
+            "expr": "containerSize()[0] < 560 ? height + 50 : height - 3 * 16 - 6"
           }
         },
         "color": null,
@@ -543,11 +545,13 @@
       },
       "encoding": {
         "x": {
-          "value": 6
+          "value": {
+            "expr": "containerSize()[0] < 560 ? 0 : 6"
+          }
         },
         "y": {
           "value": {
-            "expr": "height - 3 * 16 - 6"
+            "expr": "containerSize()[0] < 560 ? height + 50 : height - 3 * 16 - 6"
           }
         },
         "color": null,

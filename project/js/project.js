@@ -1311,7 +1311,10 @@
             const places = facts.places;
             const pct = function (x) { return Math.round(100 * x) + "%"; };
             if (places && isFinite(places.more_all)) {
-                setSignal("chart-1", "slope", "Twice the value, a bill " + pct(places.more_all) + " higher");
+                // on phones the label takes two lines, so it stays inside the chart
+                setSignal("chart-1", "slope", narrow.matches
+                    ? ["Twice the value,", "a bill " + pct(places.more_all) + " higher"]
+                    : "Twice the value, a bill " + pct(places.more_all) + " higher");
                 setSignal("chart-1", "foldNote", [
                     "Twice the value, within a council: +" + pct(places.more_within),
                     "Twice the value, between councils: +" + pct(places.more_between),
