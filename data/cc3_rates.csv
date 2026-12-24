@@ -1,0 +1,7 @@
+study,group,rate,lo,hi,approx,definition
+BSYZ (2025),All taxpayers,30.2,,,False,All taxes divided by national income
+BSYZ (2025),Top 400,23.8,21.7,26.4,False,Top 0.0002% of tax units (367 in 2018–20); whisker = BSYZ sensitivity range
+BSYZ (2025),Top earners,45,,,True,Top labour-income earners; built from statutory rates (37% federal + 3.8% Medicare + about 5% state)
+Splinter (2025),All taxpayers,25,,,False,Transfers added to income; refundable credits netted from taxes
+Splinter (2025),Top 400,38,34,44,False,BSYZ adjusted in four steps; whisker = alternative family-wealth assumptions
+Splinter (2025),Top earners,45,,,False,Top 0.01% by income (Auten and Splinter)

@@ -1,0 +1,197 @@
+<!--
+  PP434 portfolio, CC3. Policy debate: use a visualisation in policy commentary.
+
+  Paste this section into your portfolio page. It loads charts/cc3_bridge.json and
+  charts/cc3_dots.json (made by cc3_charts.py) relative to the page; change CHARTS below if
+  they live elsewhere. If the page already loads Vega, Vega-Lite and Vega-Embed, delete the
+  three <script src> lines.
+
+  Text in [brackets] is a placeholder, and the figure titles and notes are drafts:
+  write the published wording yourself.
+-->
+<section class="cc3" id="cc3">
+  <h2>CC3. Policy debate: use a visualisation in policy commentary</h2>
+
+  <!-- Policy topic: 25 words or fewer -->
+  <p class="cc3-topic">[Your policy topic, 25 words or fewer]</p>
+
+  <figure class="cc3-fig">
+    <!-- draft title -->
+    <figcaption><b>Figure 1.</b> Splinter’s four adjustments reverse the sign of the gap</figcaption>
+    <div id="cc3-bridge" class="cc3-chart"></div>
+    <p class="cc3-notes">
+      <i>Notes:</i> Difference between the total effective tax rate of the 400 wealthiest US tax
+      units (top 0.0002% by wealth) and that of all taxpayers, 2018–20. Steps 1–4 are Splinter’s
+      adjustments to the BSYZ estimate. Whiskers: BSYZ’s sensitivity range and Splinter’s
+      alternative family-wealth assumptions. Underlying rates: BSYZ 24% vs 30%; Splinter 38% vs 25%.
+      <i>Sources:</i> <a href="https://www.nber.org/papers/w34170">Balkir, Saez, Yagan and Zucman (2025), NBER Working Paper 34170</a>;
+      <a href="https://www.davidsplinter.com/BillionaireTaxRate.pdf">Splinter (2025), “Comment on ‘How Much Tax Do Billionaires Pay?’”, Table 1</a>.
+    </p>
+  </figure>
+
+  <figure class="cc3-fig">
+    <!-- draft title -->
+    <figcaption><b>Figure 2.</b> Both studies place the top 400 below top earners</figcaption>
+    <div id="cc3-dots" class="cc3-chart"></div>
+    <p class="cc3-notes">
+      <i>Notes:</i> Total effective tax rates, 2018–20. Whiskers: each study’s range for the top 400.
+      Brackets: top 400 minus top earners. Top earners are top labour-income earners in BSYZ (built
+      from statutory rates) and the top 0.01% by income in Splinter. Splinter’s all-taxpayer rate adds
+      transfers to income and nets out refundable credits. <i>Sources:</i> as Figure 1.
+    </p>
+  </figure>
+
+  <!-- Comment on what you find: 25 words or fewer, kept next to the figures -->
+  <p class="cc3-comment">[Your comment, 25 words or fewer]</p>
+</section>
+
+<style>
+  .cc3 { max-width: 46rem; }
+  .cc3-fig { margin: 2.5rem 0 0; }
+  .cc3-fig > figcaption { margin: 0 0 0.75rem; font-size: 1rem; line-height: 1.4; }
+  .cc3-fig > figcaption b { font-weight: 700; }
+  .cc3-chart { width: 100%; min-height: 3rem; }
+  .cc3-notes {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    opacity: 0.8;
+    font-variant-numeric: tabular-nums;
+  }
+  .cc3-notes a { color: inherit; }
+  .cc3-comment {
+    margin: 1.75rem 0 0;
+    padding-left: 0.9rem;
+    border-left: 2px solid rgba(127, 127, 127, 0.5);
+    border-left-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5.33.1"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.23.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.29.0"></script>
+<script>
+  (() => {
+    // Chart files, relative to this page. narrowLegend applies when the chart is narrower than NARROW.
+    const CHARTS = [
+      {
+        el: "#cc3-bridge",
+        url: "charts/cc3_bridge.json",
+        narrowLegend: { orient: "bottom", direction: "vertical", columns: 1, strokeColor: null, padding: 0 },
+      },
+      {
+        el: "#cc3-dots",
+        url: "charts/cc3_dots.json",
+        narrowLegend: { orient: "bottom", direction: "horizontal", columns: 2 },
+      },
+    ];
+    const NARROW = 520; // px
+
+    // Ink colours per mode (text, axes, annotations).
+    const THEMES = {
+      light: { text: "#1a1a1a", muted: "#4d4d4d", faint: "#bdbdbd" },
+      dark: { text: "#e6e6e6", muted: "#b3b3b3", faint: "#5c5c5c" },
+    };
+    // Data colours retuned for dark backgrounds (value in the chart file -> dark-mode value).
+    // Vermillion and green read well on both and stay as they are.
+    const DARK_DATA = [
+      ["#707070", "#a6a6a6"],
+      ["#0072b2", "#56b4e9"],
+      ["rgba(0,114,178,0.25)", "rgba(86,180,233,0.25)"],
+    ];
+
+    // Follows a site toggle (data-theme / data-bs-theme / .dark class on <html> or <body>),
+    // otherwise the system setting.
+    function isDark() {
+      for (const node of [document.documentElement, document.body]) {
+        const t = (node.getAttribute("data-theme") || node.getAttribute("data-bs-theme") || "").toLowerCase();
+        if (t === "dark" || t === "light") return t === "dark";
+        if (node.classList.contains("dark") || node.classList.contains("dark-mode")) return true;
+        if (node.classList.contains("light") || node.classList.contains("light-mode")) return false;
+      }
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+
+    // Ink colours sit in named styles so Vega-Lite applies them when it compiles the spec.
+    function themeConfig(t) {
+      return {
+        axis: { labelColor: t.text, titleColor: t.text, domainColor: t.muted, tickColor: t.muted },
+        legend: { labelColor: t.text },
+        style: {
+          label: { color: t.text },
+          note: { color: t.muted },
+          zero: { color: t.text },
+          whisker: { color: t.text },
+          bracket: { color: t.muted },
+          connector: { color: t.faint },
+        },
+      };
+    }
+
+    const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+    function merge(target, source) {
+      for (const [k, v] of Object.entries(source)) {
+        target[k] = isObj(v) && isObj(target[k]) ? merge({ ...target[k] }, v) : v;
+      }
+      return target;
+    }
+
+    async function renderAll() {
+      const dark = isDark();
+      const theme = THEMES[dark ? "dark" : "light"];
+      for (const chart of CHARTS) {
+        const el = document.querySelector(chart.el);
+        if (!el) continue;
+        try {
+          if (!chart.text) {
+            const res = await fetch(chart.url);
+            if (!res.ok) throw new Error(`${res.status} for ${chart.url}`);
+            chart.text = await res.text();
+          }
+          let text = chart.text;
+          if (dark) for (const [from, to] of DARK_DATA) text = text.split(from).join(to);
+          const spec = JSON.parse(text);
+
+          spec.config = merge(spec.config || {}, themeConfig(theme));
+          const legend = { ...spec.config.legend };
+          if (legend.strokeColor) legend.strokeColor = theme.faint; // framed legend inside the plot
+          spec.config.legend = el.clientWidth < NARROW ? { ...legend, ...chart.narrowLegend } : legend;
+
+          if (chart.result) chart.result.finalize();
+          chart.result = await vegaEmbed(el, spec, {
+            actions: false,
+            renderer: "svg",
+            tooltip: { theme: dark ? "dark" : "light" },
+          });
+        } catch (err) {
+          el.textContent = `Chart did not load (${err.message}). Check the file path in CHARTS.`;
+        }
+      }
+    }
+
+    let timer;
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(renderAll, 60);
+    };
+
+    // Re-render when the site or system theme changes and when the chart width crosses NARROW.
+    const watcher = new MutationObserver(schedule);
+    for (const node of [document.documentElement, document.body]) {
+      watcher.observe(node, { attributes: true, attributeFilter: ["class", "data-theme", "data-bs-theme"] });
+    }
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", schedule);
+
+    const first = document.querySelector(CHARTS[0].el);
+    if (first && "ResizeObserver" in window) {
+      let narrow = null;
+      new ResizeObserver(() => {
+        const now = first.clientWidth < NARROW;
+        if (narrow !== null && now !== narrow) schedule();
+        narrow = now;
+      }).observe(first);
+    }
+
+    renderAll();
+  })();
+</script>

@@ -1,0 +1,7 @@
+order,step,kind,top400_rate,all_rate,gap_lo,gap_hi,note
+0,BSYZ (2025) estimate,Study estimate,24,30,-8.5,-3.8,BSYZ baseline 2018–20; whisker = BSYZ sensitivity range for the top-400 rate (21.7–26.4%) minus 30.2%
+1,1. Drop pure capital gains,Definition choice,27,30,,,Remove “pure” capital gains from top-400 economic income
+2,2. Split family wealth,Assumption,35,30,1,10,Spread Forbes dynastic family wealth over more tax returns; whisker = Splinter’s alternatives (+4 to +13 pp)
+3,3. Add transfers to income,Definition choice,35,25,,,Count transfers as income and net refundable credits from taxes (all-taxpayer benchmark only)
+4,4. Add missing state tax,Data gap,38,25,,,Impute state income tax missing from returns since the 2018 SALT cap
+5,Splinter (2025) estimate,Study estimate,38,25,9,19,Splinter baseline; whisker = his alternative family-wealth assumptions (gap +9 to +19 pp)
