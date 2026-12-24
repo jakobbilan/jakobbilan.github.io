@@ -1,0 +1,403 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "CC9, interactive chart 2: income tax on the average wage against the top statutory income tax rate, 38 OECD countries, 2000-2025. Year slider, country to follow, sort order.",
+ "width": "container",
+ "height": {
+  "step": 16
+ },
+ "padding": {
+  "top": 4,
+  "right": 8,
+  "bottom": 4,
+  "left": 4
+ },
+ "params": [
+  {
+   "name": "year",
+   "value": 2025,
+   "bind": {
+    "input": "range",
+    "min": 2000,
+    "max": 2025,
+    "step": 1,
+    "name": "Year "
+   }
+  },
+  {
+   "name": "follow",
+   "value": "United Kingdom",
+   "bind": {
+    "input": "select",
+    "options": [
+     "Australia",
+     "Austria",
+     "Belgium",
+     "Canada",
+     "Chile",
+     "Colombia",
+     "Costa Rica",
+     "Czechia",
+     "Denmark",
+     "Estonia",
+     "Finland",
+     "France",
+     "Germany",
+     "Greece",
+     "Hungary",
+     "Iceland",
+     "Ireland",
+     "Israel",
+     "Italy",
+     "Japan",
+     "Korea",
+     "Latvia",
+     "Lithuania",
+     "Luxembourg",
+     "Mexico",
+     "Netherlands",
+     "New Zealand",
+     "Norway",
+     "Poland",
+     "Portugal",
+     "Slovak Republic",
+     "Slovenia",
+     "Spain",
+     "Sweden",
+     "Switzerland",
+     "Türkiye",
+     "United Kingdom",
+     "United States"
+    ],
+    "name": "Follow "
+   }
+  },
+  {
+   "name": "order",
+   "value": "Difference",
+   "bind": {
+    "input": "radio",
+    "options": [
+     "Difference",
+     "Top rate",
+     "Average wage"
+    ],
+    "name": "Sort by "
+   }
+  }
+ ],
+ "data": {
+  "url": "data/cc9b_middle_top.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "year": "number",
+    "avg": "number",
+    "top": "number",
+    "starts_at": "number"
+   }
+  }
+ },
+ "transform": [
+  {
+   "filter": "datum.year == year"
+  },
+  {
+   "calculate": "order == 'Top rate' ? -datum.top : order == 'Average wage' ? -datum.avg : datum.avg - datum.top",
+   "as": "rank"
+  },
+  {
+   "calculate": "{'title': datum.country + ', ' + datum.year, 'Average wage': format(datum.avg, '.1f') + '% in income tax', 'Top rate': format(datum.top, '.1f') + '%', 'Top rate starts at': datum.starts_at < 0.05 ? 'the first unit of income' : format(datum.starts_at, '.1f') + ' × the average wage', 'Difference': format(datum.top - datum.avg, '.1f') + ' points'}",
+   "as": "card"
+  }
+ ],
+ "encoding": {
+  "y": {
+   "field": "country",
+   "type": "nominal",
+   "title": null,
+   "sort": {
+    "field": "rank",
+    "op": "min",
+    "order": "ascending"
+   },
+   "axis": {
+    "domain": false,
+    "ticks": false,
+    "labelPadding": 6,
+    "labelColor": {
+     "condition": {
+      "test": "datum.value == follow",
+      "value": "#c4532d"
+     },
+     "value": "#5c6470"
+    },
+    "labelFontWeight": {
+     "condition": {
+      "test": "datum.value == follow",
+      "value": "bold"
+     },
+     "value": "normal"
+    }
+   }
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rule",
+    "strokeCap": "round"
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       0,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
+       60
+      ],
+      "labelExpr": "datum.value + '%'",
+      "grid": true,
+      "gridColor": "#eceef1",
+      "domain": false,
+      "tickSize": 0,
+      "orient": "top"
+     },
+     "field": "avg"
+    },
+    "x2": {
+     "field": "top"
+    },
+    "color": {
+     "condition": {
+      "test": "datum.country == follow",
+      "value": "#c4532d"
+     },
+     "value": "#c3cbd5"
+    },
+    "strokeWidth": {
+     "condition": {
+      "test": "datum.country == follow",
+      "value": 2.5
+     },
+     "value": 1.5
+    },
+    "tooltip": {
+     "field": "card",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "fold": [
+      "avg",
+      "top"
+     ],
+     "as": [
+      "measure",
+      "rate"
+     ]
+    },
+    {
+     "calculate": "datum.measure == 'avg' ? 'Average wage' : 'Top rate'",
+     "as": "label"
+    }
+   ],
+   "mark": {
+    "type": "circle",
+    "opacity": 1,
+    "size": 64
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       0,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
+       60
+      ],
+      "labelExpr": "datum.value + '%'",
+      "grid": true,
+      "gridColor": "#eceef1",
+      "domain": false,
+      "tickSize": 0,
+      "orient": "top"
+     },
+     "field": "rate"
+    },
+    "color": {
+     "field": "label",
+     "type": "nominal",
+     "title": null,
+     "scale": {
+      "domain": [
+       "Average wage",
+       "Top rate"
+      ],
+      "range": [
+       "#9db7d5",
+       "#173c72"
+      ]
+     },
+     "legend": {
+      "orient": "top",
+      "direction": "horizontal",
+      "symbolType": "circle",
+      "labelFontSize": 12,
+      "offset": 4,
+      "labelLimit": 300
+     }
+    },
+    "stroke": {
+     "condition": {
+      "test": "datum.country == follow",
+      "value": "#c4532d"
+     },
+     "value": null
+    },
+    "strokeWidth": {
+     "value": 2
+    },
+    "tooltip": {
+     "field": "card",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.country == follow"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "dx": -8,
+    "fontWeight": "bold",
+    "color": "#c4532d"
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       0,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
+       60
+      ],
+      "labelExpr": "datum.value + '%'",
+      "grid": true,
+      "gridColor": "#eceef1",
+      "domain": false,
+      "tickSize": 0,
+      "orient": "top"
+     },
+     "field": "avg"
+    },
+    "text": {
+     "field": "avg",
+     "type": "quantitative",
+     "format": ".0f"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.country == follow"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 8,
+    "fontWeight": "bold",
+    "color": "#c4532d"
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": null,
+     "scale": {
+      "domain": [
+       0,
+       60
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
+       60
+      ],
+      "labelExpr": "datum.value + '%'",
+      "grid": true,
+      "gridColor": "#eceef1",
+      "domain": false,
+      "tickSize": 0,
+      "orient": "top"
+     },
+     "field": "top"
+    },
+    "text": {
+     "field": "top",
+     "type": "quantitative",
+     "format": ".0f"
+    }
+   }
+  }
+ ],
+ "config": {
+  "axisX": {
+   "title": null
+  },
+  "axisY": {
+   "title": null
+  }
+ }
+}

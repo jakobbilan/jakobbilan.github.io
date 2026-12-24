@@ -65,7 +65,7 @@ Google Colab from its link on the page). `js/portfolio.js` loads the charts and 
 
 | Challenge | Charts | Data and how it is accessed |
 | --- | --- | --- |
-| CC1 Hosting | Two charts by Richard Davies (e4e collection), embedded from his repository's raw files | World Inequality Database; US Census Bureau. Map outline: `data/world-110m.json`, a copy of world-atlas 1.1.4 |
+| CC1 Hosting | Two found charts, embedded from their repositories' raw files: the Economics Observatory's Great Gatsby curve (ECOvisualisations) and Richard Davies's US household incomes (e4e collection) | Corak (2013), points traced by the Economics Observatory; `js/portfolio.js` sets Canada to Corak's published 0.19 (traced: 0.25). US Census Bureau |
 | CC2 Building | `cc2a_wid_top1_pretax.json`, `cc2b_uk_marginal_rates.json` | `notebooks/cc2a_wid_download.ipynb` downloads the WID series through the Our World in Data chart API; Economics Observatory raw CSV |
 | CC3 Policy debate | `cc3a_bsyz_components.json`, `cc3b_splinter_bridge.json` | `data/cc3_*.csv`, from Balkir, Saez, Yagan and Zucman (2025) and Splinter (2025) |
 | CC4 Replication | `img/cc4_original.png`, `cc4a_replica.json`, `cc4b_improved.json` | `data/cc4_ft_tax_shares.csv`, from Péligry and Ragot (2025), LIS Working Paper 895, Tables A1a and A1b |
@@ -73,7 +73,7 @@ Google Colab from its link on the page). `js/portfolio.js` loads the charts and 
 | CC6 Loops | `DevolutionDashboard.html`: one embed call in a JavaScript loop, six charts | `data/devolution/*.json`, six series downloaded in a loop (Colab notebook linked on the page) from the PP434 course files, read as raw GitHub files |
 | CC7 Maps | `cc7a_scotland_income_tax_points.json` (coordinates), `cc7b_gm_deprivation.json` (choropleth) | `notebooks/cc7_scotland_points.ipynb`; course files (jhellingsdata/LSE-PP434, week 7) and boundaries (jhellingsdata/map-data) |
 | CC8 Big data | `cc8a_prices.json`, `cc8b_prices.json` | `notebooks/cc8_vat_passthrough.ipynb` reads the course's menu-price files (week 8) at a fixed commit and writes `data/cc8_vat_*` |
-| CC9 Interactivity | `cc9a_top_rates.json` (year slider, country menu), `cc9b_strategic_authority_explorer.json` (menus, year slider) | `notebooks/cc9_top_rates.ipynb` (OECD data via datasets/oecd-personal-income-tax); `data/cc9_strategic_authorities.csv` from the CC6 loop |
+| CC9 Interactivity | `cc9a_top_rates.json` (year slider, country menu), `cc9b_middle_top.json` (year slider, country menu, sort buttons) | `notebooks/cc9_top_rates.ipynb` and `notebooks/cc9b_middle_top.ipynb` (OECD data via datasets/oecd-personal-income-tax) |
 | CC10 Advanced analysis and ML | `cc10a_heatmap.json`, `cc10b_clusters.json` | `notebooks/cc10_council_clusters.ipynb` (scikit-learn: standardised X, k-means, silhouette, PCA) reads the project's data at a fixed commit and writes `data/cc10_*` |
 
 ## Licences

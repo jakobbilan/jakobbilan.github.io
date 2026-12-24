@@ -100,44 +100,29 @@
         return fetch(url, { method: "HEAD" }).then(function (r) { return r.ok; }).catch(function () { return false; });
     }
 
-    // CC1: the two found charts (Richard Davies) keep their content; only display fixes ------------------
-
-    const WORLD_ATLAS = "data/world-110m.json";
+    // CC1: the two found charts (Economics Observatory; Richard Davies): display fixes, and one value corrected ------
 
     const FIXES = {
-        // One colour scale for every year, so a colour means the same Gini in 1980 and 2021; country borders
-        // (the source's stroke colour "gbp(...)" is invalid); one tooltip line per field; full width
-        gini: function (s) {
-            const v = s.vconcat ? s.vconcat[0] : s;
-            // Its data file starts with a byte-order mark, which Vega 5 keeps in the first column's name, so the
-            // lookup by "Country" would find nothing and the map would stay empty: read the file here without it
-            const lookup = v.transform.find(function (t) { return t.lookup === "name"; });
-            const csv = lookup && lookup.from.data.url;
-            const out = Object.assign({ "$schema": s.$schema, params: s.params }, v);
+        // Title in the page; full width; Canada at the 0.19 Corak (2013) publishes, where the source, traced from his
+        // figure, has 0.25 (the fitted line follows); "→" for the arrow emoji in the axis titles; a hover card per country
+        gatsby: function (s) {
+            const out = Object.assign({}, s);
             delete out.title;
             out.width = "container";
-            out.mark = Object.assign({}, v.mark, { stroke: "white", strokeWidth: 0.3 });
-            // five classes in the project's map blues: neighbouring countries' differences show, and a colour
-            // means the same Gini in every year
-            out.encoding = Object.assign({}, v.encoding, {
-                color: Object.assign({}, v.encoding.color, {
-                    scale: { type: "threshold", domain: [0.4, 0.5, 0.6, 0.7],
-                             range: ["#d2deee", "#a3bbdc", "#6f93c6", "#3c66a3", "#173c72"] },
-                    legend: { orient: "left", direction: "vertical", title: "Gini", format: ".1f", symbolType: "square", symbolSize: 140 }
-                }),
-                tooltip: { field: "card", type: "nominal" }
+            out.transform = [
+                { calculate: "toNumber(datum.inequality)", as: "inequality" },
+                { calculate: "datum.country == 'Canada' ? 0.19 : toNumber(datum.elasticity)", as: "elasticity" }
+            ].concat(s.transform || []);
+            out.layer = s.layer.map(function (l) {
+                const type = typeof l.mark === "string" ? l.mark : l.mark && l.mark.type;
+                if (type !== "circle") return l;
+                return Object.assign({}, l, {
+                    transform: (l.transform || []).concat([{ calculate: "{'title': datum.country, 'Income inequality (Gini)': format(datum.inequality, '.0f'),"
+                        + " 'Earnings elasticity': format(datum.elasticity, '.2f')}", as: "card" }]),
+                    encoding: Object.assign({}, l.encoding, { tooltip: { field: "card", type: "nominal" } })
+                });
             });
-            out.transform = out.transform.concat([{ calculate: "{'title': datum.name, 'Gini coefficient': format(datum.Value_N, '.2f')}", as: "card" }]);
-            // the world outline (world-atlas 1.1.4, 110m) is read from this site's copy, so the map does not depend
-            // on unpkg; if the copy is missing, the source's own link stays
-            const outline = v.data && /world-atlas@1\.1\.4\/world\/110m\.json$/.test(v.data.url || "")
-                ? exists(WORLD_ATLAS).then(function (ok) { if (ok) out.data = Object.assign({}, v.data, { url: WORLD_ATLAS }); })
-                : Promise.resolve();
-            if (!csv) return outline.then(function () { return out; });
-            return outline.then(function () { return fetch(csv); }).then(function (r) { return r.text(); }).then(function (text) {
-                lookup.from.data = { values: vega.read(text.replace(/^\uFEFF/, ""), { type: "csv" }) };
-                return out;
-            });
+            return JSON.parse(JSON.stringify(out).replace(/\u27a1\ufe0f?/g, "\u2192"));
         },
         // Full width, title in the page. Each series' colour comes from the data (percentiles as an ordered blue
         // ramp, the median in red, other views in the page's categorical colours), so the legend lists only the
