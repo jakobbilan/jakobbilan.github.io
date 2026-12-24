@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Average house price by English region since the council tax valuation date, as a multiple of its level then or in pounds.",
+  "description": "Average house price by English region since January 1995, as a multiple of its January 1995 level or in pounds. Dotted lines mark Wales's revaluation in April 2005 and England's, due in April 2007 and cancelled.",
   "width": "container",
   "height": 400,
   "padding": {

@@ -76,7 +76,7 @@
                 if (foot) {
                     const note = document.createElement("p");
                     note.className = "chart-status-note";
-                    note.textContent = "The World Bank’s API did not answer, so the chart shows the saved copy of its answer from " + copy.taken + ".";
+                    note.textContent = "The World Bank’s API did not answer, so the chart shows the saved copy of its answer from " + longDate(copy.taken) + ".";
                     foot.insertBefore(note, foot.firstChild);
                 }
                 return copy.answer;
@@ -100,36 +100,29 @@
         return fetch(url, { method: "HEAD" }).then(function (r) { return r.ok; }).catch(function () { return false; });
     }
 
-    // CC1: the two found charts (Economics Observatory; Richard Davies) keep their content; only display fixes ------
+    // CC1: the two found charts (Economics Observatory; Richard Davies): display fixes, and one value corrected ------
 
     const FIXES = {
-        // Title in the page; the two stacked panels share the chart's width (layoutConcat); a hover card per bar
-        // segment with the number of evaluations behind it, which the source shows only in its lower panel
-        decarb: function (s) {
+        // Title in the page; full width; Canada at the 0.19 Corak (2013) publishes, where the source, traced from his
+        // figure, has 0.25 (the fitted line follows); "→" for the arrow emoji in the axis titles; a hover card per country
+        gatsby: function (s) {
             const out = Object.assign({}, s);
             delete out.title;
-            out.usermeta = Object.assign({}, s.usermeta, { concatLayout: { fitVconcat: true, labelRoom: 80 } });
-            const top = out.vconcat[0];
-            const bars = Object.assign({}, top.layer[0]);
-            const keep = bars.transform.filter(function (t) { return !/datum\.a\s*!==?\s*["']total["']/.test(t.filter || ""); });
-            bars.transform = keep.concat([
-                { calculate: "datum.a == 'total' ? toNumber(datum.value) : 0", as: "evaluations" },
-                { joinaggregate: [{ op: "max", field: "evaluations", as: "n" }], groupby: ["cat"] },
-                { filter: "datum.a != 'total'" },
-                { calculate: "{'title': datum.cat, 'Impact': datum.a == 'neg' ? 'negative' : datum.a == 'pos' ? 'positive' : 'none',"
-                    + " 'Share of evaluations': format(datum.value, '.0%'), 'Evaluations': format(datum.n, 'd')}", as: "card" }
-            ]);
-            bars.encoding = Object.assign({}, bars.encoding, { tooltip: { field: "card", type: "nominal" } });
-            // the lower panel hides its x ticks by drawing them white, which shows on the dark page: drop them instead
-            const lower = out.vconcat.slice(1).map(function (panel) {
-                return Object.assign({}, panel, { layer: (panel.layer || []).map(function (l) {
-                    const x = l.encoding && l.encoding.x;
-                    if (!x || !x.axis || String(x.axis.tickColor).toLowerCase() !== "#ffffff") return l;
-                    return Object.assign({}, l, { encoding: Object.assign({}, l.encoding, { x: Object.assign({}, x, { axis: Object.assign({}, x.axis, { ticks: false }) }) }) });
-                }) });
+            out.width = "container";
+            out.transform = [
+                { calculate: "toNumber(datum.inequality)", as: "inequality" },
+                { calculate: "datum.country == 'Canada' ? 0.19 : toNumber(datum.elasticity)", as: "elasticity" }
+            ].concat(s.transform || []);
+            out.layer = s.layer.map(function (l) {
+                const type = typeof l.mark === "string" ? l.mark : l.mark && l.mark.type;
+                if (type !== "circle") return l;
+                return Object.assign({}, l, {
+                    transform: (l.transform || []).concat([{ calculate: "{'title': datum.country, 'Income inequality (Gini)': format(datum.inequality, '.0f'),"
+                        + " 'Earnings elasticity': format(datum.elasticity, '.2f')}", as: "card" }]),
+                    encoding: Object.assign({}, l.encoding, { tooltip: { field: "card", type: "nominal" } })
+                });
             });
-            out.vconcat = [Object.assign({}, top, { layer: [bars].concat(top.layer.slice(1)) })].concat(lower);
-            return out;
+            return JSON.parse(JSON.stringify(out).replace(/\u27a1\ufe0f?/g, "\u2192"));
         },
         // Full width, title in the page. Each series' colour comes from the data (percentiles as an ordered blue
         // ramp, the median in red, other views in the page's categorical colours), so the legend lists only the
@@ -200,12 +193,6 @@
     // Multi-panel charts (CC4, improved): the panels share the width available; on narrow screens they stack
     function layoutConcat(spec, width) {
         const L = spec.usermeta && spec.usermeta.concatLayout;
-        // stacked panels (CC1, found chart 1) take the width available
-        if (L && L.fitVconcat && spec.vconcat) {
-            const w = Math.max(200, width - L.labelRoom);
-            spec.vconcat.forEach(function (panel) { panel.width = w; });
-            return spec;
-        }
         if (!L || !spec.hconcat) return spec;
         if (width < L.stackBelow) {
             spec.vconcat = spec.hconcat;
@@ -371,6 +358,52 @@
 
     // Page: reading progress, the section in view, tooltips on touch screens -----------------------------------
 
+    // In-page jumps land on what was asked for. Each section is a grid, so the top margin of its first heading or
+    // claim stays inside its box: the browser's own jump would line up that empty space under the bar, with the end
+    // of the section before showing above it. Each target's scroll margin cancels the space, for the contents bar,
+    // links in the text, a link opened from elsewhere and the back button alike.
+    function alignJumpTargets() {
+        const ids = new Set(Array.from(document.querySelectorAll('a[href^="#"]')).map(function (link) {
+            return decodeURIComponent(link.hash.slice(1));
+        }).filter(Boolean));
+        const targets = Array.from(ids).map(function (id) {
+            return document.getElementById(id);
+        }).filter(function (target) {
+            // a figure starts with its own top rule, so it lands right already
+            return target && target.tagName !== "FIGURE" && target.firstElementChild;
+        });
+        if (!targets.length) return;
+        function update() {
+            targets.forEach(function (target) {
+                const inner = target.firstElementChild.getBoundingClientRect().top - target.getBoundingClientRect().top;
+                target.style.scrollMarginTop = inner > 1 ? -Math.round(inner) + "px" : "";
+            });
+        }
+        update();
+        let timer = 0;
+        window.addEventListener("resize", function () {
+            clearTimeout(timer);
+            timer = setTimeout(update, 150);
+        });
+        // a page opened at one of these targets lands again once the margins are set, unless the reader has scrolled
+        const opened = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (opened && targets.indexOf(opened) >= 0) {
+            const startY = window.scrollY;
+            window.addEventListener("load", function () {
+                update();
+                if (Math.abs(window.scrollY - startY) < 2) opened.scrollIntoView({ block: "start" });
+            }, { once: true });
+        }
+    }
+
+    // 2026-12-24 → 24 December 2026
+    function longDate(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+            "October", "November", "December"];
+        return m ? Number(m[3]) + " " + months[Number(m[2]) - 1] + " " + m[1] : iso;
+    }
+
     function trackProgress() {
         const bar = document.querySelector(".progress");
         if (!bar) return;
@@ -502,6 +535,7 @@
         });
         trackProgress();
         trackSections();
+        alignJumpTargets();
         wireTooltipDismissal();
         wireSaveButtons();
         showImages();

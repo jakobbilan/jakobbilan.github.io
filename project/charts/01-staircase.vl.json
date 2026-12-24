@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Scatter of England's 6,856 small areas (MSOAs): average home value against the average council tax bill as a share of that value, both on log scales, with the median line and the middle half of areas shaded. Steps light Burnley's and Westminster's areas, fold every area into its council's point, and add flat rates for comparison.",
+  "description": "Scatter of England's 6,856 small areas (MSOAs): average home value against the average council tax bill as a share of that value, both on log scales, with the median line and the middle half of areas shaded. Steps highlight Burnley's and Westminster's areas and add flat rates for comparison.",
   "width": "container",
   "height": 460,
   "padding": {

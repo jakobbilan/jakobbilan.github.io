@@ -1183,6 +1183,44 @@
 
     // Reading progress and current section -------------------------------------------------
 
+    // In-page jumps land on what was asked for. Each section is a grid, so the top margin of its first heading or
+    // claim stays inside its box: the browser's own jump would line up that empty space under the bar, with the end
+    // of the section before showing above it. Each target's scroll margin cancels the space, for the contents bar,
+    // links in the text, a link opened from elsewhere and the back button alike.
+    function alignJumpTargets() {
+        const ids = new Set(Array.from(document.querySelectorAll('a[href^="#"]')).map(function (link) {
+            return decodeURIComponent(link.hash.slice(1));
+        }).filter(Boolean));
+        const targets = Array.from(ids).map(function (id) {
+            return document.getElementById(id);
+        }).filter(function (target) {
+            // a figure starts with its own top rule, so it lands right already
+            return target && target.tagName !== "FIGURE" && target.firstElementChild;
+        });
+        if (!targets.length) return;
+        function update() {
+            targets.forEach(function (target) {
+                const inner = target.firstElementChild.getBoundingClientRect().top - target.getBoundingClientRect().top;
+                target.style.scrollMarginTop = inner > 1 ? -Math.round(inner) + "px" : "";
+            });
+        }
+        update();
+        let timer = 0;
+        window.addEventListener("resize", function () {
+            clearTimeout(timer);
+            timer = setTimeout(update, 150);
+        });
+        // a page opened at one of these targets lands again once the margins are set, unless the reader has scrolled
+        const opened = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (opened && targets.indexOf(opened) >= 0) {
+            const startY = window.scrollY;
+            window.addEventListener("load", function () {
+                update();
+                if (Math.abs(window.scrollY - startY) < 2) opened.scrollIntoView({ block: "start" });
+            }, { once: true });
+        }
+    }
+
     function trackProgress() {
         const bar = document.querySelector(".progress");
         if (!bar) return;
@@ -1288,6 +1326,7 @@
         trackSections();
         wireControls();
         wireJumps();
+        alignJumpTargets();
         wireTooltipDismissal();
         refitOnResize();
 

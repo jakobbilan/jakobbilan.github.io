@@ -1,1 +1,605 @@
-{"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"domainColor": "#4d4d4d", "domainWidth": 0.8, "grid": false, "labelColor": "#1a1a1a", "labelFontSize": 11, "labelPadding": 4, "tickColor": "#4d4d4d", "tickSize": 4, "tickWidth": 0.8, "titleColor": "#1a1a1a", "titleFontSize": 11, "titleFontWeight": "normal", "titlePadding": 8}, "background": "transparent", "font": "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif", "legend": {"columnPadding": 16, "columns": 1, "direction": "vertical", "labelColor": "#1a1a1a", "labelFontSize": 11, "offset": 10, "orient": "bottom-left", "padding": 7, "rowPadding": 5, "strokeColor": "#bdbdbd", "symbolSize": 110, "symbolStrokeWidth": 1.25}, "style": {"label": {"color": "#1a1a1a"}, "note": {"color": "#4d4d4d"}, "zero": {"color": "#1a1a1a"}, "whisker": {"color": "#1a1a1a"}, "bracket": {"color": "#4d4d4d"}, "connector": {"color": "#bdbdbd"}}}, "layer": [{"data": {"name": "data-b66626b4427a4b59e1c8e80aaeb905f7"}, "mark": {"type": "rule", "strokeWidth": 0.8, "style": "zero"}, "encoding": {"x": {"axis": {"labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value < 0 ? '\u2212' + abs(datum.value) : '0'", "title": "Top 400 minus all taxpayers (pp)", "values": [-10, -5, 0, 5, 10, 15, 20]}, "field": "start", "scale": {"domain": [-10, 20], "nice": false, "zero": false}, "type": "quantitative"}}}, {"data": {"name": "data-1997ee957d42d5f0bcaf41a52dce2137"}, "mark": {"type": "bar", "size": 14, "strokeWidth": 1.25}, "encoding": {"fill": {"field": "kind", "legend": {"symbolType": "square", "title": null}, "scale": {"domain": ["Study estimate", "Definition choice", "Assumption", "Data gap"], "range": ["#707070", "#0072b2", "transparent", "rgba(0,114,178,0.25)"]}, "type": "nominal"}, "stroke": {"field": "kind", "legend": {"symbolType": "square", "title": null}, "scale": {"domain": ["Study estimate", "Definition choice", "Assumption", "Data gap"], "range": ["#707070", "#0072b2", "#0072b2", "#0072b2"]}, "type": "nominal"}, "strokeDash": {"field": "kind", "legend": {"symbolType": "square", "title": null}, "scale": {"domain": ["Study estimate", "Definition choice", "Assumption", "Data gap"], "range": [[1, 0], [1, 0], [4, 2], [1, 0]]}, "type": "nominal"}, "tooltip": [{"field": "step", "title": "Step", "type": "nominal"}, {"field": "text", "title": "Change (pp)", "type": "nominal"}, {"field": "gap_text", "title": "Gap after step", "type": "nominal"}, {"field": "note", "title": "What it does", "type": "nominal"}], "x": {"axis": {"labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value < 0 ? '\u2212' + abs(datum.value) : '0'", "title": "Top 400 minus all taxpayers (pp)", "values": [-10, -5, 0, 5, 10, 15, 20]}, "field": "start", "scale": {"domain": [-10, 20], "nice": false, "zero": false}, "type": "quantitative"}, "x2": {"field": "end"}, "y": {"axis": {"labelLimit": 190, "labelPadding": 6}, "field": "step", "scale": {"paddingOuter": 0.3}, "sort": ["BSYZ (2025) estimate", "1. Drop pure capital gains", "2. Split family wealth", "3. Add transfers to income", "4. Add missing state tax", "Splinter (2025) estimate"], "title": null, "type": "nominal"}}}, {"data": {"name": "data-1997ee957d42d5f0bcaf41a52dce2137"}, "mark": {"type": "rule", "strokeWidth": 1, "style": "whisker", "yOffset": 13}, "encoding": {"x": {"field": "gap_lo", "type": "quantitative"}, "x2": {"field": "gap_hi"}, "y": {"axis": {"labelLimit": 190, "labelPadding": 6}, "field": "step", "scale": {"paddingOuter": 0.3}, "sort": ["BSYZ (2025) estimate", "1. Drop pure capital gains", "2. Split family wealth", "3. Add transfers to income", "4. Add missing state tax", "Splinter (2025) estimate"], "title": null, "type": "nominal"}}, "transform": [{"filter": "isValid(datum.gap_lo)"}]}, {"data": {"name": "data-1997ee957d42d5f0bcaf41a52dce2137"}, "mark": {"type": "tick", "size": 6, "style": "whisker", "thickness": 1, "yOffset": 13}, "encoding": {"x": {"field": "pos", "type": "quantitative"}, "y": {"axis": {"labelLimit": 190, "labelPadding": 6}, "field": "step", "scale": {"paddingOuter": 0.3}, "sort": ["BSYZ (2025) estimate", "1. Drop pure capital gains", "2. Split family wealth", "3. Add transfers to income", "4. Add missing state tax", "Splinter (2025) estimate"], "title": null, "type": "nominal"}}, "transform": [{"filter": "isValid(datum.gap_lo)"}, {"fold": ["gap_lo", "gap_hi"], "as": ["bound", "pos"]}]}, {"data": {"name": "data-1997ee957d42d5f0bcaf41a52dce2137"}, "mark": {"type": "text", "align": "left", "dx": 5, "fontSize": 11, "style": "label"}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"field": "end", "type": "quantitative"}, "y": {"axis": {"labelLimit": 190, "labelPadding": 6}, "field": "step", "scale": {"paddingOuter": 0.3}, "sort": ["BSYZ (2025) estimate", "1. Drop pure capital gains", "2. Split family wealth", "3. Add transfers to income", "4. Add missing state tax", "Splinter (2025) estimate"], "title": null, "type": "nominal"}}, "transform": [{"filter": "datum.side == 'right'"}]}, {"data": {"name": "data-1997ee957d42d5f0bcaf41a52dce2137"}, "mark": {"type": "text", "align": "right", "dx": -5, "fontSize": 11, "style": "label"}, "encoding": {"text": {"field": "text", "type": "nominal"}, "x": {"field": "end", "type": "quantitative"}, "y": {"axis": {"labelLimit": 190, "labelPadding": 6}, "field": "step", "scale": {"paddingOuter": 0.3}, "sort": ["BSYZ (2025) estimate", "1. Drop pure capital gains", "2. Split family wealth", "3. Add transfers to income", "4. Add missing state tax", "Splinter (2025) estimate"], "title": null, "type": "nominal"}}, "transform": [{"filter": "datum.side == 'left'"}]}], "autosize": {"contains": "padding", "type": "fit-x"}, "description": "Bridge chart. BSYZ estimate the top 400 pay 6 points less than all taxpayers. Splinter\u2019s four adjustments add 3, 8, 5 and 3 points, ending at 13 points more.", "height": {"step": 40}, "width": "container", "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-b66626b4427a4b59e1c8e80aaeb905f7": [{"start": 0}], "data-1997ee957d42d5f0bcaf41a52dce2137": [{"order": 0, "step": "BSYZ (2025) estimate", "kind": "Study estimate", "top400_rate": 24, "all_rate": 30, "gap_lo": -8.5, "gap_hi": -3.8, "note": "BSYZ baseline 2018\u201320; whisker = BSYZ sensitivity range for the top-400 rate (21.7\u201326.4%) minus 30.2%", "gap": -6, "start": 0, "end": -6, "delta": -6, "side": "left", "text": "\u22126", "gap_text": "\u22126 pp"}, {"order": 1, "step": "1. Drop pure capital gains", "kind": "Definition choice", "top400_rate": 27, "all_rate": 30, "gap_lo": null, "gap_hi": null, "note": "Remove \u201cpure\u201d capital gains from top-400 economic income", "gap": -3, "start": -6, "end": -3, "delta": 3, "side": "right", "text": "+3", "gap_text": "\u22123 pp"}, {"order": 2, "step": "2. Split family wealth", "kind": "Assumption", "top400_rate": 35, "all_rate": 30, "gap_lo": 1.0, "gap_hi": 10.0, "note": "Spread Forbes dynastic family wealth over more tax returns; whisker = Splinter\u2019s alternatives (+4 to +13 pp)", "gap": 5, "start": -3, "end": 5, "delta": 8, "side": "right", "text": "+8", "gap_text": "+5 pp"}, {"order": 3, "step": "3. Add transfers to income", "kind": "Definition choice", "top400_rate": 35, "all_rate": 25, "gap_lo": null, "gap_hi": null, "note": "Count transfers as income and net refundable credits from taxes (all-taxpayer benchmark only)", "gap": 10, "start": 5, "end": 10, "delta": 5, "side": "right", "text": "+5", "gap_text": "+10 pp"}, {"order": 4, "step": "4. Add missing state tax", "kind": "Data gap", "top400_rate": 38, "all_rate": 25, "gap_lo": null, "gap_hi": null, "note": "Impute state income tax missing from returns since the 2018 SALT cap", "gap": 13, "start": 10, "end": 13, "delta": 3, "side": "right", "text": "+3", "gap_text": "+13 pp"}, {"order": 5, "step": "Splinter (2025) estimate", "kind": "Study estimate", "top400_rate": 38, "all_rate": 25, "gap_lo": 9.0, "gap_hi": 19.0, "note": "Splinter baseline; whisker = his alternative family-wealth assumptions (gap +9 to +19 pp)", "gap": 13, "start": 0, "end": 13, "delta": 13, "side": "right", "text": "+13", "gap_text": "+13 pp"}]}}
+{
+  "config": {
+    "view": {
+      "continuousWidth": 300,
+      "continuousHeight": 300,
+      "stroke": null
+    },
+    "axis": {
+      "domainColor": "#4d4d4d",
+      "domainWidth": 0.8,
+      "grid": false,
+      "labelColor": "#1a1a1a",
+      "labelFontSize": 11,
+      "labelPadding": 4,
+      "tickColor": "#4d4d4d",
+      "tickSize": 4,
+      "tickWidth": 0.8,
+      "titleColor": "#1a1a1a",
+      "titleFontSize": 11,
+      "titleFontWeight": "normal",
+      "titlePadding": 8
+    },
+    "axisX": {
+      "grid": false
+    },
+    "axisY": {
+      "domain": true,
+      "grid": false,
+      "ticks": true
+    },
+    "background": "transparent",
+    "font": "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
+    "legend": {
+      "columnPadding": 16,
+      "columns": 1,
+      "direction": "vertical",
+      "labelColor": "#1a1a1a",
+      "labelFontSize": 11,
+      "offset": 10,
+      "orient": "bottom-left",
+      "padding": 7,
+      "rowPadding": 5,
+      "strokeColor": "#bdbdbd",
+      "symbolSize": 110,
+      "symbolStrokeWidth": 1.25
+    },
+    "style": {
+      "label": {
+        "color": "#1a1a1a"
+      },
+      "note": {
+        "color": "#4d4d4d"
+      },
+      "zero": {
+        "color": "#1a1a1a"
+      },
+      "whisker": {
+        "color": "#1a1a1a"
+      },
+      "bracket": {
+        "color": "#4d4d4d"
+      },
+      "connector": {
+        "color": "#bdbdbd"
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "name": "data-b66626b4427a4b59e1c8e80aaeb905f7"
+      },
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 0.8,
+        "style": "zero"
+      },
+      "encoding": {
+        "x": {
+          "axis": {
+            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value < 0 ? '−' + abs(datum.value) : '0'",
+            "title": "Top 400 minus all taxpayers (pp)",
+            "values": [
+              -10,
+              -5,
+              0,
+              5,
+              10,
+              15,
+              20
+            ]
+          },
+          "field": "start",
+          "scale": {
+            "domain": [
+              -10,
+              20
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-1997ee957d42d5f0bcaf41a52dce2137"
+      },
+      "mark": {
+        "type": "bar",
+        "size": 14,
+        "strokeWidth": 1.25
+      },
+      "encoding": {
+        "fill": {
+          "field": "kind",
+          "legend": {
+            "symbolType": "square",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Study estimate",
+              "Definition choice",
+              "Assumption",
+              "Data gap"
+            ],
+            "range": [
+              "#707070",
+              "#0072b2",
+              "transparent",
+              "rgba(0,114,178,0.25)"
+            ]
+          },
+          "type": "nominal"
+        },
+        "stroke": {
+          "field": "kind",
+          "legend": {
+            "symbolType": "square",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Study estimate",
+              "Definition choice",
+              "Assumption",
+              "Data gap"
+            ],
+            "range": [
+              "#707070",
+              "#0072b2",
+              "#0072b2",
+              "#0072b2"
+            ]
+          },
+          "type": "nominal"
+        },
+        "strokeDash": {
+          "field": "kind",
+          "legend": {
+            "symbolType": "square",
+            "title": null
+          },
+          "scale": {
+            "domain": [
+              "Study estimate",
+              "Definition choice",
+              "Assumption",
+              "Data gap"
+            ],
+            "range": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                1,
+                0
+              ]
+            ]
+          },
+          "type": "nominal"
+        },
+        "tooltip": [
+          {
+            "field": "step",
+            "title": "Step",
+            "type": "nominal"
+          },
+          {
+            "field": "text",
+            "title": "Change (pp)",
+            "type": "nominal"
+          },
+          {
+            "field": "gap_text",
+            "title": "Gap after step",
+            "type": "nominal"
+          },
+          {
+            "field": "note",
+            "title": "What it does",
+            "type": "nominal"
+          }
+        ],
+        "x": {
+          "axis": {
+            "labelExpr": "datum.value > 0 ? '+' + datum.value : datum.value < 0 ? '−' + abs(datum.value) : '0'",
+            "title": "Top 400 minus all taxpayers (pp)",
+            "values": [
+              -10,
+              -5,
+              0,
+              5,
+              10,
+              15,
+              20
+            ]
+          },
+          "field": "start",
+          "scale": {
+            "domain": [
+              -10,
+              20
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "end"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 190,
+            "labelPadding": 6
+          },
+          "field": "step",
+          "scale": {
+            "paddingOuter": 0.3
+          },
+          "sort": [
+            "BSYZ (2025) estimate",
+            "1. Drop pure capital gains",
+            "2. Split family wealth",
+            "3. Add transfers to income",
+            "4. Add missing state tax",
+            "Splinter (2025) estimate"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "name": "data-1997ee957d42d5f0bcaf41a52dce2137"
+      },
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 1,
+        "style": "whisker",
+        "yOffset": 13
+      },
+      "encoding": {
+        "x": {
+          "field": "gap_lo",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "gap_hi"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 190,
+            "labelPadding": 6
+          },
+          "field": "step",
+          "scale": {
+            "paddingOuter": 0.3
+          },
+          "sort": [
+            "BSYZ (2025) estimate",
+            "1. Drop pure capital gains",
+            "2. Split family wealth",
+            "3. Add transfers to income",
+            "4. Add missing state tax",
+            "Splinter (2025) estimate"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "isValid(datum.gap_lo)"
+        }
+      ]
+    },
+    {
+      "data": {
+        "name": "data-1997ee957d42d5f0bcaf41a52dce2137"
+      },
+      "mark": {
+        "type": "tick",
+        "size": 6,
+        "style": "whisker",
+        "thickness": 1,
+        "yOffset": 13
+      },
+      "encoding": {
+        "x": {
+          "field": "pos",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 190,
+            "labelPadding": 6
+          },
+          "field": "step",
+          "scale": {
+            "paddingOuter": 0.3
+          },
+          "sort": [
+            "BSYZ (2025) estimate",
+            "1. Drop pure capital gains",
+            "2. Split family wealth",
+            "3. Add transfers to income",
+            "4. Add missing state tax",
+            "Splinter (2025) estimate"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "isValid(datum.gap_lo)"
+        },
+        {
+          "fold": [
+            "gap_lo",
+            "gap_hi"
+          ],
+          "as": [
+            "bound",
+            "pos"
+          ]
+        }
+      ]
+    },
+    {
+      "data": {
+        "name": "data-1997ee957d42d5f0bcaf41a52dce2137"
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 11,
+        "style": "label"
+      },
+      "encoding": {
+        "text": {
+          "field": "text",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "end",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 190,
+            "labelPadding": 6
+          },
+          "field": "step",
+          "scale": {
+            "paddingOuter": 0.3
+          },
+          "sort": [
+            "BSYZ (2025) estimate",
+            "1. Drop pure capital gains",
+            "2. Split family wealth",
+            "3. Add transfers to income",
+            "4. Add missing state tax",
+            "Splinter (2025) estimate"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'right'"
+        }
+      ]
+    },
+    {
+      "data": {
+        "name": "data-1997ee957d42d5f0bcaf41a52dce2137"
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -5,
+        "fontSize": 11,
+        "style": "label"
+      },
+      "encoding": {
+        "text": {
+          "field": "text",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "end",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "labelLimit": 190,
+            "labelPadding": 6
+          },
+          "field": "step",
+          "scale": {
+            "paddingOuter": 0.3
+          },
+          "sort": [
+            "BSYZ (2025) estimate",
+            "1. Drop pure capital gains",
+            "2. Split family wealth",
+            "3. Add transfers to income",
+            "4. Add missing state tax",
+            "Splinter (2025) estimate"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'left'"
+        }
+      ]
+    }
+  ],
+  "autosize": {
+    "contains": "padding",
+    "type": "fit-x"
+  },
+  "description": "Bridge chart. BSYZ estimate the top 400 pay 6 points less than all taxpayers. Splinter’s four adjustments add 3, 8, 5 and 3 points, ending at 13 points more.",
+  "height": {
+    "step": 40
+  },
+  "width": "container",
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
+  "datasets": {
+    "data-b66626b4427a4b59e1c8e80aaeb905f7": [
+      {
+        "start": 0
+      }
+    ],
+    "data-1997ee957d42d5f0bcaf41a52dce2137": [
+      {
+        "order": 0,
+        "step": "BSYZ (2025) estimate",
+        "kind": "Study estimate",
+        "top400_rate": 24,
+        "all_rate": 30,
+        "gap_lo": -8.5,
+        "gap_hi": -3.8,
+        "note": "BSYZ baseline 2018–20; whisker = BSYZ sensitivity range for the top-400 rate (21.7–26.4%) minus 30.2%",
+        "gap": -6,
+        "start": 0,
+        "end": -6,
+        "delta": -6,
+        "side": "left",
+        "text": "−6",
+        "gap_text": "−6 pp"
+      },
+      {
+        "order": 1,
+        "step": "1. Drop pure capital gains",
+        "kind": "Definition choice",
+        "top400_rate": 27,
+        "all_rate": 30,
+        "gap_lo": null,
+        "gap_hi": null,
+        "note": "Remove “pure” capital gains from top-400 economic income",
+        "gap": -3,
+        "start": -6,
+        "end": -3,
+        "delta": 3,
+        "side": "right",
+        "text": "+3",
+        "gap_text": "−3 pp"
+      },
+      {
+        "order": 2,
+        "step": "2. Split family wealth",
+        "kind": "Assumption",
+        "top400_rate": 35,
+        "all_rate": 30,
+        "gap_lo": 1.0,
+        "gap_hi": 10.0,
+        "note": "Spread Forbes dynastic family wealth over more tax returns; whisker = Splinter’s alternatives (+4 to +13 pp)",
+        "gap": 5,
+        "start": -3,
+        "end": 5,
+        "delta": 8,
+        "side": "right",
+        "text": "+8",
+        "gap_text": "+5 pp"
+      },
+      {
+        "order": 3,
+        "step": "3. Add transfers to income",
+        "kind": "Definition choice",
+        "top400_rate": 35,
+        "all_rate": 25,
+        "gap_lo": null,
+        "gap_hi": null,
+        "note": "Count transfers as income and net refundable credits from taxes (all-taxpayer benchmark only)",
+        "gap": 10,
+        "start": 5,
+        "end": 10,
+        "delta": 5,
+        "side": "right",
+        "text": "+5",
+        "gap_text": "+10 pp"
+      },
+      {
+        "order": 4,
+        "step": "4. Add missing state tax",
+        "kind": "Data gap",
+        "top400_rate": 38,
+        "all_rate": 25,
+        "gap_lo": null,
+        "gap_hi": null,
+        "note": "Impute state income tax missing from returns since the 2018 SALT cap",
+        "gap": 13,
+        "start": 10,
+        "end": 13,
+        "delta": 3,
+        "side": "right",
+        "text": "+3",
+        "gap_text": "+13 pp"
+      },
+      {
+        "order": 5,
+        "step": "Splinter (2025) estimate",
+        "kind": "Study estimate",
+        "top400_rate": 38,
+        "all_rate": 25,
+        "gap_lo": 9.0,
+        "gap_hi": 19.0,
+        "note": "Splinter baseline; whisker = his alternative family-wealth assumptions (gap +9 to +19 pp)",
+        "gap": 13,
+        "start": 0,
+        "end": 13,
+        "delta": 13,
+        "side": "right",
+        "text": "+13",
+        "gap_text": "+13 pp"
+      }
+    ]
+  },
+  "usermeta": {
+    "compactBelow": 520,
+    "compactSet": [
+      [
+        "config.legend.orient",
+        "bottom"
+      ],
+      [
+        "config.legend.direction",
+        "vertical"
+      ],
+      [
+        "config.legend.columns",
+        1
+      ],
+      [
+        "config.legend.strokeColor",
+        null
+      ],
+      [
+        "config.legend.padding",
+        0
+      ]
+    ]
+  }
+}

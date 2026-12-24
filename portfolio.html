@@ -25,13 +25,13 @@
         } catch (e) {}
     </script>
     <link rel="stylesheet" href="style.css?v=20261221">
-    <link rel="stylesheet" href="project/css/project.css?v=20261221b">
+    <link rel="stylesheet" href="project/css/project.css?v=20261224">
     <link rel="stylesheet" href="css/portfolio.css?v=20261221b">
-    <link rel="stylesheet" href="project/css/film.css">
+    <link rel="stylesheet" href="project/css/film.css?v=20261224">
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="js/chart-theme.js?v=20261221b" defer></script>
     <script src="js/theme.js?v=20261221" defer></script>
-    <script src="js/portfolio.js?v=20261224" defer></script>
+    <script src="js/portfolio.js?v=20261224d" defer></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -51,7 +51,7 @@
         <div class="hero">
             <h1>Our unequal(ly taxed) world</h1>
             <p class="standfirst">10 coding challenges around inequality and taxation</p>
-            <p class="byline">Updated 16 December 2026<br>
+            <p class="byline">Updated 24 December 2026<br>
                 <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a></p>
         </div>
         <!-- Challenge links, pinned to the top while reading -->
@@ -126,7 +126,7 @@
                 <p>Source: World Inequality Database (WID.world), via the Our World in Data chart API.</p>
                 <p class="chart-actions">
                     <a href="data/cc2a_wid_top1_pretax.csv" download>Data (CSV)</a>
-                    <a href="notebooks/cc2a_wid_download.ipynb">Download notebook</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc2a_wid_download.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc2a_wid_top1_pretax.json">Chart specification</a>
                     <button type="button" data-save="cc2a">Save image</button>
                 </p>
@@ -154,39 +154,22 @@
         <section id="cc3" aria-labelledby="cc3-title">
             <h2 id="cc3-title">CC3. Policy debate</h2>
             <p class="lead" data-maxwords="25"><span class="draft">[Policy topic]</span></p>
-        <figure class="chart wide" id="figure-cc3-1" aria-labelledby="title-figure-cc3-1">
+        <figure class="chart wide size-s" id="figure-cc3-1" aria-labelledby="title-figure-cc3-1">
             <div class="chart-head">
                 <p class="chart-number">CC3, chart 1</p>
-                <h3 class="chart-title" id="title-figure-cc3-1">Total tax rate by wealth group, United States, 2018–20</h3>
-                <p class="chart-subtitle">All taxes at all levels of government, % of economic income</p>
+                <h3 class="chart-title" id="title-figure-cc3-1"><span class="draft">[Headline]</span></h3>
+                <p class="chart-subtitle">Total tax rate of the top 400 minus that of all taxpayers, percentage points, United States, 2018–20</p>
             </div>
-            <div class="chart-body" id="cc3a" data-spec="charts/cc3a_bsyz_components.json" data-height="260 300"
-                role="img" aria-label="Stacked bars of US total tax rates by wealth group: top 100, top 400, next 300 and full population."></div>
+            <div class="chart-body" id="cc3a" data-spec="charts/cc3_bridge.json" data-height="330 420"
+                role="img" aria-label="Bridge chart of the gap between the total tax rate of the 400 wealthiest US tax units and that of all taxpayers, 2018–20. Balkir et al.: 6 points below. Splinter’s four adjustments add 3 points (pure capital gains), 8 (family fortunes split across tax returns, range 4 to 13), 5 (transfers added to all taxpayers’ income) and 3 (missing state income tax), ending 13 points above (range 9 to 19)."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Top 400: the wealthiest ~0.0002% of US tax units (top 100 plus next 300). Dashed line: top labour-income earners, about 45%.</p>
-                <p>Source: Balkir, Saez, Yagan and Zucman (2025), NBER Working Paper 34170, Table 2.</p>
-                <p class="chart-actions">
-                    <a href="data/cc3_bsyz_effective_tax_rates.csv" download>Data (CSV)</a>
-                    <a href="charts/cc3a_bsyz_components.json">Chart specification</a>
-                    <button type="button" data-save="cc3a">Save image</button>
-                </p>
-            </footer>
-        </figure>
-        <figure class="chart wide size-s" id="figure-cc3-2" aria-labelledby="title-figure-cc3-2">
-            <div class="chart-head">
-                <p class="chart-number">CC3, chart 2</p>
-                <h3 class="chart-title" id="title-figure-cc3-2">Splinter’s four adjustments turn the top 400’s below-average tax rate into an above-average one</h3>
-                <p class="chart-subtitle">All taxes as % of income, United States, 2018–20 average: Balkir et al., adjusted by Splinter</p>
-            </div>
-            <div class="chart-body" id="cc3b" data-spec="charts/cc3b_splinter_bridge.json" data-height="300 380"
-                role="img" aria-label="Bridge chart of total tax rates, United States, 2018–20. Full population: 30.2% in Balkir et al., 25% in Splinter, who counts transfers as income and refundable credits as negative taxes. Top 400: 23.8% in Balkir et al. (range 21.7–26.4%); Splinter adds 3 points for removing pure capital gains from income, 8 for splitting family fortunes across tax returns and 3 for likely missing state income taxes, reaching 38% (range 34–44%)."></div>
-            <footer class="chart-foot">
-                <p class="chart-key">Top 400: the wealthiest 0.0002% of tax units, 367 on average. Red: Splinter’s adjustments, in percentage points; outlined: what his income and tax definitions take off the full population’s rate. Ranges: each study’s alternative assumptions.</p>
+                <p class="chart-key">Top 400: the wealthiest 0.0002% of tax units, 367 on average. Steps 1–4: Splinter’s adjustments to Balkir et al.’s estimate, by kind of adjustment. Whiskers: each study’s alternative assumptions.</p>
                 <p>Sources: Balkir, Saez, Yagan and Zucman (2025), <a href="https://www.nber.org/papers/w34170">NBER Working Paper 34170</a>, Table 2 and section 3.4; Splinter (2025), <a href="https://www.davidsplinter.com/BillionaireTaxRate.pdf">Comment on “How Much Tax Do Billionaires Pay?”</a>, Table 1 and appendix.</p>
                 <p class="chart-actions">
-                    <a href="data/cc3_splinter_bridge.csv" download>Data (CSV)</a>
-                    <a href="charts/cc3b_splinter_bridge.json">Chart specification</a>
-                    <button type="button" data-save="cc3b">Save image</button>
+                    <a href="data/cc3_splinter_table1.csv" download>Data (CSV)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc3_charts.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc3_bridge.json">Chart specification</a>
+                    <button type="button" data-save="cc3a">Save image</button>
                 </p>
                 <details class="chart-notes">
                     <summary>Notes and method</summary>
@@ -195,8 +178,28 @@
                     <p>Family fortunes: Splinter argues that Forbes estimates cover whole families; Smith, Zidar and Zwick (2023) count 2,370 adults possibly represented in the 400 entries. In his reading, Balkir et al. assign each fortune to a single tax unit; his baseline gives the top tax units 39% less income and 21% less tax. Other splits he considers add 4 to 13 points instead of 8.</p>
                     <p>State income taxes: from 2018 the federal deduction for state and local taxes was capped at $10,000. Between 2014–17 and 2018–20 the top 400’s reported state income taxes fell 22% in real terms while their ordinary taxable income rose 22%. Splinter assumes these taxes grew with that income: $17bn rather than $11bn.</p>
                     <p>Full population: Splinter adds government transfers such as Social Security to income and subtracts refundable tax credits from taxes, which lowers the rate from 30% to 25%; the top 400 are unaffected.</p>
-                    <p>Splinter reports whole percentages: 24, 27, 35 and 38% for the top 400, 30 and 25% for the full population. The bars run between these levels, starting from Balkir et al.’s 23.8% and 30.2%. Ranges: Balkir et al.’s sensitivity tests (share of capital gains counted, business returns) give 21.7–26.4%; Splinter’s alternative family splits give 34–44%. Neither rate counts charitable giving.</p>
+                    <p>Splinter reports whole percentages: 24, 27, 35 and 38% for the top 400, 30 and 25% for the full population. Chart 1’s gaps are differences of these levels; chart 2 uses Balkir et al.’s unrounded 23.8% and 30.2%. Ranges: Balkir et al.’s sensitivity tests (share of capital gains counted, business returns) give 21.7–26.4%; Splinter’s alternative family splits give 34–44%. Neither rate counts charitable giving.</p>
+                    <p>Kinds of adjustment: a definition choice changes what counts as income or tax; the assumption is how a Forbes fortune is split across tax returns; the data gap is state income tax missing from returns since 2018.</p>
                 </details>
+            </footer>
+        </figure>
+        <figure class="chart wide size-s" id="figure-cc3-2" aria-labelledby="title-figure-cc3-2">
+            <div class="chart-head">
+                <p class="chart-number">CC3, chart 2</p>
+                <h3 class="chart-title" id="title-figure-cc3-2"><span class="draft">[Headline]</span></h3>
+                <p class="chart-subtitle">Total tax rate, %, United States, 2018–20, as each study measures it</p>
+            </div>
+            <div class="chart-body" id="cc3b" data-spec="charts/cc3_dots.json" data-height="220 280"
+                role="img" aria-label="Dot plot of total tax rates in the United States, 2018–20. Balkir et al.: top 400 23.8% (range 21.7–26.4%), all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38% (range 34–44%), top earners 45%. In both studies the top 400 pay less than top earners: 21 points less in Balkir et al., 7 in Splinter."></div>
+            <footer class="chart-foot">
+                <p class="chart-key">Top earners: top labour-income earners in Balkir et al., built from statutory rates; the top 0.01% by income in Splinter. All taxpayers: Splinter adds government transfers to income and subtracts refundable credits from taxes. Whiskers: each study’s range for the top 400. Brackets: top 400 minus top earners.</p>
+                <p>Sources: as chart 1.</p>
+                <p class="chart-actions">
+                    <a href="data/cc3_rates.csv" download>Data (CSV)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc3_charts.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc3_dots.json">Chart specification</a>
+                    <button type="button" data-save="cc3b">Save image</button>
+                </p>
             </footer>
         </figure>
             <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
@@ -322,7 +325,7 @@
                 <p>Sources: ONS pay data and map file via PP434 course files; tax bands from gov.scot and gov.uk; author’s calculations.</p>
                 <p class="chart-actions">
                     <a href="data/cc7_scotland_councils.csv" download>Data (CSV)</a>
-                    <a href="notebooks/cc7_scotland_points.ipynb">Notebook</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc7_scotland_points.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc7a_scotland_income_tax_points.json">Chart specification</a>
                     <button type="button" data-save="cc7a">Save image</button>
                 </p>
@@ -391,9 +394,10 @@
         </section>
         <section id="cc9" aria-labelledby="cc9-title">
             <h2 id="cc9-title">CC9. Interactivity</h2>
-        <figure class="chart wide" id="figure-cc9-1">
+        <figure class="chart wide" id="figure-cc9-1" aria-labelledby="title-figure-cc9-1">
             <div class="chart-head">
                 <p class="chart-number">CC9, interactive chart 1</p>
+                <h3 class="chart-title" id="title-figure-cc9-1"><span class="draft">[Headline]</span></h3>
             </div>
             <div class="chart-body" id="cc9a" data-spec="charts/cc9a_top_rates.json" data-needs="data/cc9_top_rates.csv" data-height="440 420"
                 role="img" aria-label="Scatter plot of 38 OECD countries: the top statutory income tax rate against the earnings where it starts, as a multiple of the average wage on a log scale, with a year slider from 2000 to 2025 and a menu to follow one country's path. In 2025 Denmark's 55.9% starts at 1.2 times the average wage, Austria's 55% at 17.4 times, the United States' 43.7% at 8.7 times and the United Kingdom's 45% at 2.2 times, down from 4.4 times in 2011."></div>
@@ -437,13 +441,15 @@
                     <h3 class="chart-title" id="title-figure-cc10-1"><span class="draft">[Headline]</span></h3>
                     <p class="chart-subtitle">Bill as % of home value, by region and average home value of the area, 2026-27</p>
             </div>
-            <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340" role="img" aria-label="Heatmap of council tax as a share of home value in 2026-27, by English region and by band of average home value in the area: the median runs from 1.42% in the North East’s cheapest areas to 0.19% in London’s areas averaging over £1m. Cells with fewer than five areas are blank."></div>
+            <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340" role="img" aria-label="Heatmap of council tax as a share of home value in 2026-27, by English region and by band of average home value in the area: the median runs from 1.42% in the North East’s cheapest areas to 0.20% in London’s areas averaging over £1m. Cells with fewer than five areas are blank."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Cells: the dwelling-weighted median of bill ÷ value across the small areas (MSOAs) in each region and value band, 2026-27; blank where a cell has fewer than five areas. Sources: as the project page.</p>
+                <p class="chart-key">Cells: the dwelling-weighted median of bill ÷ value across the small areas (MSOAs) in each region and value band, 2026-27; blank where a cell has fewer than five areas.</p>
+                <p>Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, ONS).</p>
                 <p class="chart-actions">
                     <a href="data/cc10_heatmap.csv" download>Data (CSV)</a>
-                    <a href="charts/cc10a_heatmap.json">Chart specification</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc10a_heatmap.json">Chart specification</a>
+                    <button type="button" data-save="cc10a">Save image</button>
                 </p>
             </footer>
         </figure>
@@ -459,10 +465,12 @@
             <div class="chart-body" id="cc10b" data-spec="charts/cc10b_clusters.json" data-height="520 420" role="img" aria-label="Hex map of 296 English council areas in two groups found by clustering five measures: bill as a share of home value, home value, share of homes in Bands A to D, fuel poverty and household income. Group 1, 161 councils, 73% of them in the North and Midlands, pays 0.87% of home value on average; group 2, 135 councils, 93% of them in London, the South and the East, pays 0.55%."></div>
             <footer class="chart-foot">
                 <p class="chart-key">Method: k-means (scikit-learn) on five measures, each standardised to mean 0 and variance 1; k = 2 scored highest on silhouette among k = 2 to 8 (0.44). One principal component holds 78% of the variance. Group 1 has the higher average bill as a share of value.</p>
+                <p>Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, DESNZ, ONS); hexagon layout from Open Innovations.</p>
                 <p class="chart-actions">
                     <a href="data/cc10_clusters.csv" download>Data (CSV)</a>
-                    <a href="charts/cc10b_clusters.json">Chart specification</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc10b_clusters.json">Chart specification</a>
+                    <button type="button" data-save="cc10b">Save image</button>
                 </p>
             </footer>
         </figure>
@@ -474,7 +482,7 @@
                 Splinter, D. (2025), Comment on “How Much Tax Do Billionaires Pay?”, working paper, August.
                 Smith, M., Zidar, O. and Zwick, E. (2023), Top Wealth in America: New Estimates under Heterogeneous Returns, Quarterly Journal of Economics 138(1), 515–573.
                 World Inequality Database (WID.world), via the Our World in Data chart API.
-                Economics Observatory (2025), “Why do some people in Britain face marginal tax rates of over 60 percent?”.
+                Economics Observatory (2025), “Why do some people in Britain face marginal tax rates of over 60 percent?”
                 World Bank, Poverty and Inequality Platform, World Bank Indicators API.
                 Wikipedia, List of countries by tax rates (scraped November 2026).
                 PP434 course data and map files (jhellingsdata/LSE-PP434; jhellingsdata/map-data): ONS, DESNZ and MHCLG statistics, including the English Indices of Deprivation 2025.
@@ -482,12 +490,13 @@
                 OECD, Tax Database (personal income tax: top statutory and marginal tax rate) and Taxing Wages, 2000 to 2025, via datasets/oecd-personal-income-tax on GitHub (CC BY 4.0).
                 LSE Growth Lab, AutoCPI menu prices (photos of menus posted with Google Maps reviews, read by large language models), PP434 week 8 files; HMRC, reduced rate of VAT for hospitality, 2020 to 2022.
                 Corak, M. (2013), Income Inequality, Equality of Opportunity, and Intergenerational Mobility, Journal of Economic Perspectives 27(3), 79–102.
-                Found charts in CC1: Economics Observatory, ECOvisualisations repository on GitHub; Richard Davies, e4e chart collection (RDeconomist.github.io).
+                Found charts in CC1: Economics Observatory, ECOvisualisations repository on GitHub; Richard Davies, e4e chart collection (RDeconomist.github.io); US Census Bureau, household income by percentile.
+                Council tax data for CC10, as on the project page: Valuation Office, MHCLG, HM Land Registry, DESNZ and ONS; Open Innovations, hexagon layout of England’s councils.
                 Sandbu, M. (2026), “How to think about wealth taxation”, Free Lunch, Financial Times, 5 November.
                 Péligry, P. and Ragot, X. (2025), Evolution of Fiscal Systems: Convergence or Divergence?, LIS Working Paper 895.</p>
             <p>Charts made with Vega-Lite; data prepared in Python notebooks. <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a>.</p>
         </footer>
     </main>
-    <script src="project/js/words.js?v=20261221" defer></script>
+    <script src="project/js/words.js?v=20261224" defer></script>
 </body>
 </html>

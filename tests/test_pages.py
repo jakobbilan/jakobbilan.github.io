@@ -7,8 +7,13 @@ chart draws and nothing scrolls sideways.
 
 import functools
 import http.server
+import mimetypes
+import os
 import socketserver
 import threading
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -53,16 +58,57 @@ def offline_noise(text):
     return any(code in text for code in ("ERR_NAME_NOT_RESOLVED", "ERR_INTERNET_DISCONNECTED", "ERR_FAILED"))
 
 
-# CC1 embeds the course's own charts from GitHub, so GitHub stays reachable
-ALLOWED = ("https://raw.githubusercontent.com/", "https://github.com/")
+# Files the pages load from GitHub: CC1 embeds the course's own charts, CC2, CC7 and the dashboard load data
+GITHUB = "https://raw.githubusercontent.com/"
+OWN = GITHUB + "jakobbilan/jakobbilan.github.io/main/"
+_files = {}
+
+
+def github_file(url):
+    """A file a page loads from GitHub. This repository's own come straight from the checkout under test; any other
+    is downloaded once per run, with the workflow's token where there is one. The browser never asks GitHub
+    itself: runners share their addresses, and GitHub turns away a page's many anonymous requests there as 'too
+    many requests', which failed every run of this check until December 2026."""
+    url = url.split("#")[0].split("?")[0]
+    if url.startswith(OWN):
+        path = (ROOT / url[len(OWN):]).resolve()
+        return path.read_bytes() if path.is_file() and ROOT in path.parents else None
+    if url not in _files:
+        _files[url] = download(url)
+    return _files[url]
+
+
+def download(url):
+    token = os.environ.get("GITHUB_TOKEN")
+    for attempt in range(4):
+        headers = {"User-Agent": "jakobbilan-site-check"}
+        if token and attempt < 2:
+            headers["Authorization"] = f"Bearer {token}"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                return response.read()
+        except (urllib.error.URLError, OSError):
+            time.sleep(2 ** attempt)
+    return None
 
 
 def offline(context, site):
-    """Every request to another site (a world map on a CDN, the World Bank's live API) is blocked, apart from
-    GitHub: the checks test this site, and a slow or failing outside service must never turn them red. The rule is
-    set on the browser context, before any page opens, so no request slips past it."""
-    context.route("**/*", lambda route: route.continue_()
-                  if route.request.url.startswith((site,) + ALLOWED) else route.abort())
+    """Every request to another site (a world map on a CDN, the World Bank's live API) is blocked, and files on
+    GitHub are answered from the checkout or a single download: the checks test this site, and a slow or failing
+    outside service must never turn them red. The rule is set on the browser context, before any page opens, so
+    no request slips past it."""
+    def answer(route):
+        url = route.request.url
+        if url.startswith(site):
+            route.continue_()
+            return
+        body = github_file(url) if url.startswith(GITHUB) else None
+        if body is None:
+            route.abort()
+            return
+        kind = mimetypes.guess_type(url.split("?")[0])[0] or "text/plain"
+        route.fulfill(status=200, body=body, headers={"Content-Type": kind, "Access-Control-Allow-Origin": "*"})
+    context.route("**/*", answer)
 
 
 @pytest.mark.parametrize("size", SIZES, ids=["laptop", "phone"])
@@ -87,8 +133,17 @@ def test_page_opens_cleanly(site, browser, name, size):
         page.evaluate(f"window.scrollTo(0, {y})")
         page.wait_for_timeout(80)
         y += height
-    page.wait_for_timeout(2500)
+    # wait for the charts rather than a fixed time, so a slow runner can't fail the check; then a moment more, so
+    # an error from the last chart drawn is caught
     expect = PAGES[name]
+    try:
+        page.wait_for_function("n => document.querySelectorAll('.vega-embed').length >= n",
+                               arg=expect["charts"], timeout=20000)
+        if expect["ready"]:
+            page.wait_for_selector(expect["ready"], state="attached", timeout=20000)
+    except sync_api.TimeoutError:
+        pass  # the checks below say what is missing
+    page.wait_for_timeout(1500)
     assert errors == [], errors
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "the page scrolls sideways"
     drawn = page.evaluate("document.querySelectorAll('.vega-embed').length")
