@@ -473,42 +473,6 @@
         });
     }
 
-    // CC2: the table under chart 1 is filled from the chart's own CSV, so the two always agree. Cells name a
-    // country (data-wid) and a year (data-year, or "latest": the last year with an estimate, shown in brackets)
-    function fillWidTable() {
-        const cells = document.querySelectorAll("[data-wid]");
-        if (!cells.length) return;
-        fetch("data/cc2a_wid_top1_pretax.csv").then(function (response) {
-            if (!response.ok) throw new Error(response.status);
-            return response.text();
-        }).then(function (text) {
-            const lines = text.trim().split(/\r?\n/);
-            const head = lines.shift().split(",");
-            const col = { country: head.indexOf("country"), year: head.indexOf("year"), share: head.indexOf("share") };
-            const series = {};
-            lines.forEach(function (line) {
-                const cell = line.split(",");
-                const share = Number(cell[col.share]);
-                if (!isFinite(share)) return;
-                (series[cell[col.country]] = series[cell[col.country]] || {})[cell[col.year]] = share;
-            });
-            cells.forEach(function (cell) {
-                const values = series[cell.dataset.wid];
-                if (!values) return;
-                const latest = cell.dataset.year === "latest";
-                const year = latest ? String(Math.max.apply(null, Object.keys(values).map(Number))) : cell.dataset.year;
-                if (!(year in values)) return;
-                cell.textContent = values[year].toFixed(1) + "%";
-                if (latest) {
-                    const when = document.createElement("span");
-                    when.className = "facts-year";
-                    when.textContent = " (" + year + ")";
-                    cell.appendChild(when);
-                }
-            });
-        }).catch(function () { /* the dashes stay */ });
-    }
-
     // For the author, in the browser console: text still to write, and the brief's word limits
     function checkText() {
         const drafts = document.querySelectorAll(".draft");
@@ -539,7 +503,6 @@
         wireTooltipDismissal();
         wireSaveButtons();
         showImages();
-        fillWidTable();
         checkText();
         fetchJSON(THEME).catch(function () { return {}; }).then(function (loaded) {
             theme = loaded;

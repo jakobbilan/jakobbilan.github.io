@@ -339,17 +339,6 @@
     border-bottom-color: var(--ink);
 }
 
-/* CC2 table: year headings sit over their right-aligned values */
-.facts-years thead th:not(:first-child) {
-    text-align: right;
-}
-
-/* CC2 table: the year of each country's latest estimate */
-.facts-year {
-    color: var(--ink-3);
-    font-weight: 400;
-}
-
 
 /* Dark: the select arrow in a lighter grey (colours in project/css/project.css) */
 @media (prefers-color-scheme: dark) {

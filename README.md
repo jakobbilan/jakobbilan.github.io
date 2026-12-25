@@ -61,7 +61,7 @@ saved in `project/data/summary.json`.
 
 `portfolio.html` holds challenges CC1 to CC10; CC6 is its own page, `DevolutionDashboard.html`. Charts are Vega-Lite
 specifications in `charts/`, their data in `data/`, and the notebooks that made the data in `notebooks/` (each opens in
-Google Colab from its link on the page). `js/portfolio.js` loads the charts and fills the CC2 table from its CSV.
+Google Colab from its link on the page). `js/portfolio.js` loads the charts.
 
 | Challenge | Charts | Data and how it is accessed |
 | --- | --- | --- |
@@ -69,11 +69,11 @@ Google Colab from its link on the page). `js/portfolio.js` loads the charts and 
 | CC2 Building | `cc2a_wid_top1_pretax.json`, `cc2b_uk_marginal_rates.json` | `notebooks/cc2a_wid_download.ipynb` downloads the WID series through the Our World in Data chart API; Economics Observatory raw CSV |
 | CC3 Policy debate | `cc3_bridge.json`, `cc3_dots.json`, made by `notebooks/cc3_charts.ipynb` (Altair 5.5) | `data/cc3_splinter_table1.csv` (Splinter 2025, Table 1) and `data/cc3_rates.csv` (Balkir, Saez, Yagan and Zucman 2025, Table 2; Splinter 2025) |
 | CC4 Replication | `img/cc4_original.png`, `cc4a_replica.json`, `cc4b_improved.json` | `data/cc4_ft_tax_shares.csv`, from Péligry and Ragot (2025), LIS Working Paper 895, Tables A1a and A1b |
-| CC5 API and scraper | `cc5a_worldbank_top10_live.json` (live World Bank Indicators API), `cc5b_tax_rates_scraped.json` | The API call is in the chart; `data/cc5_worldbank_snapshot.json` is a daily saved copy used if the API does not answer. Scraper: Colab notebook linked on the page, output `data/cc5_tax_rates_tidy.csv` |
+| CC5 API and scraper | `cc5a_worldbank_top10_live.json` (live World Bank Indicators API), `cc5b_tax_rates_scraped.json` | The API call is in the chart; `data/cc5_worldbank_snapshot.json` is a daily saved copy used if the API does not answer. Scraper: Colab notebook linked on the page, output `data/cc5_tax_rates_tidy.csv`, in which six values are corrected by hand to the highest rate their Wikipedia cell lists (Canada's VAT; the top income tax rate of Colombia, the Maldives, Poland, Sweden, and Trinidad and Tobago) |
 | CC6 Loops | `DevolutionDashboard.html`: one embed call in a JavaScript loop, six charts | `data/devolution/*.json`, six series downloaded in a loop (Colab notebook linked on the page) from the PP434 course files, read as raw GitHub files |
 | CC7 Maps | `cc7a_scotland_income_tax_points.json` (coordinates), `cc7b_gm_deprivation.json` (choropleth) | `notebooks/cc7_scotland_points.ipynb`; course files (jhellingsdata/LSE-PP434, week 7) and boundaries (jhellingsdata/map-data) |
 | CC8 Big data | `cc8a_prices.json`, `cc8b_prices.json` | `notebooks/cc8_vat_passthrough.ipynb` reads the course's menu-price files (week 8) at a fixed commit and writes `data/cc8_vat_*` |
-| CC9 Interactivity | `cc9a_top_rates.json` (year slider, country menu), `cc9b_middle_top.json` (year slider, country menu, sort buttons) | `notebooks/cc9_top_rates.ipynb` and `notebooks/cc9b_middle_top.ipynb` (OECD data via datasets/oecd-personal-income-tax) |
+| CC9 Interactivity | `cc9a_top_rates.json` (year slider, country menu), `cc9b_middle_top.json` (year slider, country menu; fitted trend lines) | `notebooks/cc9_top_rates.ipynb` and `notebooks/cc9b_middle_top.ipynb` (OECD data via datasets/oecd-personal-income-tax) |
 | CC10 Advanced analysis and ML | `cc10a_heatmap.json`, `cc10b_clusters.json` | `notebooks/cc10_council_clusters.ipynb` (scikit-learn: standardised X, k-means, silhouette, PCA) reads the project's data at a fixed commit and writes `data/cc10_*` |
 
 ## Licences

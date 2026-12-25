@@ -124,7 +124,7 @@ Canada,No,capital_gains,27.4
 Canada,No,corporate,31.0
 Canada,No,income_top,54.8
 Canada,No,inheritance,0.0
-Canada,No,vat,5.0
+Canada,No,vat,15.0
 Cape Verde,Not listed,corporate,25.0
 Cape Verde,Not listed,income_top,27.5
 Cape Verde,Not listed,vat,15.0
@@ -147,7 +147,7 @@ China,Not listed,inheritance,0.0
 China,Not listed,vat,13.0
 Colombia,Yes,capital_gains,10.0
 Colombia,Yes,corporate,35.0
-Colombia,Yes,income_top,35.0
+Colombia,Yes,income_top,39.0
 Colombia,Yes,vat,19.0
 Comoros,Not listed,corporate,35.0
 Congo,Not listed,corporate,30.0
@@ -396,7 +396,7 @@ Malaysia,Not listed,corporate,24.0
 Malaysia,Not listed,income_top,30.0
 Malaysia,Not listed,vat,10.0
 Maldives,Not listed,corporate,15.0
-Maldives,Not listed,income_top,0.0
+Maldives,Not listed,income_top,15.0
 Maldives,Not listed,vat,6.0
 Mali,Not listed,corporate,30.0
 Malta,Not listed,corporate,35.0
@@ -502,7 +502,7 @@ Pitcairn Islands,Not listed,income_top,0.0
 Pitcairn Islands,Not listed,vat,0.0
 Poland,No,capital_gains,19.0
 Poland,No,corporate,19.0
-Poland,No,income_top,41.0
+Poland,No,income_top,45.0
 Poland,No,inheritance,7.0
 Poland,No,vat,23.0
 Portugal,No,capital_gains,28.0
@@ -610,7 +610,7 @@ Svalbard,Not listed,inheritance,0.0
 Svalbard,Not listed,vat,0.0
 Sweden,No,capital_gains,30.0
 Sweden,No,corporate,20.6
-Sweden,No,income_top,48.0
+Sweden,No,income_top,54.0
 Sweden,No,inheritance,0.0
 Sweden,No,vat,25.0
 Switzerland,Yes,corporate,17.92
@@ -638,7 +638,7 @@ Togo,Not listed,corporate,27.0
 Tokelau,Not listed,corporate,0.0
 Tonga,Not listed,corporate,25.0
 Trinidad and Tobago,Not listed,corporate,30.0
-Trinidad and Tobago,Not listed,income_top,25.0
+Trinidad and Tobago,Not listed,income_top,30.0
 Trinidad and Tobago,Not listed,vat,12.5
 Tunisia,Not listed,corporate,30.0
 Tunisia,Not listed,income_top,35.0

@@ -1,81 +1,19 @@
 {
-  "config": {
-    "view": {
-      "continuousWidth": 300,
-      "continuousHeight": 300,
-      "stroke": null
-    },
-    "axis": {
-      "domainColor": "#4d4d4d",
-      "domainWidth": 0.8,
-      "grid": false,
-      "labelColor": "#1a1a1a",
-      "labelFontSize": 11,
-      "labelPadding": 4,
-      "tickColor": "#4d4d4d",
-      "tickSize": 4,
-      "tickWidth": 0.8,
-      "titleColor": "#1a1a1a",
-      "titleFontSize": 11,
-      "titleFontWeight": "normal",
-      "titlePadding": 8
-    },
-    "axisX": {
-      "grid": false
-    },
-    "axisY": {
-      "domain": true,
-      "grid": false,
-      "ticks": true
-    },
-    "background": "transparent",
-    "font": "'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif",
-    "legend": {
-      "columnPadding": 16,
-      "columns": 3,
-      "direction": "horizontal",
-      "labelColor": "#1a1a1a",
-      "labelFontSize": 11,
-      "orient": "bottom",
-      "rowPadding": 5,
-      "symbolSize": 110,
-      "symbolStrokeWidth": 1.25
-    },
-    "style": {
-      "label": {
-        "color": "#1a1a1a"
-      },
-      "note": {
-        "color": "#4d4d4d"
-      },
-      "zero": {
-        "color": "#1a1a1a"
-      },
-      "whisker": {
-        "color": "#1a1a1a"
-      },
-      "bracket": {
-        "color": "#4d4d4d"
-      },
-      "connector": {
-        "color": "#bdbdbd"
-      }
-    }
-  },
   "layer": [
     {
       "data": {
-        "name": "data-1e044fee55523940b876a53a13909cf9"
+        "name": "data-de770648e902c5920eeb89c840f3f0b0"
       },
       "mark": {
         "type": "rule",
-        "strokeWidth": 0.8,
-        "style": "connector"
+        "color": "#d7dbe0",
+        "strokeWidth": 1.5
       },
       "encoding": {
         "x": {
           "axis": {
-            "title": "Total effective tax rate, 2018–20 (%)",
+            "grid": false,
+            "title": "Total tax rate (%)",
             "values": [
               20,
               25,
@@ -102,14 +40,15 @@
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -119,11 +58,11 @@
     },
     {
       "data": {
-        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
+        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
       },
       "mark": {
         "type": "rule",
-        "color": "#d55e00",
+        "color": "#1f4e8c",
         "strokeWidth": 1.25
       },
       "encoding": {
@@ -136,14 +75,15 @@
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -158,11 +98,11 @@
     },
     {
       "data": {
-        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
+        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
       },
       "mark": {
         "type": "tick",
-        "color": "#d55e00",
+        "color": "#1f4e8c",
         "size": 7,
         "thickness": 1.25
       },
@@ -173,14 +113,15 @@
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -205,18 +146,22 @@
     },
     {
       "data": {
-        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
+        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
       },
       "mark": {
         "type": "point",
         "opacity": 1,
-        "size": 85,
+        "shape": "circle",
+        "size": 90,
         "strokeWidth": 1.5
       },
       "encoding": {
         "fill": {
           "field": "group",
           "legend": {
+            "symbolSize": 90,
+            "symbolStrokeWidth": 1.5,
+            "symbolType": "circle",
             "title": null
           },
           "scale": {
@@ -226,28 +171,9 @@
               "Top earners"
             ],
             "range": [
-              "transparent",
-              "#d55e00",
-              "#009e73"
-            ]
-          },
-          "type": "nominal"
-        },
-        "shape": {
-          "field": "group",
-          "legend": {
-            "title": null
-          },
-          "scale": {
-            "domain": [
-              "All taxpayers",
-              "Top 400",
-              "Top earners"
-            ],
-            "range": [
-              "circle",
-              "circle",
-              "square"
+              "#ffffff",
+              "#1f4e8c",
+              "#5b636d"
             ]
           },
           "type": "nominal"
@@ -255,6 +181,9 @@
         "stroke": {
           "field": "group",
           "legend": {
+            "symbolSize": 90,
+            "symbolStrokeWidth": 1.5,
+            "symbolType": "circle",
             "title": null
           },
           "scale": {
@@ -264,66 +193,55 @@
               "Top earners"
             ],
             "range": [
-              "#707070",
-              "#d55e00",
-              "#009e73"
+              "#5b636d",
+              "#1f4e8c",
+              "#5b636d"
             ]
           },
           "type": "nominal"
         },
-        "tooltip": [
-          {
-            "field": "study",
-            "title": "Study",
-            "type": "nominal"
-          },
-          {
-            "field": "group",
-            "title": "Group",
-            "type": "nominal"
-          },
-          {
-            "field": "label",
-            "title": "Rate (%)",
-            "type": "nominal"
-          },
-          {
-            "field": "definition",
-            "title": "Definition",
-            "type": "nominal"
-          }
-        ],
+        "tooltip": {
+          "field": "card",
+          "type": "nominal"
+        },
         "x": {
           "field": "rate",
           "type": "quantitative"
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
           "type": "nominal"
         }
-      }
+      },
+      "transform": [
+        {
+          "calculate": "{'title': datum.study + ': ' + datum.group, 'Rate (%)': datum.label, 'Definition': datum.definition}",
+          "as": "card"
+        }
+      ]
     },
     {
       "data": {
-        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
+        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
       },
       "mark": {
         "type": "text",
         "baseline": "top",
-        "dy": 9,
-        "fontSize": 10.5,
-        "style": "label"
+        "color": "#16191d",
+        "dy": 10,
+        "fontWeight": 600
       },
       "encoding": {
         "text": {
@@ -336,30 +254,78 @@
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
           "type": "nominal"
         }
-      }
+      },
+      "transform": [
+        {
+          "filter": "datum.group == 'Top 400'"
+        }
+      ]
     },
     {
       "data": {
-        "name": "data-54a58c3535ad29cdbafbe4da98422251"
+        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
+      },
+      "mark": {
+        "type": "text",
+        "baseline": "top",
+        "color": "#5b636d",
+        "dy": 10
+      },
+      "encoding": {
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        },
+        "x": {
+          "field": "rate",
+          "type": "quantitative"
+        },
+        "y": {
+          "axis": {
+            "grid": false,
+            "labelPadding": 10
+          },
+          "field": "study",
+          "scale": {
+            "paddingOuter": 0.1
+          },
+          "sort": [
+            "Balkir et al. (2025)",
+            "Splinter (2025)"
+          ],
+          "title": null,
+          "type": "nominal"
+        }
+      },
+      "transform": [
+        {
+          "filter": "!(datum.group == 'Top 400')"
+        }
+      ]
+    },
+    {
+      "data": {
+        "name": "data-47fb7eb0d06cf806fb529463c930e6b3"
       },
       "mark": {
         "type": "rule",
-        "strokeWidth": 0.8,
-        "style": "bracket",
-        "yOffset": -15
+        "color": "#5b636d",
+        "strokeWidth": 1,
+        "yOffset": -17
       },
       "encoding": {
         "x": {
@@ -371,14 +337,15 @@
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -388,14 +355,14 @@
     },
     {
       "data": {
-        "name": "data-54a58c3535ad29cdbafbe4da98422251"
+        "name": "data-47fb7eb0d06cf806fb529463c930e6b3"
       },
       "mark": {
         "type": "tick",
-        "size": 5,
-        "style": "bracket",
-        "thickness": 0.8,
-        "yOffset": -12.5
+        "color": "#5b636d",
+        "size": 6,
+        "thickness": 1,
+        "yOffset": -14
       },
       "encoding": {
         "x": {
@@ -404,14 +371,15 @@
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -433,14 +401,13 @@
     },
     {
       "data": {
-        "name": "data-54a58c3535ad29cdbafbe4da98422251"
+        "name": "data-47fb7eb0d06cf806fb529463c930e6b3"
       },
       "mark": {
         "type": "text",
         "baseline": "bottom",
-        "dy": -19,
-        "fontSize": 10.5,
-        "style": "note"
+        "color": "#5b636d",
+        "dy": -21
       },
       "encoding": {
         "text": {
@@ -453,14 +420,15 @@
         },
         "y": {
           "axis": {
-            "labelPadding": 6
+            "grid": false,
+            "labelPadding": 10
           },
           "field": "study",
           "scale": {
             "paddingOuter": 0.1
           },
           "sort": [
-            "BSYZ (2025)",
+            "Balkir et al. (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -473,16 +441,16 @@
     "contains": "padding",
     "type": "fit-x"
   },
-  "description": "Dot plot. BSYZ: top 400 23.8%, all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38%, top earners 45%.",
+  "description": "Dot plot. Balkir et al.: top 400 23.8%, all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38%, top earners 45%.",
   "height": {
-    "step": 64
+    "step": 72
   },
   "width": "container",
   "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
   "datasets": {
-    "data-1e044fee55523940b876a53a13909cf9": [
+    "data-de770648e902c5920eeb89c840f3f0b0": [
       {
-        "study": "BSYZ (2025)",
+        "study": "Balkir et al. (2025)",
         "lo": 23.8,
         "hi": 45.0
       },
@@ -492,9 +460,9 @@
         "hi": 45.0
       }
     ],
-    "data-2475498837a2d87dedde7a1a2f881bb4": [
+    "data-569912ae2e64b7983f55eeddf3c9c360": [
       {
-        "study": "BSYZ (2025)",
+        "study": "Balkir et al. (2025)",
         "group": "All taxpayers",
         "rate": 30.2,
         "lo": null,
@@ -504,17 +472,17 @@
         "label": "30.2"
       },
       {
-        "study": "BSYZ (2025)",
+        "study": "Balkir et al. (2025)",
         "group": "Top 400",
         "rate": 23.8,
         "lo": 21.7,
         "hi": 26.4,
         "approx": false,
-        "definition": "Top 0.0002% of tax units (367 in 2018–20); whisker = BSYZ sensitivity range",
+        "definition": "Top 0.0002% of tax units (367 in 2018–20); whisker = Balkir et al. sensitivity range",
         "label": "23.8"
       },
       {
-        "study": "BSYZ (2025)",
+        "study": "Balkir et al. (2025)",
         "group": "Top earners",
         "rate": 45.0,
         "lo": null,
@@ -540,7 +508,7 @@
         "lo": 34.0,
         "hi": 44.0,
         "approx": false,
-        "definition": "BSYZ adjusted in four steps; whisker = alternative family-wealth assumptions",
+        "definition": "Balkir et al. adjusted in four steps; whisker = alternative family-wealth assumptions",
         "label": "38"
       },
       {
@@ -554,9 +522,9 @@
         "label": "45"
       }
     ],
-    "data-54a58c3535ad29cdbafbe4da98422251": [
+    "data-47fb7eb0d06cf806fb529463c930e6b3": [
       {
-        "study": "BSYZ (2025)",
+        "study": "Balkir et al. (2025)",
         "lo": 23.8,
         "hi": 45.0,
         "gap": -21.2,
