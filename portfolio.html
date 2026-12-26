@@ -51,7 +51,7 @@
         <div class="hero">
             <h1>Our unequal(ly taxed) world</h1>
             <p class="standfirst">10 coding challenges around inequality and taxation</p>
-            <p class="byline">Updated 25 December 2026<br>
+            <p class="byline">Updated 26 December 2026<br>
                 <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a></p>
         </div>
         <!-- Challenge links, pinned to the top while reading -->
@@ -443,7 +443,7 @@
                 <p>In-depth analysis of council tax: <a href="project.html">England’s council tax is stuck in 1991</a>.</p>
                 <p class="chart-actions">
                     <a href="data/cc10_heatmap.csv" download>Data (CSV)</a>
-                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Notebook (Colab)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc10a_heatmap.json">Chart specification</a>
                     <button type="button" data-save="cc10a">Save image</button>
                 </p>
@@ -451,22 +451,22 @@
         </figure>
             <h3 class="cc-part">Machine learning</h3>
             <p class="hypothesis" data-maxwords="25"><span class="draft">[Hypothesis]</span></p>
-            <p class="link-row"><a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Colab notebook: k-means clustering of England’s councils</a></p>
+            <p class="link-row"><a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Colab notebook: predicting today’s home values from the 1991 bands</a></p>
         <figure class="chart wide" id="figure-cc10-2" aria-labelledby="title-figure-cc10-2">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 2</p>
                     <h3 class="chart-title" id="title-figure-cc10-2"><span class="draft">[Headline]</span></h3>
-                    <p class="chart-subtitle">England’s councils, one hexagon each, by k-means group (k = 2)</p>
+                    <p class="chart-subtitle">Average home value against what its council tax bands alone predict, by council; rings: region averages</p>
             </div>
-            <div class="chart-body" id="cc10b" data-spec="charts/cc10b_clusters.json" data-height="520 420" role="img" aria-label="Hex map of 296 English council areas in two groups found by clustering five measures: bill as a share of home value, home value, share of homes in Bands A to D, fuel poverty and household income. Group 1, 161 councils, 73% of them in the North and Midlands, pays 0.87% of home value on average; group 2, 135 councils, 93% of them in London, the South and the East, pays 0.55%."></div>
+            <div class="chart-body" id="cc10b" data-spec="charts/cc10b_misses.json" data-height="400 430" role="img" aria-label="Strip chart of England’s 296 councils by region: each council’s average home value against the value predicted from its council tax bands alone. Inner London is furthest above (Hackney +93%), Teesside and the Lancashire coast furthest below (Middlesbrough −39%, Blackpool −36%); region averages run from −18% in the North East to +29% in London."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Method: k-means (scikit-learn) on five measures, each standardised to mean 0 and variance 1; k = 2 scored highest on silhouette among k = 2 to 8 (0.44). One principal component holds 78% of the variance. Group 1 has the higher average bill as a share of value.</p>
-                <p>Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, DESNZ, ONS); hexagon layout from Open Innovations.</p>
+                <p class="chart-key">Model: straight line (scikit-learn), log home value on the log of the area’s average band multiple (bill ÷ Band D); 6,856 small areas (MSOAs); no location input. Predictions from 10-fold cross-validation: R² 0.81, as good as trees and forests (always-the-average: 0). Council: home-weighted mean of its areas’ misses.</p>
+                <p>Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, ONS).</p>
                 <p>In-depth analysis of council tax: <a href="project.html">England’s council tax is stuck in 1991</a>.</p>
                 <p class="chart-actions">
-                    <a href="data/cc10_clusters.csv" download>Data (CSV)</a>
-                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_clusters.ipynb">Notebook (Colab)</a>
-                    <a href="charts/cc10b_clusters.json">Chart specification</a>
+                    <a href="data/cc10_misses.csv" download>Data (CSV)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Notebook (Colab)</a>
+                    <a href="charts/cc10b_misses.json">Chart specification</a>
                     <button type="button" data-save="cc10b">Save image</button>
                 </p>
             </footer>
