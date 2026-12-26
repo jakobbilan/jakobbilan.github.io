@@ -1,24 +1,61 @@
 {
- "k": 2,
- "silhouette": {
-  "2": 0.4411,
-  "3": 0.3489,
-  "4": 0.2568,
-  "5": 0.2793,
-  "6": 0.2725,
-  "7": 0.264,
-  "8": 0.2751
+ "model": "LinearRegression (scikit-learn): log average home value on log average band multiple",
+ "areas": 6856,
+ "councils": 296,
+ "cross_validation": "KFold(n_splits=10, shuffle=True, random_state=434), cross_val_predict",
+ "slope": 2.4463,
+ "intercept": 12.8621,
+ "scores": {
+  "Always the average": {
+   "R2": -0.0002,
+   "error_log_points": 0.4657
+  },
+  "Straight line": {
+   "R2": 0.8088,
+   "error_log_points": 0.2036
+  },
+  "Tree, 4 questions deep": {
+   "R2": 0.8056,
+   "error_log_points": 0.2053
+  },
+  "Tree, no limit": {
+   "R2": 0.636,
+   "error_log_points": 0.281
+  },
+  "Random forest": {
+   "R2": 0.8058,
+   "error_log_points": 0.2052
+  },
+  "Boosted trees": {
+   "R2": 0.8124,
+   "error_log_points": 0.2017
+  }
  },
- "pca_variance": [
-  0.7786,
-  0.1366
- ],
- "features": {
-  "rate_mix": "Bill as share of value",
-  "log_value": "Average home value (log)",
-  "share_ad": "Homes in Bands A\u2013D",
-  "fp_rate": "Households in fuel poverty",
-  "income": "Net household income"
+ "region_miss": {
+  "North East": 0.8161,
+  "North West": 0.9243,
+  "Yorkshire and The Humber": 0.888,
+  "East Midlands": 0.9539,
+  "West Midlands": 0.9356,
+  "East of England": 1.0333,
+  "London": 1.2894,
+  "South East": 0.9992,
+  "South West": 0.9878
+ },
+ "share_within_regions": 0.4885,
+ "checks": {
+  "rank_correlation_with_other_models": {
+   "Tree, 4 questions deep": 0.9811,
+   "Tree, no limit": 0.9062,
+   "Random forest": 0.9833,
+   "Boosted trees": 0.9882
+  },
+  "rank_correlation_without_open_ended_bands": 0.9862,
+  "rank_correlation_regions_with_house_price_index_since_1995": 1.0,
+  "rank_correlation_with_density_within_regions": 0.4946,
+  "coastal_share_all": 0.277,
+  "coastal_share_20_lowest": 0.65,
+  "kmeans_groups_reproduced_by_one_value_cutoff": 0.9595
  },
  "data_commit": "17fb515b0eebaa055994a7065ee04658b9d10f4f"
 }

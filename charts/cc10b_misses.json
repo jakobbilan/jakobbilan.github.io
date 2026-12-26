@@ -1,0 +1,329 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "CC10, chart 2: England's 296 councils by region; for each council, its average home value against the value a cross-validated straight-line model predicts from the council tax bands of its homes alone, with no input on location. Ticks: councils, blue where homes are worth more than their bands predict, red where they are worth less. Rings: region averages, weighted by homes. Labels: the lowest and highest council in each region.",
+ "width": "container",
+ "height": 400,
+ "padding": {
+  "top": 4,
+  "right": 8,
+  "bottom": 4,
+  "left": 4
+ },
+ "data": {
+  "url": "data/cc10_misses.csv",
+  "format": {
+   "parse": {
+    "region_order": "number",
+    "homes": "number",
+    "value": "number",
+    "predicted": "number",
+    "miss": "number",
+    "rate": "number"
+   }
+  }
+ },
+ "transform": [
+  {
+   "calculate": "datum.miss >= 1 ? 'More' : 'Less'",
+   "as": "side"
+  },
+  {
+   "calculate": "(datum.miss >= 1 ? '+' : '−') + format(abs(datum.miss - 1) * 100, '.0f') + '%'",
+   "as": "pct"
+  },
+  {
+   "calculate": "{'title': datum.name + ', ' + datum.region, 'Against the bands’ prediction': datum.pct, 'Average home value': '£' + format(datum.value, ',.0f'), 'Predicted from the bands': '£' + format(datum.predicted, ',.0f'), 'Bill as % of value': format(datum.rate * 100, '.2f') + '%'}",
+   "as": "card"
+  }
+ ],
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "x": 1
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#5b636d",
+    "strokeWidth": 1
+   },
+   "encoding": {
+    "x": {
+     "field": "x",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "tick",
+    "thickness": 2,
+    "size": 22,
+    "opacity": 0.8
+   },
+   "encoding": {
+    "x": {
+     "field": "miss",
+     "type": "quantitative",
+     "scale": {
+      "type": "log",
+      "domain": [
+       0.45,
+       2.4
+      ],
+      "nice": false
+     },
+     "axis": {
+      "values": [
+       0.6,
+       0.8,
+       1,
+       1.25,
+       1.5,
+       2
+      ],
+      "grid": true,
+      "gridDash": [
+       2,
+       3
+      ],
+      "labelExpr": "datum.value == 1 ? '0' : (datum.value > 1 ? '+' : '−') + format(abs(datum.value - 1) * 100, '.0f') + '%'",
+      "title": "Average home value against the value its bands predict"
+     }
+    },
+    "y": {
+     "field": "region",
+     "type": "ordinal",
+     "scale": {
+      "domain": [
+       "North East",
+       "North West",
+       "Yorkshire and The Humber",
+       "East Midlands",
+       "West Midlands",
+       "East of England",
+       "London",
+       "South East",
+       "South West"
+      ]
+     },
+     "title": null,
+     "axis": {
+      "grid": false,
+      "labelPadding": 8
+     }
+    },
+    "color": {
+     "field": "side",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Less",
+       "More"
+      ],
+      "range": [
+       "#c4532d",
+       "#1f4e8c"
+      ]
+     },
+     "legend": {
+      "title": null,
+      "orient": "top",
+      "symbolType": "square",
+      "symbolSize": 90,
+      "labelLimit": 0,
+      "labelExpr": "datum.label == 'More' ? 'Worth more than their bands predict' : 'Worth less than their bands predict'"
+     }
+    },
+    "tooltip": {
+     "field": "card",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "calculate": "datum.homes * log(datum.miss)",
+     "as": "weighted"
+    },
+    {
+     "aggregate": [
+      {
+       "op": "sum",
+       "field": "weighted",
+       "as": "weighted"
+      },
+      {
+       "op": "sum",
+       "field": "homes",
+       "as": "homes"
+      }
+     ],
+     "groupby": [
+      "region"
+     ]
+    },
+    {
+     "calculate": "exp(datum.weighted / datum.homes)",
+     "as": "miss"
+    },
+    {
+     "calculate": "(datum.miss >= 1 ? '+' : '−') + format(abs(datum.miss - 1) * 100, '.0f') + '%'",
+     "as": "pct"
+    },
+    {
+     "calculate": "{'title': datum.region, 'Region average, weighted by homes': datum.pct}",
+     "as": "card"
+    }
+   ],
+   "mark": {
+    "type": "point",
+    "shape": "circle",
+    "filled": true,
+    "fill": "#ffffff",
+    "stroke": "#16191d",
+    "strokeWidth": 2,
+    "size": 70,
+    "opacity": 1
+   },
+   "encoding": {
+    "x": {
+     "field": "miss",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "region",
+     "type": "ordinal"
+    },
+    "tooltip": {
+     "field": "card",
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.end == 'low'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "baseline": "middle",
+    "dx": -7,
+    "fontSize": 11,
+    "color": "#5b636d"
+   },
+   "encoding": {
+    "x": {
+     "field": "miss",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "region",
+     "type": "ordinal"
+    },
+    "text": {
+     "field": "label"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.end == 'high'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "baseline": "middle",
+    "dx": 7,
+    "fontSize": 11,
+    "color": "#5b636d"
+   },
+   "encoding": {
+    "x": {
+     "field": "miss",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "region",
+     "type": "ordinal"
+    },
+    "text": {
+     "field": "label"
+    }
+   }
+  }
+ ],
+ "usermeta": {
+  "compactSet": [
+   [
+    "layer.1.encoding.x.axis.values",
+    [
+     0.6,
+     1,
+     2
+    ]
+   ],
+   [
+    "layer.1.encoding.x.axis.title",
+    "Home value against what its bands predict"
+   ],
+   [
+    "layer.1.encoding.color.legend.direction",
+    "vertical"
+   ],
+   [
+    "layer.1.encoding.y.axis.labelExpr",
+    "datum.value == 'Yorkshire and The Humber' ? 'Yorkshire & Humber' : datum.value"
+   ],
+   [
+    "layer.3.transform.0.filter",
+    "datum.name == 'Middlesbrough'"
+   ],
+   [
+    "layer.3.mark.align",
+    "left"
+   ],
+   [
+    "layer.3.mark.dx",
+    -1
+   ],
+   [
+    "layer.3.mark.dy",
+    -17
+   ],
+   [
+    "layer.3.mark.fontSize",
+    10.5
+   ],
+   [
+    "layer.4.transform.0.filter",
+    "datum.name == 'Hackney'"
+   ],
+   [
+    "layer.4.mark.align",
+    "right"
+   ],
+   [
+    "layer.4.mark.dx",
+    1
+   ],
+   [
+    "layer.4.mark.dy",
+    -17
+   ],
+   [
+    "layer.4.mark.fontSize",
+    10.5
+   ]
+  ]
+ }
+}
