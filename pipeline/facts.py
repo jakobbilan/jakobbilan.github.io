@@ -274,4 +274,13 @@ def slope_marks(msoa):
                 mid = (lo + hi) / 2
                 lo, hi = (mid, hi) if gap(mid) > 0 else (lo, mid)
             marks["theta_equal"] = (lo + hi) / 2
+            # at that slope (the project's recommendation): the share of income in each fifth of areas, and how many
+            # homes are in areas whose average bill falls or rises by more than £1,000
+            raw = msoa.value ** marks["theta_equal"]
+            new = raw * total / (w * raw).sum()
+            homes = w.sum()
+            marks["equal_burden"] = float(np.mean([(new[part.index] * part.dwellings).sum() / (part[denominator] * part.dwellings).sum()
+                                                   for _, part in msoa.groupby("income_group")]))
+            marks["equal_less"] = float((w * (new < msoa.bill)).sum() / homes)
+            marks["equal_rise_1000"] = float((w * (new - msoa.bill > 1000)).sum() / homes)
     return marks

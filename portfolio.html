@@ -51,7 +51,7 @@
         <div class="hero">
             <h1>Our unequal(ly taxed) world</h1>
             <p class="standfirst">10 coding challenges around inequality and taxation</p>
-            <p class="byline">Updated 26 December 2026<br>
+            <p class="byline">Updated 27 December 2026<br>
                 <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a></p>
         </div>
         <!-- Challenge links, pinned to the top while reading -->
@@ -75,7 +75,7 @@
             <div class="chart-head">
                 <p class="chart-number">CC1, found chart 1</p>
                 <h3 class="chart-title" id="title-figure-cc1-1">The Great Gatsby curve</h3>
-                <p class="chart-subtitle">Income inequality and how closely sons’ earnings follow their fathers’, 13 rich countries</p>
+                <p class="chart-subtitle">Income inequality (Gini coefficient) and intergenerational earnings elasticity in 13 rich countries</p>
             </div>
             <div class="chart-body" id="cc1a" style="max-width: 38rem" data-spec="https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/how-can-education-and-skills-contribute-to-levelling-up/visualisation/fig1_inequality.json" data-height="440 320" data-fix="gatsby"
                 role="img" aria-label="Scatter plot of 13 rich countries, income inequality against the intergenerational earnings elasticity, with a fitted line: more unequal countries have less mobility across generations."></div>
@@ -148,11 +148,11 @@
         </section>
         <section id="cc3" aria-labelledby="cc3-title">
             <h2 id="cc3-title">CC3. Policy debate</h2>
-            <p class="lead" data-maxwords="25"><span class="draft">[Policy topic]</span></p>
+            <p class="lead" data-maxwords="25">Balkir, Saez, Yagan and Zucman (BSYZ, 2025) report that the very richest pay lower overall tax rates than everyone else. Splinter (2025) disagrees.</p>
         <figure class="chart wide size-s" id="figure-cc3-1" aria-labelledby="title-figure-cc3-1">
             <div class="chart-head">
                 <p class="chart-number">CC3, chart 1</p>
-                <h3 class="chart-title" id="title-figure-cc3-1"><span class="draft">[Headline]</span></h3>
+                <h3 class="chart-title" id="title-figure-cc3-1">BSYZ (2025) state that the top 400 pay 24%; Splinter (2025) claims 38%.</h3>
                 <p class="chart-subtitle">Total tax rate of the top 400 minus that of all taxpayers, percentage points, United States, 2018–20</p>
             </div>
             <div class="chart-body" id="cc3a" data-spec="charts/cc3_bridge.json" data-height="345 345"
@@ -181,8 +181,8 @@
         <figure class="chart wide size-s" id="figure-cc3-2" aria-labelledby="title-figure-cc3-2">
             <div class="chart-head">
                 <p class="chart-number">CC3, chart 2</p>
-                <h3 class="chart-title" id="title-figure-cc3-2"><span class="draft">[Headline]</span></h3>
-                <p class="chart-subtitle">Total tax rate, %, United States, 2018–20, as each study measures it</p>
+                <h3 class="chart-title" id="title-figure-cc3-2">BSYZ (2025) argue that the top 400 pay less than all taxpayers; Splinter (2025) disagrees. Both report the top 400 paying less than top earners.</h3>
+                <p class="chart-subtitle">Total tax rate, %, United States, 2018–20, as measured by BSYZ (2025) and Splinter (2025)</p>
             </div>
             <div class="chart-body" id="cc3b" data-spec="charts/cc3_dots.json" data-height="235 251"
                 role="img" aria-label="Dot plot of total tax rates in the United States, 2018–20. Balkir et al.: top 400 23.8% (range 21.7–26.4%), all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38% (range 34–44%), top earners 45%. In both studies the top 400 pay less than top earners: 21 points less in Balkir et al., 7 in Splinter."></div>
@@ -197,7 +197,7 @@
                 </p>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
+            <p class="comment" data-maxwords="25">Splinter (2025) increases the top 400’s tax rate as reported by BSYZ (2025) by 14 percentage points through a number of methodological decisions.</p>
         </section>
         <section id="cc4" aria-labelledby="cc4-title">
             <h2 id="cc4-title">CC4. Replication</h2>
@@ -245,7 +245,7 @@
                 </p>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25"><span class="draft">[Explanation]</span></p>
+            <p class="comment" data-maxwords="25">The FT’s stacked bars are hard to compare. I use arrows showing changes from 2006 to 2019 per country, and four panels by tax type.</p>
         </section>
         <section id="cc5" aria-labelledby="cc5-title">
             <h2 id="cc5-title">CC5. Accessing data</h2>
@@ -270,11 +270,11 @@
         </figure>
             <dl class="api">
                 <dt>Base URL</dt>
-                <dd><code>https://api.worldbank.org/v2/</code> <span class="draft">[Base URL description]</span></dd>
+                <dd><code>https://api.worldbank.org/v2/</code>, the World Bank’s Indicators API, v2</dd>
                 <dt>Elements of a call</dt>
-                <dd><span class="draft">[Elements of a call]</span></dd>
+                <dd>For the path: country selection (<code>country/USA;GBR;FRA;DEU;BRA;ZAF</code>) and indicator specification (<code>indicator/SI.DST.10TH.10</code>). Options are JSON format (<code>format=json</code>), all rows on one page (<code>per_page=1000</code>) and the years (<code>date=1990:2025</code>).</dd>
                 <dt>Data returned</dt>
-                <dd><span class="draft">[Data returned]</span></dd>
+                <dd>JSON with paging information and 216 observations in long format (tidy once flattened), one per country and year. These each contain (i) share in <code>value</code> or <code>null</code>, (ii) year as text in <code>date</code>, and (iii) nested country and indicator objects (<code>id</code>: code, <code>value</code>: name).</dd>
                 <dt>Full URL</dt>
                 <dd><a href="https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025"><code>https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025</code></a></dd>
             </dl>
@@ -298,7 +298,7 @@
                 </p>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
+            <p class="comment" data-maxwords="25">This visualisation is based on Wikipedia’s “List of countries by tax rates”, scraped in November 2026 for 233 jurisdictions: five taxes, plus net wealth taxes.</p>
         </section>
         <section id="cc6" aria-labelledby="cc6-title">
             <h2 id="cc6-title">CC6. Loops</h2>
@@ -392,7 +392,7 @@
         <figure class="chart wide" id="figure-cc9-1" aria-labelledby="title-figure-cc9-1">
             <div class="chart-head">
                 <p class="chart-number">CC9, interactive chart 1</p>
-                <h3 class="chart-title" id="title-figure-cc9-1"><span class="draft">[Headline]</span></h3>
+                <h3 class="chart-title" id="title-figure-cc9-1">Since 2000, “tax the rich” has meant taxing fewer of them</h3>
             </div>
             <div class="chart-body" id="cc9a" data-spec="charts/cc9a_top_rates.json" data-needs="data/cc9_top_rates.csv" data-height="440 420"
                 role="img" aria-label="Scatter plot of 38 OECD countries: the top statutory income tax rate against the earnings where it starts, as a multiple of the average wage on a log scale, with a year slider from 2000 to 2025 and a menu to follow one country's path. In 2025 Denmark's 55.9% starts at 1.2 times the average wage, Austria's 55% at 17.4 times, the United States' 43.7% at 8.7 times and the United Kingdom's 45% at 2.2 times, down from 4.4 times in 2011."></div>
@@ -410,13 +410,12 @@
         <figure class="chart wide" id="figure-cc9-2" aria-labelledby="title-figure-cc9-2">
             <div class="chart-head">
                 <p class="chart-number">CC9, interactive chart 2</p>
-                <h3 class="chart-title" id="title-figure-cc9-2">Where the top rate applies to the highest earners, average earners pay less income tax</h3>
-                <p class="chart-subtitle">In 2025, the fitted top rate stays near 45% whether it starts at 1× or 10× the average wage, while income tax on an average wage falls from 21% to 11%</p>
+                <h3 class="chart-title" id="title-figure-cc9-2">Where the top rate applies only to the highest earners, average earners pay less income tax</h3>
             </div>
             <div class="chart-body" id="cc9b" data-spec="charts/cc9b_middle_top.json" data-needs="data/cc9b_middle_top.csv" data-height="440 420"
                 role="img" aria-label="Chart of 38 OECD countries in a chosen year, with a year slider and a country to follow: for each country a vertical line from income tax on an average wage to the top statutory income tax rate, placed by where the top rate starts as a multiple of the average wage on a log scale, with a fitted trend line for each rate. In 2025 the fitted top rate is 45% where it starts at 1 times the average wage and 44% at 10 times; the fitted income tax on an average wage falls from 21% to 11%. Denmark: 35% and 56%, from 1.2 times; Colombia: 0% and 39%, from 52 times; the United Kingdom: 18% and 45%, from 2.2 times."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Each vertical line: one OECD country in the chosen year, from income tax on an average wage (lower dot) to the top rate (upper dot), placed by the gross earnings where the top rate first applies, as a multiple of the country’s average wage (log scale); flat-rate systems sit at “Flat”, as in chart 1. Dashed lines: each rate fitted on the log of that multiple, leaving out single-rate systems. Red: the country you follow. Income tax on an average wage: income tax as % of gross earnings for a single person without children on the average wage. Top rate: the top statutory rate, central and local combined. Social contributions are left out of both.</p>
+                <p class="chart-key">Each vertical line: one OECD country in the chosen year, from income tax on an average wage (lower dot) to the top rate (upper dot), placed by the gross earnings where the top rate first applies, as a multiple of the country’s average wage (log scale); flat-rate systems sit at “Flat”, as in chart 1. Dashed lines: each rate fitted on the log of that multiple, leaving out single-rate systems. Red: the country you follow. Income tax on an average wage: income tax as a share of gross earnings, single person without children, OECD Taxing Wages. Top rate is the top statutory personal income tax rate, combining central and local rates, OECD Tax Database. Social security contributions are left out of both.</p>
                 <p>Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0). France 2013 and Latvia 2025 are left out, as in chart 1.</p>
                 <p class="chart-actions">
                     <a href="data/cc9b_middle_top.csv" download>Data (CSV)</a>
@@ -433,7 +432,7 @@
         <figure class="chart wide" id="figure-cc10-1" aria-labelledby="title-figure-cc10-1">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 1</p>
-                    <h3 class="chart-title" id="title-figure-cc10-1"><span class="draft">[Headline]</span></h3>
+                    <h3 class="chart-title" id="title-figure-cc10-1">England’s council tax is highly regressive: more expensive areas pay lower rates relative to home values than cheaper ones.</h3>
                     <p class="chart-subtitle">Bill as % of home value, by region and average home value of the area, 2026-27</p>
             </div>
             <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340" role="img" aria-label="Heatmap of council tax as a share of home value in 2026-27, by English region and by band of average home value in the area: the median runs from 1.42% in the North East’s cheapest areas to 0.20% in London’s areas averaging over £1m. Cells with fewer than five areas are blank."></div>
@@ -456,7 +455,7 @@
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 2</p>
                     <h3 class="chart-title" id="title-figure-cc10-2"><span class="draft">[Headline]</span></h3>
-                    <p class="chart-subtitle">Average home value against what its council tax bands alone predict, by council; rings: region averages</p>
+                    <p class="chart-subtitle">Average home value against what its council tax bands alone predict, by council; rings and figures in brackets: region averages</p>
             </div>
             <div class="chart-body" id="cc10b" data-spec="charts/cc10b_misses.json" data-height="400 430" role="img" aria-label="Strip chart of England’s 296 councils by region: each council’s average home value against the value predicted from its council tax bands alone. Inner London is furthest above (Hackney +93%), Teesside and the Lancashire coast furthest below (Middlesbrough −39%, Blackpool −36%); region averages run from −18% in the North East to +29% in London."></div>
             <footer class="chart-foot">
@@ -474,7 +473,7 @@
             <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
         </section>
         <footer class="page-foot">
-            <p class="ai-use"><span class="draft">[Use of generative AI: your citation, in your own words, covering all ten challenges including the dashboard: tool and provider, period, what it was used for, and that the text is yours]</span></p>
+            <p class="ai-use">Use of generative AI: Anthropic (2026) Claude [large language model], claude.ai. Used September 2026–January 2027 across all ten challenges, including the devolution dashboard, for code, debugging, data retrieval and cleaning, chart specifications and code documentation, to check and correct my drafts of this page’s text, and to draft chart notes and image descriptions.</p>
             <p><strong>Sources.</strong> Balkir, A., Saez, E., Yagan, D. and Zucman, G. (2025), How Much Tax Do US Billionaires Pay? Evidence from Administrative Data, NBER Working Paper 34170.
                 Splinter, D. (2025), Comment on “How Much Tax Do Billionaires Pay?”, working paper, August.
                 Smith, M., Zidar, O. and Zwick, E. (2023), Top Wealth in America: New Estimates under Heterogeneous Returns, Quarterly Journal of Economics 138(1), 515–573.

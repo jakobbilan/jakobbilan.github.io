@@ -1,6 +1,6 @@
 {
  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
- "description": "CC10, chart 2: England's 296 councils by region; for each council, its average home value against the value a cross-validated straight-line model predicts from the council tax bands of its homes alone, with no input on location. Ticks: councils, blue where homes are worth more than their bands predict, red where they are worth less. Rings: region averages, weighted by homes. Labels: the lowest and highest council in each region.",
+ "description": "CC10, chart 2: England's 296 councils by region; for each council, its average home value against the value a cross-validated straight-line model predicts from the council tax bands of its homes alone, with no input on location. Ticks: councils, blue where homes are worth more than their bands predict, red where they are worth less. Rings and the figures in brackets: region averages, weighted by homes; regions in order of their average. Labels: the lowest and highest council in each region.",
  "width": "container",
  "height": 400,
  "padding": {
@@ -28,12 +28,41 @@
    "as": "side"
   },
   {
-   "calculate": "(datum.miss >= 1 ? '+' : '−') + format(abs(datum.miss - 1) * 100, '.0f') + '%'",
+   "calculate": "(round(abs(datum.miss - 1) * 100) == 0 ? '0%' : (datum.miss >= 1 ? '+' : '−') + format(abs(datum.miss - 1) * 100, '.0f') + '%')",
    "as": "pct"
   },
   {
    "calculate": "{'title': datum.name + ', ' + datum.region, 'Against the bands’ prediction': datum.pct, 'Average home value': '£' + format(datum.value, ',.0f'), 'Predicted from the bands': '£' + format(datum.predicted, ',.0f'), 'Bill as % of value': format(datum.rate * 100, '.2f') + '%'}",
    "as": "card"
+  },
+  {
+   "calculate": "datum.homes * log(datum.miss)",
+   "as": "weighted"
+  },
+  {
+   "joinaggregate": [
+    {
+     "op": "sum",
+     "field": "weighted",
+     "as": "region_weighted"
+    },
+    {
+     "op": "sum",
+     "field": "homes",
+     "as": "region_homes"
+    }
+   ],
+   "groupby": [
+    "region"
+   ]
+  },
+  {
+   "calculate": "exp(datum.region_weighted / datum.region_homes)",
+   "as": "region_avg"
+  },
+  {
+   "calculate": "datum.region + ' (' + (round(abs(datum.region_avg - 1) * 100) == 0 ? '0%' : (datum.region_avg >= 1 ? '+' : '−') + format(abs(datum.region_avg - 1) * 100, '.0f') + '%') + ')'",
+   "as": "region_label"
   }
  ],
  "layer": [
@@ -95,25 +124,18 @@
      }
     },
     "y": {
-     "field": "region",
+     "field": "region_label",
      "type": "ordinal",
-     "scale": {
-      "domain": [
-       "North East",
-       "North West",
-       "Yorkshire and The Humber",
-       "East Midlands",
-       "West Midlands",
-       "East of England",
-       "London",
-       "South East",
-       "South West"
-      ]
+     "sort": {
+      "field": "region_avg",
+      "op": "max",
+      "order": "descending"
      },
      "title": null,
      "axis": {
       "grid": false,
-      "labelPadding": 8
+      "labelPadding": 8,
+      "labelLimit": 260
      }
     },
     "color": {
@@ -147,32 +169,21 @@
   {
    "transform": [
     {
-     "calculate": "datum.homes * log(datum.miss)",
-     "as": "weighted"
-    },
-    {
      "aggregate": [
       {
-       "op": "sum",
-       "field": "weighted",
-       "as": "weighted"
-      },
-      {
-       "op": "sum",
-       "field": "homes",
-       "as": "homes"
+       "op": "max",
+       "field": "region_avg",
+       "as": "miss"
       }
      ],
      "groupby": [
-      "region"
+      "region",
+      "region_label",
+      "region_avg"
      ]
     },
     {
-     "calculate": "exp(datum.weighted / datum.homes)",
-     "as": "miss"
-    },
-    {
-     "calculate": "(datum.miss >= 1 ? '+' : '−') + format(abs(datum.miss - 1) * 100, '.0f') + '%'",
+     "calculate": "(round(abs(datum.miss - 1) * 100) == 0 ? '0%' : (datum.miss >= 1 ? '+' : '−') + format(abs(datum.miss - 1) * 100, '.0f') + '%')",
      "as": "pct"
     },
     {
@@ -196,8 +207,13 @@
      "type": "quantitative"
     },
     "y": {
-     "field": "region",
-     "type": "ordinal"
+     "field": "region_label",
+     "type": "ordinal",
+     "sort": {
+      "field": "region_avg",
+      "op": "max",
+      "order": "descending"
+     }
     },
     "tooltip": {
      "field": "card",
@@ -225,8 +241,13 @@
      "type": "quantitative"
     },
     "y": {
-     "field": "region",
-     "type": "ordinal"
+     "field": "region_label",
+     "type": "ordinal",
+     "sort": {
+      "field": "region_avg",
+      "op": "max",
+      "order": "descending"
+     }
     },
     "text": {
      "field": "label"
@@ -253,8 +274,13 @@
      "type": "quantitative"
     },
     "y": {
-     "field": "region",
-     "type": "ordinal"
+     "field": "region_label",
+     "type": "ordinal",
+     "sort": {
+      "field": "region_avg",
+      "op": "max",
+      "order": "descending"
+     }
     },
     "text": {
      "field": "label"
@@ -281,8 +307,12 @@
     "vertical"
    ],
    [
+    "layer.1.encoding.color.legend.labelExpr",
+    "datum.label == 'More' ? 'Worth more than predicted' : 'Worth less than predicted'"
+   ],
+   [
     "layer.1.encoding.y.axis.labelExpr",
-    "datum.value == 'Yorkshire and The Humber' ? 'Yorkshire & Humber' : datum.value"
+    "replace(datum.value, 'Yorkshire and The Humber', 'Yorkshire & Humber')"
    ],
    [
     "layer.3.transform.0.filter",
