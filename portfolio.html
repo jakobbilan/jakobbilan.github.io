@@ -26,12 +26,12 @@
     </script>
     <link rel="stylesheet" href="style.css?v=20261221">
     <link rel="stylesheet" href="project/css/project.css?v=20261224">
-    <link rel="stylesheet" href="css/portfolio.css?v=20261227">
+    <link rel="stylesheet" href="css/portfolio.css?v=20261228">
     <link rel="stylesheet" href="project/css/film.css?v=20261224">
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="js/chart-theme.js?v=20261221b" defer></script>
     <script src="js/theme.js?v=20261221" defer></script>
-    <script src="js/portfolio.js?v=20261227" defer></script>
+    <script src="js/portfolio.js?v=20261228" defer></script>
 </head>
 <body class="project-page portfolio-page">
     <div class="progress" aria-hidden="true"></div>
@@ -71,21 +71,24 @@
         </nav>
         <section id="cc1" aria-labelledby="cc1-title">
             <h2 id="cc1-title">CC1. Hosting</h2>
-        <figure class="chart wide" id="figure-cc1-1" aria-labelledby="title-figure-cc1-1">
+        <figure class="chart wide size-s" id="figure-cc1-1" aria-labelledby="title-figure-cc1-1">
             <div class="chart-head">
                 <p class="chart-number">CC1, found chart 1</p>
                 <h3 class="chart-title" id="title-figure-cc1-1">The Great Gatsby curve</h3>
                 <p class="chart-subtitle">Income inequality (Gini coefficient) and intergenerational earnings elasticity in 13 rich countries</p>
             </div>
-            <div class="chart-body" id="cc1a" style="max-width: 38rem" data-spec="https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/how-can-education-and-skills-contribute-to-levelling-up/visualisation/fig1_inequality.json" data-height="440 320" data-fix="gatsby"
+            <div class="chart-body" id="cc1a" data-spec="https://raw.githubusercontent.com/EconomicsObservatory/ECOvisualisations/main/articles/how-can-education-and-skills-contribute-to-levelling-up/visualisation/fig1_inequality.json" data-height="440 320" data-fix="gatsby"
                 role="img" aria-label="Scatter plot of 13 rich countries, income inequality against the intergenerational earnings elasticity, with a fitted line: more unequal countries have less mobility across generations."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Chart by the Economics Observatory, from <a href="https://economicsobservatory.com/how-can-education-and-skills-contribute-to-levelling-up">How can education and skills contribute to levelling up?</a> Canada is drawn at Corak’s published 0.19; the source chart, traced from his figure, places it at 0.25.</p>
-                <p>Source: Corak (2013), Journal of Economic Perspectives.</p>
+                <p class="chart-source">Chart by the Economics Observatory, from <a href="https://economicsobservatory.com/how-can-education-and-skills-contribute-to-levelling-up">How can education and skills contribute to levelling up?</a></p>
+                <p class="chart-source">Source: Corak (2013), Journal of Economic Perspectives.</p>
                 <p class="chart-actions">
                     <a href="https://github.com/EconomicsObservatory/ECOvisualisations/blob/main/articles/how-can-education-and-skills-contribute-to-levelling-up/visualisation/fig1_inequality.json">Chart specification</a>
                     <button type="button" data-save="cc1a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc1-1">
+                    <p>Canada is drawn at Corak’s published 0.19; the source chart, traced from his figure, places it at 0.25.</p>
+                </div>
             </footer>
         </figure>
         <figure class="chart wide" id="figure-cc1-2" aria-labelledby="title-figure-cc1-2">
@@ -97,8 +100,8 @@
             <div class="chart-body" id="cc1b" data-spec="https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/e4e/ch3_Work/chart3_12_usIncomesOverTime.json" data-height="320 280" data-fix="incomes"
                 role="img" aria-label="Line chart of US household incomes at the 20th, 40th, 60th, 80th and 95th percentiles and the median, 1967 to 2021."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Chart by Richard Davies (e4e chart collection).</p>
-                <p>Source: US Census Bureau.</p>
+                <p class="chart-source">Chart by Richard Davies (e4e chart collection).</p>
+                <p class="chart-source">Source: US Census Bureau.</p>
                 <p class="chart-actions">
                     <a href="https://github.com/RDeconomist/RDeconomist.github.io/blob/main/charts/e4e/ch3_Work/chart3_12_usIncomesOverTime.json">Chart specification</a>
                     <button type="button" data-save="cc1b">Save image</button>
@@ -117,14 +120,16 @@
             <div class="chart-body" id="cc2a" data-spec="charts/cc2a_wid_top1_pretax.json" data-height="340 280" data-needs="data/cc2a_wid_top1_pretax.csv"
                 role="img" aria-label="Line chart of the top 1% share of pre-tax national income in the United States, the United Kingdom and France since 1910."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Income before taxes and most benefits. Gaps are years without estimates; the UK series starts in 1982.</p>
-                <p>Source: World Inequality Database (WID.world), via the Our World in Data chart API.</p>
+                <p class="chart-source">Source: World Inequality Database (WID.world), via the Our World in Data chart API.</p>
                 <p class="chart-actions">
                     <a href="data/cc2a_wid_top1_pretax.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc2a_wid_download.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc2a_wid_top1_pretax.json">Chart specification</a>
                     <button type="button" data-save="cc2a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc2-1">
+                    <p>Income before taxes and most benefits. Gaps are years without estimates; the UK series starts in 1982.</p>
+                </div>
             </footer>
         </figure>
         <figure class="chart wide" id="figure-cc2-2" aria-labelledby="title-figure-cc2-2">
@@ -136,13 +141,15 @@
             <div class="chart-body" id="cc2b" data-spec="charts/cc2b_uk_marginal_rates.json" data-height="360 320"
                 role="img" aria-label="Stacked step chart of UK marginal rates by gross earnings, by component, with peaks at 53% and 62% without student loans."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Illustrative employee as modelled by the Economics Observatory. Line: total without student loans; grey: student loan repayments, for graduates only.</p>
-                <p>Source: Economics Observatory (2025), “Why do some people in Britain face marginal tax rates of over 60 percent?”</p>
+                <p class="chart-source">Source: Economics Observatory (2025), “Why do some people in Britain face marginal tax rates of over 60 percent?”</p>
                 <p class="chart-actions">
                     <a href="https://github.com/EconomicsObservatory/ECOvisualisations/blob/main/articles/2025-11-19-why-do-some-people-in-britain-face-marginal-tax-rates-of-over-60-percent/data/fig1_marginal_rates.csv">Data (CSV)</a>
                     <a href="charts/cc2b_uk_marginal_rates.json">Chart specification</a>
                     <button type="button" data-save="cc2b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc2-2">
+                    <p>Illustrative employee as modelled by the Economics Observatory. Line: total without student loans; grey: student loan repayments, for graduates only.</p>
+                </div>
             </footer>
         </figure>
         </section>
@@ -158,16 +165,15 @@
             <div class="chart-body" id="cc3a" data-spec="charts/cc3_bridge.json" data-height="345 345"
                 role="img" aria-label="Bridge chart of the gap between the total tax rate of the 400 wealthiest US tax units and that of all taxpayers, 2018–20. BSYZ: 6 points below, the top 400 paying 24%. Splinter’s four adjustments add 3 points (pure capital gains), 8 (family fortunes split across tax returns, range 4 to 13), 5 (transfers added to all taxpayers’ income) and 3 (missing state income tax), ending 13 points above (range 9 to 19), the top 400 paying 38%."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Top 400: the wealthiest 0.0002% of tax units, 367 on average. Steps 1–4: Splinter’s adjustments to BSYZ’s estimate, by kind of adjustment. Whiskers: each study’s alternative assumptions.</p>
-                <p>Sources: Balkir, Saez, Yagan and Zucman (2025), <a href="https://www.nber.org/papers/w34170">NBER Working Paper 34170</a>, Table 2 and section 3.4; Splinter (2025), <a href="https://www.davidsplinter.com/BillionaireTaxRate.pdf">Comment on “How Much Tax Do Billionaires Pay?”</a>, Table 1 and appendix.</p>
+                <p class="chart-source">Sources: Balkir, Saez, Yagan and Zucman (2025), <a href="https://www.nber.org/papers/w34170">NBER Working Paper 34170</a>, Table 2 and section 3.4; Splinter (2025), <a href="https://www.davidsplinter.com/BillionaireTaxRate.pdf">Comment on “How Much Tax Do Billionaires Pay?”</a>, Table 1 and appendix.</p>
                 <p class="chart-actions">
                     <a href="data/cc3_splinter_table1.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc3_charts.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc3_bridge.json">Chart specification</a>
                     <button type="button" data-save="cc3a">Save image</button>
                 </p>
-                <details class="chart-notes">
-                    <summary>Notes and method</summary>
+                <div class="chart-notes" id="notes-cc3-1">
+                    <p>Top 400: the wealthiest 0.0002% of tax units, 367 on average. Steps 1–4: Splinter’s adjustments to BSYZ’s estimate, by kind of adjustment. Whiskers: each study’s alternative assumptions.</p>
                     <p>Both studies divide all taxes, at every level of government, by income, averaged over 2018–20. BSYZ measure income as national income, which counts company profits as their owners’ income, plus half of realized capital gains. Splinter starts from their figures and makes four adjustments (his Table 1): three to the top 400, one to the full population.</p>
                     <p>“Pure” capital gains are realized gains from rising share prices that BSYZ judge not to reflect retained profits, so they count them as income. Splinter treats them as double counting of profits and removes them (about $20bn of the top 400’s $166bn a year) but keeps the tax paid on them. BSYZ (note 10) report that removing the gains and the tax on them together leaves rates virtually unchanged.</p>
                     <p>Family fortunes: Splinter argues that Forbes estimates cover whole families; Smith, Zidar and Zwick (2023) count 2,370 adults possibly represented in the 400 entries. In his reading, BSYZ assign each fortune to a single tax unit; his baseline gives the top tax units 39% less income and 21% less tax. Other splits he considers add 4 to 13 points instead of 8.</p>
@@ -175,7 +181,7 @@
                     <p>Full population: Splinter adds government transfers such as Social Security to income and subtracts refundable tax credits from taxes, which lowers the rate from 30% to 25%; the top 400 are unaffected.</p>
                     <p>Splinter reports whole percentages: 24, 27, 35 and 38% for the top 400, 30 and 25% for the full population. Chart 1’s gaps are differences of these levels; chart 2 uses BSYZ’s unrounded 23.8% and 30.2%. Ranges: BSYZ’s sensitivity tests (share of capital gains counted, business returns) give 21.7–26.4%; Splinter’s alternative family splits give 34–44%. Neither rate counts charitable giving.</p>
                     <p>Kinds of adjustment: a definition choice changes what counts as income or tax; the assumption is how a Forbes fortune is split across tax returns; the data gap is state income tax missing from returns since 2018.</p>
-                </details>
+                </div>
             </footer>
         </figure>
         <figure class="chart wide size-s" id="figure-cc3-2" aria-labelledby="title-figure-cc3-2">
@@ -187,17 +193,22 @@
             <div class="chart-body" id="cc3b" data-spec="charts/cc3_dots.json" data-height="235 251"
                 role="img" aria-label="Dot plot of total tax rates in the United States, 2018–20. BSYZ: top 400 23.8% (range 21.7–26.4%), all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38% (range 34–44%), top earners 45%. In both studies the top 400 pay less than top earners: 21 points less in BSYZ, 7 in Splinter."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Top earners: top labour-income earners in BSYZ, built from statutory rates; the top 0.01% by income in Splinter. All taxpayers: Splinter adds government transfers to income and subtracts refundable credits from taxes. Whiskers: each study’s range for the top 400. Brackets: top 400 minus top earners.</p>
-                <p>Sources: as chart 1.</p>
+                <p class="chart-source">Sources: as chart 1.</p>
                 <p class="chart-actions">
                     <a href="data/cc3_rates.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc3_charts.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc3_dots.json">Chart specification</a>
                     <button type="button" data-save="cc3b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc3-2">
+                    <p>Top earners: top labour-income earners in BSYZ, built from statutory rates; the top 0.01% by income in Splinter. All taxpayers: Splinter adds government transfers to income and subtracts refundable credits from taxes. Whiskers: each study’s range for the top 400. Brackets: top 400 minus top earners.</p>
+                </div>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25">Splinter (2025) increases the top 400’s tax rate as reported by BSYZ (2025) by 14 percentage points through a number of methodological decisions.</p>
+            <div class="note">
+                <p class="note-label">Comment</p>
+                <p class="comment" data-maxwords="25">Splinter (2025) increases the top 400’s tax rate as reported by BSYZ (2025) by 14 percentage points through a number of methodological decisions.</p>
+            </div>
         </section>
         <section id="cc4" aria-labelledby="cc4-title">
             <h2 id="cc4-title">CC4. Replication</h2>
@@ -219,12 +230,15 @@
                 </div>
             </div>
             <footer class="chart-foot">
-                <p class="chart-key">The replica’s data come from the paper’s own table (Tables A1a and A1b: tax take by type, % of GDP, 2006 and 2019), turned into shares of all tax revenue as the FT did. Traced from the image, the FT’s bars matched these figures to within 0.23 percentage points. The FT’s typeface, Metric, is replaced by Helvetica or Arial.</p>
-                <p>Source: Martin Sandbu, <a href="https://www.ft.com/content/3d00ef8c-eec3-4afa-a35f-5ea333bf8bfe">“How to think about wealth taxation”</a>, Free Lunch, <i>Financial Times</i>, 5 November 2026. Data: Péligry and Ragot, <a href="https://www.lisdatacenter.org/wps/liswps/895.pdf">Luxembourg Income Study working paper 895</a>.</p>                <p class="chart-actions">
+                <p class="chart-source">Source: Martin Sandbu, <a href="https://www.ft.com/content/3d00ef8c-eec3-4afa-a35f-5ea333bf8bfe">“How to think about wealth taxation”</a>, Free Lunch, <i>Financial Times</i>, 5 November 2026. Data: Péligry and Ragot, <a href="https://www.lisdatacenter.org/wps/liswps/895.pdf">Luxembourg Income Study working paper 895</a>.</p>
+                <p class="chart-actions">
                     <a href="data/cc4_ft_tax_shares.csv" download>Data (CSV)</a>
                     <a href="charts/cc4a_replica.json">Chart specification</a>
                     <button type="button" data-save="cc4a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc4-1">
+                    <p>The replica’s data come from the paper’s own table (Tables A1a and A1b: tax take by type, % of GDP, 2006 and 2019), turned into shares of all tax revenue as the FT did. Traced from the image, the FT’s bars matched these figures to within 0.23 percentage points. The FT’s typeface, Metric, is replaced by Helvetica or Arial.</p>
+                </div>
             </footer>
         </figure>
         <figure class="chart wide" id="figure-cc4-3" aria-labelledby="title-figure-cc4-3">
@@ -236,20 +250,24 @@
             <div class="chart-body" id="cc4b" data-spec="charts/cc4b_improved.json"
                 role="img" aria-label="Arrow chart of capital taxes as a share of all tax revenue in eight countries, from 2006 to 2019, in four panels on one scale: all capital taxes, corporate income, capital stock and personal capital income; sorted by the change in all capital taxes, which fell in six countries, with corporate income falling in seven."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Capital taxes add up the FT’s three capital categories: corporate income (taxes on the capital income of corporations and the self-employed), personal capital income, and the capital stock, mostly property. Numbers: the change in percentage points. Because the panels share one scale, arrows of equal length are equal changes. A falling share can also mean other taxes grew: Japan’s total tax take rose from 26.7% to 31.5% of GDP.</p>
-                <p>Source: Péligry and Ragot, Luxembourg Income Study working paper 895, Tables A1a and A1b.</p>
+                <p class="chart-source">Source: Péligry and Ragot, Luxembourg Income Study working paper 895, Tables A1a and A1b.</p>
                 <p class="chart-actions">
                     <a href="data/cc4_ft_tax_shares.csv" download>Data (CSV)</a>
                     <a href="charts/cc4b_improved.json">Chart specification</a>
                     <button type="button" data-save="cc4b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc4-3">
+                    <p>Capital taxes add up the FT’s three capital categories: corporate income (taxes on the capital income of corporations and the self-employed), personal capital income, and the capital stock, mostly property. Numbers: the change in percentage points. Because the panels share one scale, arrows of equal length are equal changes. A falling share can also mean other taxes grew: Japan’s total tax take rose from 26.7% to 31.5% of GDP.</p>
+                </div>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25">The FT’s stacked bars are hard to compare. I use arrows showing changes from 2006 to 2019 per country, and four panels by tax type.</p>
+            <div class="note">
+                <p class="note-label">What I changed</p>
+                <p class="comment" data-maxwords="25">The FT’s stacked bars are hard to compare. I use arrows showing changes from 2006 to 2019 per country, and four panels by tax type.</p>
+            </div>
         </section>
         <section id="cc5" aria-labelledby="cc5-title">
             <h2 id="cc5-title">CC5. Accessing data</h2>
-            <div class="part-head"><h3 class="part">API</h3></div>
         <figure class="chart wide" id="figure-cc5-1" aria-labelledby="title-figure-cc5-1">
             <div class="chart-head">
                 <p class="chart-number">CC5, API</p>
@@ -259,16 +277,20 @@
             <div class="chart-body" id="cc5a" data-spec="charts/cc5a_worldbank_top10_live.json" data-fallback="data/cc5_worldbank_snapshot.json" data-height="340 300"
                 role="img" aria-label="Line chart of the income share of the richest 10% in six countries from household surveys, loaded live from the World Bank API."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Household-survey measure of income or consumption. The chart asks the API for the data each time the page opens.</p>
-                <p>Source: World Bank, Poverty and Inequality Platform, indicator SI.DST.10TH.10.</p>
+                <p class="chart-source">Source: World Bank, Poverty and Inequality Platform, indicator SI.DST.10TH.10.</p>
                 <p class="chart-actions">
                     <a href="https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025">API response (JSON)</a>
                     <a href="charts/cc5a_worldbank_top10_live.json">Chart specification</a>
                     <button type="button" data-save="cc5a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc5-1">
+                    <p>Household-survey measure of income or consumption. The chart asks the API for the data each time the page opens.</p>
+                </div>
             </footer>
         </figure>
-            <dl class="api">
+            <div class="note">
+                <p class="note-label">Functional description of the API</p>
+                <dl class="api">
                 <dt>Base URL</dt>
                 <dd><code>https://api.worldbank.org/v2/</code>, the World Bank’s Indicators API, v2</dd>
                 <dt>Elements of a call</dt>
@@ -276,10 +298,9 @@
                 <dt>Data returned</dt>
                 <dd>JSON with paging information and 216 observations in long format (tidy once flattened), one per country and year. These each contain (i) share in <code>value</code> or <code>null</code>, (ii) year as text in <code>date</code>, and (iii) nested country and indicator objects (<code>id</code>: code, <code>value</code>: name).</dd>
                 <dt>Full URL</dt>
-                <dd><a href="https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025"><code>https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025</code></a></dd>
+                <dd><a href="https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025"><code>https://api.worldbank.org/<wbr>v2/<wbr>country/<wbr>USA;GBR;FRA;DEU;BRA;ZAF/<wbr>indicator/<wbr>SI.DST.10TH.10?<wbr>format=json&amp;<wbr>per_page=1000&amp;<wbr>date=1990:2025</code></a></dd>
             </dl>
-            <div class="part-head"><h3 class="part">Scraper</h3>
-                <a class="button-link" href="https://colab.research.google.com/drive/1Hdq6PdRL7Kv3r65Rr5o3wexZfhqOa6se?usp=sharing">Colab notebook: scraping and cleaning the tax-rate table</a></div>
+            </div>
         <figure class="chart wide" id="figure-cc5-2" aria-labelledby="title-figure-cc5-2">
             <div class="chart-head">
                 <p class="chart-number">CC5, scraper</p>
@@ -289,21 +310,42 @@
             <div class="chart-body" id="cc5b" data-spec="charts/cc5b_tax_rates_scraped.json" data-height="380 340" data-needs="data/cc5_tax_rates_tidy.csv"
                 role="img" aria-label="Scatter plot of top income tax rates against VAT or sales tax rates for about 170 jurisdictions, coloured by net wealth tax."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Marginal rates as listed, not effective rates. Scraped and cleaned in the Colab notebook, exported as tidy (long) data.</p>
-                <p>Source: Wikipedia, List of countries by tax rates, scraped November 2026.</p>
+                <p class="chart-source">Source: Wikipedia, List of countries by tax rates, scraped November 2026.</p>
                 <p class="chart-actions">
                     <a href="data/cc5_tax_rates_tidy.csv" download>Data (CSV)</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc5_scraper_tax_rates.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc5b_tax_rates_scraped.json">Chart specification</a>
                     <button type="button" data-save="cc5b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc5-2">
+                    <p>Marginal rates as listed, not effective rates. Scraped and cleaned in the Colab notebook, exported as tidy (long) data.</p>
+                </div>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25">This visualisation is based on Wikipedia’s “List of countries by tax rates”, scraped in November 2026 for 233 jurisdictions: five taxes, plus net wealth taxes.</p>
+            <div class="note">
+                <p class="note-label">Comment</p>
+                <p class="comment" data-maxwords="25">This visualisation is based on Wikipedia’s “List of countries by tax rates”, scraped in November 2026 for 233 jurisdictions: five taxes, plus net wealth taxes.</p>
+            </div>
         </section>
         <section id="cc6" aria-labelledby="cc6-title">
             <h2 id="cc6-title">CC6. Loops</h2>
-            <p class="link-row"><a class="button-link" href="DevolutionDashboard.html">Open the devolution dashboard</a>
-                Six indicators for England’s strategic authorities, 1991 to 2026</p>
+        <figure class="chart wide" id="figure-cc6" aria-labelledby="title-figure-cc6">
+            <div class="chart-head">
+                <p class="chart-number">CC6, dashboard</p>
+                <h3 class="chart-title" id="title-figure-cc6">Six indicators for England’s strategic authorities, 1991 to 2026</h3>
+            </div>
+            <a class="dash-preview" href="DevolutionDashboard.html">
+                <img class="light" src="img/cc6_dashboard_light.webp" width="1400" height="1213" loading="lazy" decoding="async"
+                    alt="Preview of the devolution dashboard: six line charts for England’s strategic authorities since 1991, with Greater Manchester in red and Greater London dashed">
+                <img class="dark" src="img/cc6_dashboard_dark.webp" width="1400" height="1213" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            </a>
+            <footer class="chart-foot">
+                <p class="chart-actions">
+                    <a href="DevolutionDashboard.html">Open the dashboard</a>
+                    <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc6_devolution_loop.ipynb">Notebook (Colab)</a>
+                </p>
+            </footer>
+        </figure>
         </section>
         <section id="cc7" aria-labelledby="cc7-title">
             <h2 id="cc7-title">CC7. Maps</h2>
@@ -316,14 +358,16 @@
             <div class="chart-body" id="cc7a" data-spec="charts/cc7a_scotland_income_tax_points.json" data-height="600 460"
                 role="img" aria-label="Map of Scotland with one circle per council, sized by the extra income tax under Scottish bands and coloured by pay."></div>
             <footer class="chart-foot">
-                <p class="chart-key">One point per council at its latitude and longitude. Circle area: the extra tax; colour: the pay figure. Non-savings income, standard personal allowance.</p>
-                <p>Sources: ONS pay data and map file via PP434 course files; tax bands from gov.scot and gov.uk; author’s calculations.</p>
+                <p class="chart-source">Sources: ONS pay data and map file via PP434 course files; tax bands from gov.scot and gov.uk; author’s calculations.</p>
                 <p class="chart-actions">
                     <a href="data/cc7_scotland_councils.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc7_scotland_points.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc7a_scotland_income_tax_points.json">Chart specification</a>
                     <button type="button" data-save="cc7a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc7-1">
+                    <p>One point per council at its latitude and longitude. Circle area: the extra tax; colour: the pay figure. Non-savings income, standard personal allowance.</p>
+                </div>
             </footer>
         </figure>
         <figure class="chart wide" id="figure-cc7-2" aria-labelledby="title-figure-cc7-2">
@@ -335,12 +379,14 @@
             <div class="chart-body" id="cc7b" data-spec="charts/cc7b_gm_deprivation.json" data-height="500 380" data-renderer="canvas"
                 role="img" aria-label="Choropleth of Greater Manchester's 1,702 neighbourhoods coloured by deprivation decile, with council borders."></div>
             <footer class="chart-foot">
-                <p class="chart-key">1,702 neighbourhoods (LSOAs), coloured through a lookup on their area code; decile 1 is England’s most deprived 10%. Lines: council borders.</p>
-                <p>Sources: MHCLG via PP434 course files; boundaries from jhellingsdata/map-data.</p>
+                <p class="chart-source">Sources: MHCLG via PP434 course files; boundaries from jhellingsdata/map-data.</p>
                 <p class="chart-actions">
                     <a href="charts/cc7b_gm_deprivation.json">Chart specification</a>
                     <button type="button" data-save="cc7b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc7-2">
+                    <p>1,702 neighbourhoods (LSOAs), coloured through a lookup on their area code; decile 1 is England’s most deprived 10%. Lines: council borders.</p>
+                </div>
             </footer>
         </figure>
         </section>
@@ -356,14 +402,16 @@
             <div class="chart-body" id="cc8a" data-spec="charts/cc8a_prices.json" data-needs="data/cc8_vat_quarterly.csv" data-height="380 320"
                 role="img" aria-label="Line chart, 2018 to 2022: prices of the same items in the same pubs. Food and non-alcoholic drinks, and alcohol, move together through the VAT cut; a dashed line, the food price had the cut been passed on in full, sits about 12 points lower."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Repeat-sales index by quarter: each dish or drink compared with itself, at the same pub. 1,536 pubs that sell both food and alcohol; 213,483 prices of 71,133 items. Dashed: the alcohol index times the quarter’s average of (1 + VAT on food) ÷ 1.2. Quarters with fewer than 40 pubs (lockdowns) left out; cider left out (its VAT rate was disputed).</p>
-                <p>Source: LSE Growth Lab, AutoCPI (menu photos); VAT rates: HMRC; author’s calculations.</p>
+                <p class="chart-source">Source: LSE Growth Lab, AutoCPI (menu photos); VAT rates: HMRC; author’s calculations.</p>
                 <p class="chart-actions">
                     <a href="data/cc8_vat_quarterly.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc8_vat_passthrough.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc8a_prices.json">Chart specification</a>
                     <button type="button" data-save="cc8a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc8-1">
+                    <p>Repeat-sales index by quarter: each dish or drink compared with itself, at the same pub. 1,536 pubs that sell both food and alcohol; 213,483 prices of 71,133 items. Dashed: the alcohol index times the quarter’s average of (1 + VAT on food) ÷ 1.2. Quarters with fewer than 40 pubs (lockdowns) left out; cider left out (its VAT rate was disputed).</p>
+                </div>
             </footer>
         </figure>
         <figure class="chart wide" id="figure-cc8-2" aria-labelledby="title-figure-cc8-2">
@@ -375,17 +423,22 @@
             <div class="chart-body" id="cc8b" data-spec="charts/cc8b_prices.json" data-needs="data/cc8_vat_periods.csv" data-height="320 360"
                 role="img" aria-label="Dot chart with 95% intervals for four periods. A pretend cut in July 2018 shows no gap. While VAT on food was 5%, food prices changed by +0.8% relative to alcohol in the same pubs (interval −3.2% to +4.4%), against −12.5% had the cut been passed on in full."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Dots: the change in food and non-alcoholic drink prices minus the change in alcohol prices at the same pubs, against July 2019 to mid-March 2020. Lines: 95% intervals from 1,999 resamples of chains and independent pubs. Shaded: the change full pass-through implies. First row: the same test for a pretend cut two years earlier, a placebo. Last row: food costs rose faster than drink costs in 2022, so it does not isolate the tax.</p>
-                <p>Source: LSE Growth Lab, AutoCPI (menu photos); author’s calculations.</p>
+                <p class="chart-source">Source: LSE Growth Lab, AutoCPI (menu photos); author’s calculations.</p>
                 <p class="chart-actions">
                     <a href="data/cc8_vat_periods.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc8_vat_passthrough.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc8b_prices.json">Chart specification</a>
                     <button type="button" data-save="cc8b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc8-2">
+                    <p>Dots: the change in food and non-alcoholic drink prices minus the change in alcohol prices at the same pubs, against July 2019 to mid-March 2020. Lines: 95% intervals from 1,999 resamples of chains and independent pubs. Shaded: the change full pass-through implies. First row: the same test for a pretend cut two years earlier, a placebo. Last row: food costs rose faster than drink costs in 2022, so it does not isolate the tax.</p>
+                </div>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="50">In 1,536 pubs, food prices followed a similar trend to alcohol prices (for which VAT remained unchanged) rather than becoming 12.5% cheaper, relatively, when VAT on food was reduced to 5%. None of my robustness checks show any significant pass-through.</p>
+            <div class="note">
+                <p class="note-label">Comment</p>
+                <p class="comment" data-maxwords="50">In 1,536 pubs, food prices followed a similar trend to alcohol prices (for which VAT remained unchanged) rather than becoming 12.5% cheaper, relatively, when VAT on food was reduced to 5%. None of my robustness checks show any significant pass-through.</p>
+            </div>
         </section>
         <section id="cc9" aria-labelledby="cc9-title">
             <h2 id="cc9-title">CC9. Interactivity</h2>
@@ -397,14 +450,16 @@
             <div class="chart-body" id="cc9a" data-spec="charts/cc9a_top_rates.json" data-needs="data/cc9_top_rates.csv" data-height="440 420"
                 role="img" aria-label="Scatter plot of 38 OECD countries: the top statutory income tax rate against the earnings where it starts, as a multiple of the average wage on a log scale, with a year slider from 2000 to 2025 and a menu to follow one country's path. In 2025 Denmark's 55.9% starts at 1.2 times the average wage, Austria's 55% at 17.4 times, the United States' 43.7% at 8.7 times and the United Kingdom's 45% at 2.2 times, down from 4.4 times in 2011."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Each dot: one OECD country in the chosen year; red: the country you follow, with its path since 2000. Top statutory personal income tax rate with central and local rates combined, and the gross earnings where it first applies for a single person without children, as a multiple of the country’s average wage (OECD definitions). Flat-rate systems sit at “Flat”. Hover for the threshold in dollars at purchasing power parity, the marginal rate with employee social contributions and the income tax on an average wage.</p>
-                <p>Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0); author’s calculations. France 2013 and Latvia 2025 are left out, as OECD’s published values for them are implausible.</p>
+                <p class="chart-source">Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0); author’s calculations. France 2013 and Latvia 2025 are left out, as OECD’s published values for them are implausible.</p>
                 <p class="chart-actions">
                     <a href="data/cc9_top_rates.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc9_top_rates.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc9a_top_rates.json">Chart specification</a>
                     <button type="button" data-save="cc9a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc9-1">
+                    <p>Each dot: one OECD country in the chosen year; red: the country you follow, with its path since 2000. Top statutory personal income tax rate with central and local rates combined, and the gross earnings where it first applies for a single person without children, as a multiple of the country’s average wage (OECD definitions). Flat-rate systems sit at “Flat”. Hover for the threshold in dollars at purchasing power parity, the marginal rate with employee social contributions and the income tax on an average wage.</p>
+                </div>
             </footer>
         </figure>
         <figure class="chart wide" id="figure-cc9-2" aria-labelledby="title-figure-cc9-2">
@@ -415,66 +470,77 @@
             <div class="chart-body" id="cc9b" data-spec="charts/cc9b_middle_top.json" data-needs="data/cc9b_middle_top.csv" data-height="440 420"
                 role="img" aria-label="Chart of 38 OECD countries in a chosen year, with a year slider and a country to follow: for each country a vertical line from income tax on an average wage to the top statutory income tax rate, placed by where the top rate starts as a multiple of the average wage on a log scale, with a fitted trend line for each rate. In 2025 the fitted top rate is 45% where it starts at 1 times the average wage and 44% at 10 times; the fitted income tax on an average wage falls from 21% to 11%. Denmark: 35% and 56%, from 1.2 times; Colombia: 0% and 39%, from 52 times; the United Kingdom: 18% and 45%, from 2.2 times."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Each vertical line: one OECD country in the chosen year, from income tax on an average wage (lower dot) to the top rate (upper dot), placed by the gross earnings where the top rate first applies, as a multiple of the country’s average wage (log scale); flat-rate systems sit at “Flat”, as in chart 1. Dashed lines: each rate fitted on the log of that multiple, leaving out flat-rate systems. Red: the country you follow. Income tax on an average wage: income tax as a share of gross earnings, single person without children, OECD Taxing Wages. Top rate: the top statutory personal income tax rate, combining central and local rates, OECD Tax Database. Social security contributions are left out of both.</p>
-                <p>Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0). France 2013 and Latvia 2025 are left out, as in chart 1.</p>
+                <p class="chart-source">Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0). France 2013 and Latvia 2025 are left out, as in chart 1.</p>
                 <p class="chart-actions">
                     <a href="data/cc9b_middle_top.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc9b_middle_top.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc9b_middle_top.json">Chart specification</a>
                     <button type="button" data-save="cc9b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc9-2">
+                    <p>Each vertical line: one OECD country in the chosen year, from income tax on an average wage (lower dot) to the top rate (upper dot), placed by the gross earnings where the top rate first applies, as a multiple of the country’s average wage (log scale); flat-rate systems sit at “Flat”, as in chart 1. Dashed lines: each rate fitted on the log of that multiple, leaving out flat-rate systems. Red: the country you follow. Income tax on an average wage: income tax as a share of gross earnings, single person without children, OECD Taxing Wages. Top rate: the top statutory personal income tax rate, combining central and local rates, OECD Tax Database. Social security contributions are left out of both.</p>
+                </div>
             </footer>
         </figure>
         </section>
         <section id="cc10" aria-labelledby="cc10-title">
             <h2 id="cc10-title">CC10. Advanced analysis and machine learning</h2>
-            <div class="part-head"><h3 class="part">Advanced analytics chart</h3></div>
         <figure class="chart wide" id="figure-cc10-1" aria-labelledby="title-figure-cc10-1">
             <div class="chart-head">
-                <p class="chart-number">CC10, chart 1</p>
+                <p class="chart-number">CC10, advanced analytics chart</p>
                     <h3 class="chart-title" id="title-figure-cc10-1">England’s council tax is highly regressive: more expensive areas pay lower rates relative to home values than cheaper ones</h3>
                     <p class="chart-subtitle">Bill as % of home value, by region and average home value of the area, 2026-27</p>
             </div>
             <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340" role="img" aria-label="Heatmap of council tax as a share of home value in 2026-27, by English region and by band of average home value in the area: the median runs from 1.42% in the North East’s cheapest areas to 0.20% in London’s areas averaging over £1m. Cells with fewer than five areas are blank."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Cells: the dwelling-weighted median of bill ÷ value across the small areas (MSOAs) in each region and value band, 2026-27; blank where a cell has fewer than five areas.</p>
-                <p>Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, ONS).</p>
-                <p>In-depth analysis of council tax: <a href="project.html">England’s council tax is stuck in 1991</a>.</p>
+                <p class="chart-source">Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, ONS).</p>
+                <p class="chart-source">In-depth analysis of council tax: <a href="project.html">England’s council tax is stuck in 1991</a>.</p>
                 <p class="chart-actions">
                     <a href="data/cc10_heatmap.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc10a_heatmap.json">Chart specification</a>
                     <button type="button" data-save="cc10a">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc10-1">
+                    <p>Cells: the dwelling-weighted median of bill ÷ value across the small areas (MSOAs) in each region and value band, 2026-27; blank where a cell has fewer than five areas.</p>
+                </div>
             </footer>
         </figure>
-            <div class="part-head"><h3 class="part">Machine learning</h3>
-                <a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Colab notebook: predicting today’s home values from the 1991 bands</a></div>
-            <p class="hypothesis" data-maxwords="25">Bands are based on 1991 values; I expect large cities to have a higher value than their bands suggest, lower for others, especially coastal areas.</p>
+            <div class="note">
+                <p class="note-label">Hypothesis</p>
+                <p class="hypothesis" data-maxwords="25">Bands are based on 1991 values; I expect large cities to have a higher value than their bands suggest, lower for others, especially coastal areas.</p>
+            </div>
         <figure class="chart wide" id="figure-cc10-2" aria-labelledby="title-figure-cc10-2">
             <div class="chart-head">
-                <p class="chart-number">CC10, chart 2</p>
+                <p class="chart-number">CC10, machine learning chart</p>
                     <h3 class="chart-title" id="title-figure-cc10-2">Half of the variation between councils is within regions; densely populated areas tend to sit further above the prediction</h3>
                     <p class="chart-subtitle">Average home value against what its council tax bands alone predict, by council; rings and figures in brackets: region averages</p>
             </div>
             <div class="chart-body" id="cc10b" data-spec="charts/cc10b_misses.json" data-height="400 430" role="img" aria-label="Strip chart of England’s 296 councils by region: each council’s average home value against the value predicted from its council tax bands alone. Inner London is furthest above (Hackney +93%), Teesside and the Lancashire coast furthest below (Middlesbrough −39%, Blackpool −36%); region averages run from −18% in the North East to +29% in London."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Model: straight line (scikit-learn), log home value on the log of the area’s average band multiple (bill ÷ Band D); 6,856 small areas (MSOAs); no location input. Predictions from 10-fold cross-validation: R² 0.81, as good as trees and forests (always-the-average: 0). Council: home-weighted mean of its areas’ misses.</p>
-                <p>Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, ONS).</p>
-                <p>In-depth analysis of council tax: <a href="project.html">England’s council tax is stuck in 1991</a>.</p>
+                <p class="chart-source">Sources: as the project page (Valuation Office, MHCLG, HM Land Registry, ONS).</p>
+                <p class="chart-source">In-depth analysis of council tax: <a href="project.html">England’s council tax is stuck in 1991</a>.</p>
                 <p class="chart-actions">
                     <a href="data/cc10_misses.csv" download>Data (CSV)</a>
                     <a href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Notebook (Colab)</a>
                     <a href="charts/cc10b_misses.json">Chart specification</a>
                     <button type="button" data-save="cc10b">Save image</button>
                 </p>
+                <div class="chart-notes" id="notes-cc10-2">
+                    <p>Model: straight line (scikit-learn), log home value on the log of the area’s average band multiple (bill ÷ Band D); 6,856 small areas (MSOAs); no location input. Predictions from 10-fold cross-validation: R² 0.81, as good as trees and forests (always-the-average: 0). Council: home-weighted mean of its areas’ misses.</p>
+                </div>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25">My hypothesis holds for London (+29%), some southern cities and coastal areas (13 of the 20 councils furthest below the prediction, against 28% of all).</p>
+            <div class="note">
+                <p class="note-label">Comment</p>
+                <p class="comment" data-maxwords="25">My hypothesis holds for London (+29%), some southern cities and coastal areas (13 of the 20 councils furthest below the prediction, against 28% of all).</p>
+            </div>
         </section>
         <footer class="page-foot">
             <p class="ai-use">Use of generative AI: Anthropic (2026) Claude [large language model], claude.ai. Used September 2026–January 2027 across all ten challenges, including the devolution dashboard, for code, debugging, data retrieval and cleaning, chart specifications and code documentation, to check and correct my drafts of this page’s text, and to draft chart notes and image descriptions.</p>
-            <p><strong>Sources.</strong> Balkir, A., Saez, E., Yagan, D. and Zucman, G. (2025), How Much Tax Do US Billionaires Pay? Evidence from Administrative Data, NBER Working Paper 34170.
+            <details class="page-sources">
+                <summary>Sources: full references</summary>
+                <p>Balkir, A., Saez, E., Yagan, D. and Zucman, G. (2025), How Much Tax Do US Billionaires Pay? Evidence from Administrative Data, NBER Working Paper 34170.
                 Splinter, D. (2025), Comment on “How Much Tax Do Billionaires Pay?”, working paper, August.
                 Smith, M., Zidar, O. and Zwick, E. (2023), Top Wealth in America: New Estimates under Heterogeneous Returns, Quarterly Journal of Economics 138(1), 515–573.
                 World Inequality Database (WID.world), via the Our World in Data chart API.
@@ -490,6 +556,7 @@
                 Council tax data for CC10, as on the project page: Valuation Office, MHCLG, HM Land Registry, DESNZ and ONS; Open Innovations, hexagon layout of England’s councils.
                 Sandbu, M. (2026), “How to think about wealth taxation”, Free Lunch, Financial Times, 5 November.
                 Péligry, P. and Ragot, X. (2025), Evolution of Fiscal Systems: Convergence or Divergence?, LIS Working Paper 895.</p>
+            </details>
             <p>Charts made with Vega-Lite; data prepared in Python notebooks. <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a>.</p>
         </footer>
     </main>

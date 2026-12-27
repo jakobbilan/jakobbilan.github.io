@@ -493,6 +493,28 @@
         ids.forEach(function (id) { embed(document.getElementById(id)); });
     }
 
+    // Each chart's notes (its key and method) fold under a "Notes" link at the end of its row of links; without the
+    // script, and in print, they stay open
+    function foldNotes() {
+        document.querySelectorAll(".chart-foot > .chart-notes").forEach(function (notes) {
+            const row = notes.parentElement.querySelector(".chart-actions");
+            if (!row || !notes.id) return;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "notes-toggle";
+            button.textContent = "Notes";
+            button.setAttribute("aria-expanded", "false");
+            button.setAttribute("aria-controls", notes.id);
+            button.addEventListener("click", function () {
+                const open = button.getAttribute("aria-expanded") === "true";
+                button.setAttribute("aria-expanded", open ? "false" : "true");
+                notes.hidden = open;
+            });
+            notes.hidden = true;
+            row.appendChild(button);
+        });
+    }
+
     function init() {
         document.addEventListener("themechange", redraw);
         window.addEventListener("load", function () {
@@ -504,6 +526,7 @@
         alignJumpTargets();
         wireTooltipDismissal();
         wireSaveButtons();
+        foldNotes();
         showImages();
         checkText();
         fetchJSON(THEME).catch(function () { return {}; }).then(function (loaded) {

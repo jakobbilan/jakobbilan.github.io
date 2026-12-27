@@ -16,13 +16,6 @@
     line-height: 1.5;
 }
 
-/* Sub-heading inside a challenge (CC5: API, scraper) */
-.portfolio h3.part {
-    margin: 2.5rem 0 0.25rem;
-    font: 600 0.9375rem/1.3 var(--sans);
-    color: var(--ink-3);
-}
-
 /* CC5: functional description of the API, right under its chart */
 .api {
     display: grid;
@@ -351,9 +344,12 @@ html.themed[data-theme="dark"] .chart-body .vega-bindings select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23979591' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 
-/* One frame for the portfolio page (portfolio.html; the dashboard keeps the project's grid). Header, title, section
-   rules, headings, text and figures all start at the same left edge, and rules and figures share one width; text
-   keeps its reading measure inside the frame */
+/* ---- The portfolio page (portfolio.html; the dashboard keeps the project's grid) -------------------------------
+   One frame, one left edge, one way of showing each kind of thing:
+   - a challenge: heading with its rule across the frame; at most one opening line; its figures; the brief's own
+     texts (hypothesis, comment, explanation) as labelled notes;
+   - a figure: label, title, subtitle, controls, chart; under it credits and sources, one row of links (data,
+     notebook, specification, image) and the notes on the chart, folded under "Notes" by js/portfolio.js. */
 .portfolio-page {
     --frame: 58rem;
 }
@@ -369,14 +365,45 @@ body.portfolio-page > header {   /* outranks body.project-page > header in proje
         [content-end wide-end] minmax(var(--gutter), 1fr) [full-end];
 }
 
+/* Type: headings in the serif, everything about a chart in the sans, labels all alike */
 .portfolio-page .hero > p,
-.portfolio-page main.portfolio > section > p,
-.portfolio-page .api {
+.portfolio-page main.portfolio > section > p {
     max-width: var(--measure);
 }
 
-/* Every figure fills the frame, so its footnote rule lines up with the section rules; slope and tall charts keep
-   their narrower drawing (44rem), left-aligned under the full-width heading */
+.portfolio-page .chart-number,
+.portfolio-page .note-label {
+    margin: 0 0 0.35rem;
+    font: 600 0.8125rem/1.3 var(--sans);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-3);
+}
+
+/* Rhythm: 5rem before a challenge, 3rem between the blocks in it */
+.portfolio-page main.portfolio > section > h2 {
+    margin: 5rem 0 1.5rem;
+}
+
+.portfolio-page main.portfolio > section:first-of-type > h2 {
+    margin-top: 3rem;
+}
+
+.portfolio-page main.portfolio > section > .chart {
+    margin: 3rem 0 0;
+}
+
+.portfolio-page main.portfolio > section > h2 + .chart,
+.portfolio-page main.portfolio > section > h2 + .note {
+    margin-top: 0;
+}
+
+.portfolio-page main.portfolio > section > .lead {
+    margin: 0 0 0.25rem;
+}
+
+/* Figures fill the frame, so every rule has one width; compact charts (scatters, slopes, the Scotland map) keep a
+   44rem drawing under a full-width heading and footer */
 .portfolio-page .chart.wide,
 .portfolio-page .chart.wide.size-s,
 .portfolio-page .chart.wide.size-l {
@@ -389,43 +416,134 @@ body.portfolio-page > header {   /* outranks body.project-page > header in proje
     max-width: 44rem;
 }
 
-/* A challenge's parts (CC5: API and scraper; CC10: the two charts): a heading row, with the part's notebook at the
-   right; on phones the notebook drops under the heading */
-.portfolio-page .part-head {
+/* Controls that Vega-Lite draws (CC1 chart 2, CC9) sit above the chart, as on every other interactive figure: the
+   chart body is itself the vega-embed element, so it is the one to lay out as a column */
+.portfolio-page .chart-body.vega-embed {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    margin: 4rem 0 0;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.portfolio-page h2 + .part-head {
-    margin-top: 0.25rem;
+/* Footer: credits and sources, then the row of links, then the notes */
+.portfolio-page .chart-foot {
+    margin-top: 1.25rem;
+    padding-top: 0.75rem;
 }
 
-.portfolio-page .part-head h3.part {
+.portfolio-page .chart-foot > p {
+    margin: 0 0 0.2rem;
+    max-width: var(--measure);
+}
+
+.portfolio-page .chart-foot > .chart-actions {
+    max-width: none;
+    margin: 0.55rem 0 0;
+    gap: 0.35rem 1.25rem;
+}
+
+.portfolio-page .chart-actions .notes-toggle::after {
+    content: "+";
+    display: inline-block;
+    width: 0.8em;
+    margin-left: 0.3em;
+    text-align: center;
+}
+
+.portfolio-page .chart-actions .notes-toggle[aria-expanded="true"]::after {
+    content: "\2212";
+}
+
+.portfolio-page .chart-foot > .chart-notes {
+    max-width: var(--measure);
+    margin: 0.75rem 0 0;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    background: var(--panel);
+    font: 0.8125rem/1.55 var(--sans);
+    color: var(--ink-2);
+}
+
+.portfolio-page .chart-foot > .chart-notes p {
+    margin: 0 0 0.5rem;
+}
+
+.portfolio-page .chart-foot > .chart-notes p:last-child {
+    margin-bottom: 0;
+}
+
+/* The brief's own texts (CC3, CC4, CC5, CC8, CC10) and the API description (CC5): labelled notes, set off by a rule */
+.portfolio-page .note {
+    max-width: calc(var(--measure) + 1.15rem);
+    margin: 2.5rem 0 0;
+    padding: 0.15rem 0 0.2rem 1.1rem;
+    border-left: 2px solid var(--rule);
+}
+
+.portfolio-page .note .comment,
+.portfolio-page .note .hypothesis {
     margin: 0;
-    font: 700 1.3rem/1.3 var(--serif);
-    letter-spacing: -0.005em;
+    font: 400 1.0625rem/1.55 var(--serif);
     color: var(--ink);
 }
 
-.portfolio-page .part-head + .chart {
-    margin-top: 1.75rem;
+.portfolio-page .note .api {
+    margin: 0.5rem 0 0;
 }
 
-/* CC10's hypothesis, set like the other challenges' lead lines */
-.portfolio-page .hypothesis {
-    margin: 1rem 0 0;
-    font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);
-    line-height: 1.45;
-    color: var(--ink-2);
-    text-wrap: pretty;
+.portfolio-page main.portfolio > section > .note + .chart {
+    margin-top: 2.5rem;
 }
 
-.portfolio-page .hypothesis + .chart {
-    margin-top: 2.25rem;
+/* CC6: the dashboard lives on its own page; its preview opens it, in the page's light or dark */
+.portfolio-page .dash-preview {
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.portfolio-page .dash-preview:hover {
+    border-color: var(--line-hover);
+}
+
+.portfolio-page .dash-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.portfolio-page .dash-preview .dark {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    html.themed:not([data-theme="light"]) .portfolio-page .dash-preview .light {
+        display: none;
+    }
+
+    html.themed:not([data-theme="light"]) .portfolio-page .dash-preview .dark {
+        display: block;
+    }
+}
+
+html.themed[data-theme="dark"] .portfolio-page .dash-preview .light {
+    display: none;
+}
+
+html.themed[data-theme="dark"] .portfolio-page .dash-preview .dark {
+    display: block;
+}
+
+/* CC4: in the frame, the FT's chart and the replica one above the other, each near its own size (1,020 px), so their
+   labels can be read; side by side they would be drawn at less than half */
+.portfolio-page .cc4-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+}
+
+/* The page's footer text keeps the reading measure */
+.portfolio-page .page-foot p {
+    max-width: var(--measure);
 }
 
 /* The challenge links start at the frame's left edge and may use the window to its right, so all ten fit from about
@@ -441,9 +559,63 @@ body.portfolio-page > header {   /* outranks body.project-page > header in proje
     mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
 }
 
-/* CC4: in the frame, the FT's chart and the replica one above the other, each near its own size (1,020 px), so their
-   labels can be read; side by side they would be drawn at less than half */
-.portfolio-page .cc4-pair {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+/* Printed, every chart's notes are shown and the links that only work on screen are not */
+@media print {
+    .portfolio-page .chart-foot > .chart-notes[hidden] {
+        display: block !important;
+    }
+
+    .portfolio-page .notes-toggle,
+    .portfolio-page .chart-actions {
+        display: none;
+    }
+}
+
+/* CC6's preview at the compact width, so it does not outweigh the real charts */
+.portfolio-page .dash-preview {
+    max-width: 44rem;
+}
+
+/* The full list of references, folded like the chart notes */
+.portfolio-page .page-sources {
+    max-width: var(--measure);
+    margin: 0.75rem 0 0.5rem;
+}
+
+.portfolio-page .page-sources summary {
+    display: inline-block;
+    font: 500 0.8125rem/1.5 var(--sans);
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    list-style: none;
+}
+
+.portfolio-page .page-sources summary::-webkit-details-marker {
+    display: none;
+}
+
+.portfolio-page .page-sources summary::after {
+    content: "+";
+    display: inline-block;
+    width: 0.8em;
+    margin-left: 0.3em;
+    text-align: center;
+    text-decoration: none;
+}
+
+.portfolio-page .page-sources[open] summary::after {
+    content: "\2212";
+}
+
+.portfolio-page .page-sources p {
+    margin: 0.5rem 0 0;
+}
+
+@media print {
+    .portfolio-page .page-sources > p {
+        display: block;
+    }
 }
