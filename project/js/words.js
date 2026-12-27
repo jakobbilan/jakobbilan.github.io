@@ -1,6 +1,7 @@
 /* Word counts, shown only when the address ends in ?words. Each element marked data-cap is counted against
-   its cap; chart text, quotations and placeholders are tallied separately, as the syllabus does not say
-   which of them count. */
+   its cap. The 800-word line counts all written text: the four sections, the standfirst and any other prose beside
+   the charts (claims, verdicts, steps, notes). A chart's own title, subtitle and key are part of the chart and are
+   tallied apart: the syllabus allows 200 words for each of the four sections, so the 800 cannot include them. */
 (function () {
     "use strict";
 
@@ -79,12 +80,19 @@
         rows.forEach(function (r) { row(r[0], r[1], r[2]); });
         const standfirst = count(textOf(Array.from(main.querySelectorAll(".standfirst"))));
         if (standfirst) row("Standfirst", standfirst, 0);
-        row("Capped text", capped, 0);
-        row("Chart text", chartText, 0);
-        Array.from(byFigure.keys()).sort().forEach(function (key) {
-            if (byFigure.get(key)) row("\u2003" + key, byFigure.get(key), 0);
+        // prose beside the charts: everything in the chart text that is not a chart's own title, subtitle or key
+        const besideCharts = chartParts.filter(function (element) {
+            return element.closest(".chart-notes") || !element.matches(".chart-title, .chart-subtitle, .chart-key");
         });
-        row("Capped and chart text", capped + chartText, 800);
+        const proseWords = count(textOf(besideCharts));
+        if (main.querySelector("[data-cap]")) {
+            row("Other prose (claims, verdicts, steps, notes)", proseWords, 0);
+            row("Written text in all", capped + standfirst + proseWords, 800);
+            row("Chart titles, subtitles and keys", chartText - proseWords, 0);
+        } else {
+            row("Capped text", capped, 0);
+            row("Chart text", chartText, 0);
+        }
         row("Quotations", quoted, 0);
         row("Placeholders left", placeholders, 0);
         panel.appendChild(table);

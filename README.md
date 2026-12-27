@@ -6,7 +6,7 @@ Personal website: plain HTML and CSS, served by GitHub Pages.
 
 `project.html` compares what each home in England pays in council tax with what it is worth today.
 Every number on the page is rebuilt from official open data by the code in `pipeline/`, which a
-GitHub Actions workflow runs every day at 04:00 London time; a run that finds no new data changes no file and makes no commit.
+GitHub Actions workflow runs every day at 04:00 UTC; a run that finds no new data changes no file and makes no commit.
 
 ### Layout
 
@@ -50,12 +50,47 @@ appears, the pipeline picks it up without code changes.
 
 ### Checks
 
-The build stops and leaves the published data untouched if any of these fail: Band D matches
-MHCLG's published 2026-27 values (`pipeline/fixtures`); at least 97% of sales match a postcode;
+The build stops and leaves the published data untouched if any of these fail: Band D is found
+for at least 290 councils and matches MHCLG's published 2026-27 values (`pipeline/fixtures`); at least 97% of sales match a postcode;
 at least 6,500 small areas get a value; the number of homes in England is between 24 and 27.5
-million; the flat-tax rate that raises today's total lies between 0.3% and 1.2%. Results are
-saved in `project/data/summary.json`.
+million; the flat-tax rate that raises today's total lies between 0.3% and 1.2%. Three more
+checks only warn: the replication of Mortgage Introducer's Band D ÷ price ratios, the gross bill against
+MHCLG's net figure, and the match to ONS income estimates. Results are saved in `project/data/summary.json`.
 
+
+### Method notes
+
+The figures' notes, moved here from the page on 27 December 2026 so that its written text stays within the
+course's 800 words. Numbers are as built that day; the page and `project/data/summary.json` give the current ones.
+
+#### Figure 1
+
+- The series starts in January 1995, the first month every region covers; council tax bands date from April 1991.
+- Prices: UK House Price Index average prices for England and its nine regions, monthly (HM Land Registry). The index adjusts for the mix of homes sold, so it corrects for changes in what was sold to track actual price change; its averages are geometric means, which sit below the simple average of sale prices. Each line divides a region’s price by its own price in January 1995; grey lines represent the other seven regions.
+
+#### Figure 2
+
+- Weighted by homes; bills before discounts.
+- Bills: each council’s 2026-27 Band D (MHCLG) times the statutory band ratios (Local Government Finance Act 1992), averaged over the area’s homes by band (Valuation Office), before discounts and council tax support. Values: median prices of standard sales, January 2024 to August 2026, brought to October 2026 prices by council and property type (HM Land Registry), weighted by the area’s mix of types. Line: median across 40 groups of areas with equal numbers of homes, whose two ends give the figures in the title; shading: the middle half.
+
+#### Figure 3
+
+- Band D ÷ price results in a larger difference (14.2 times) than the actual bills do (7.8 times), since the former assumes that every home pays the Band D bill. In Burnley, 96% of homes fall into Bands A–D, and the average bill is £1,955; the Band D bill is £2,549. In Westminster, 65% of homes fall into Bands E–H, and the average bill is £1,399; the Band D bill is £1,050. The composition of the bands thus explains most of the difference.
+
+#### Figure 4
+
+- Sales: homes only, including purchases by companies, January 2024 onwards.
+
+#### Figure 5
+
+- Labelled: in each quarter of the chart, the council furthest into it on both measures, among councils with at least 1,000 fuel-poor households, with the estimated share of its fuel-poor households outside Bands A–D (“missed”).
+- To arrive at the 84% coverage rate, I assume that within each small area (LSOA), households affected by fuel poverty are distributed across the various bands in the same way as all homes. The bounds (45%–99.8%) are based on the assumption that Bands E–H contain as many fuel-poor households as the area’s number of E–H homes allows (lower bound), and that fuel-poor households initially fill all of the area’s A–D homes, with only the excess living in Bands E–H (upper bound).
+- The 83% figure cited by the energy department refers to “fuel stressed” households, but this term is not defined there. Figure 5 uses the official measure of fuel poverty (low income and low energy efficiency), which describes 2.47 million households in England in 2024, or 9.9%. The energy department also counts households that must spend more than 10% of their income on energy after housing costs are deducted; these are approximately 8.6 million in 2024 (the “10% measure”). Thus, the 84% is a share of around 2.5 million households; the 83% is likely a share of approximately 8.6 million.
+
+#### Figure 6
+
+- Income groups: fifths of areas by mean equivalised household income before housing costs, each holding a fifth of homes. Share of income: average bill ÷ average net household income. Bills before discounts and support. Fairer Share: 0.48% of value. Fairer Share’s rate raises 75% of today’s total; the other options raise all of it.
+- This simulator uses area averages (not households). It calculates bills before discounts and council tax support, and assumes that grants between councils are unchanged and nobody moves or changes behaviour. The proposal put forward by Fairer Share also replaces stamp duty and charges 0.96% on second, vacant and overseas-owned homes; neither is done here.
 
 ## Portfolio page (PP434): ten coding challenges
 
