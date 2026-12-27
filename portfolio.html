@@ -31,7 +31,7 @@
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="js/chart-theme.js?v=20261221b" defer></script>
     <script src="js/theme.js?v=20261221" defer></script>
-    <script src="js/portfolio.js?v=20261225" defer></script>
+    <script src="js/portfolio.js?v=20261227" defer></script>
 </head>
 <body class="project-page">
     <div class="progress" aria-hidden="true"></div>
@@ -152,13 +152,13 @@
         <figure class="chart wide size-s" id="figure-cc3-1" aria-labelledby="title-figure-cc3-1">
             <div class="chart-head">
                 <p class="chart-number">CC3, chart 1</p>
-                <h3 class="chart-title" id="title-figure-cc3-1">BSYZ (2025) state that the top 400 pay 24%; Splinter (2025) claims 38%.</h3>
-                <p class="chart-subtitle">Total tax rate of the top 400 minus that of all taxpayers, percentage points, United States, 2018–20</p>
+                <h3 class="chart-title" id="title-figure-cc3-1">BSYZ (2025) state that the top 400 pay 24%; Splinter (2025) claims 38%</h3>
+                <p class="chart-subtitle">Total tax rate of the top 400 minus that of all taxpayers, percentage points, United States, 2018–⁠20</p>
             </div>
             <div class="chart-body" id="cc3a" data-spec="charts/cc3_bridge.json" data-height="345 345"
-                role="img" aria-label="Bridge chart of the gap between the total tax rate of the 400 wealthiest US tax units and that of all taxpayers, 2018–20. Balkir et al.: 6 points below. Splinter’s four adjustments add 3 points (pure capital gains), 8 (family fortunes split across tax returns, range 4 to 13), 5 (transfers added to all taxpayers’ income) and 3 (missing state income tax), ending 13 points above (range 9 to 19)."></div>
+                role="img" aria-label="Bridge chart of the gap between the total tax rate of the 400 wealthiest US tax units and that of all taxpayers, 2018–20. BSYZ: 6 points below, the top 400 paying 24%. Splinter’s four adjustments add 3 points (pure capital gains), 8 (family fortunes split across tax returns, range 4 to 13), 5 (transfers added to all taxpayers’ income) and 3 (missing state income tax), ending 13 points above (range 9 to 19), the top 400 paying 38%."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Top 400: the wealthiest 0.0002% of tax units, 367 on average. Steps 1–4: Splinter’s adjustments to Balkir et al.’s estimate, by kind of adjustment. Whiskers: each study’s alternative assumptions.</p>
+                <p class="chart-key">Top 400: the wealthiest 0.0002% of tax units, 367 on average. Steps 1–4: Splinter’s adjustments to BSYZ’s estimate, by kind of adjustment. Whiskers: each study’s alternative assumptions.</p>
                 <p>Sources: Balkir, Saez, Yagan and Zucman (2025), <a href="https://www.nber.org/papers/w34170">NBER Working Paper 34170</a>, Table 2 and section 3.4; Splinter (2025), <a href="https://www.davidsplinter.com/BillionaireTaxRate.pdf">Comment on “How Much Tax Do Billionaires Pay?”</a>, Table 1 and appendix.</p>
                 <p class="chart-actions">
                     <a href="data/cc3_splinter_table1.csv" download>Data (CSV)</a>
@@ -168,12 +168,12 @@
                 </p>
                 <details class="chart-notes">
                     <summary>Notes and method</summary>
-                    <p>Both studies divide all taxes, at every level of government, by income, averaged over 2018–20. Balkir et al. measure income as national income, which counts company profits as their owners’ income, plus half of realized capital gains. Splinter starts from their figures and makes four adjustments (his Table 1): three to the top 400, one to the full population.</p>
-                    <p>“Pure” capital gains are realized gains from rising share prices that Balkir et al. judge not to reflect retained profits, so they count them as income. Splinter treats them as double counting of profits and removes them (about $20bn of the top 400’s $166bn a year) but keeps the tax paid on them. Balkir et al. (note 10) report that removing the gains and the tax on them together leaves rates virtually unchanged.</p>
-                    <p>Family fortunes: Splinter argues that Forbes estimates cover whole families; Smith, Zidar and Zwick (2023) count 2,370 adults possibly represented in the 400 entries. In his reading, Balkir et al. assign each fortune to a single tax unit; his baseline gives the top tax units 39% less income and 21% less tax. Other splits he considers add 4 to 13 points instead of 8.</p>
+                    <p>Both studies divide all taxes, at every level of government, by income, averaged over 2018–20. BSYZ measure income as national income, which counts company profits as their owners’ income, plus half of realized capital gains. Splinter starts from their figures and makes four adjustments (his Table 1): three to the top 400, one to the full population.</p>
+                    <p>“Pure” capital gains are realized gains from rising share prices that BSYZ judge not to reflect retained profits, so they count them as income. Splinter treats them as double counting of profits and removes them (about $20bn of the top 400’s $166bn a year) but keeps the tax paid on them. BSYZ (note 10) report that removing the gains and the tax on them together leaves rates virtually unchanged.</p>
+                    <p>Family fortunes: Splinter argues that Forbes estimates cover whole families; Smith, Zidar and Zwick (2023) count 2,370 adults possibly represented in the 400 entries. In his reading, BSYZ assign each fortune to a single tax unit; his baseline gives the top tax units 39% less income and 21% less tax. Other splits he considers add 4 to 13 points instead of 8.</p>
                     <p>State income taxes: from 2018 the federal deduction for state and local taxes was capped at $10,000. Between 2014–17 and 2018–20 the top 400’s reported state income taxes fell 22% in real terms while their ordinary taxable income rose 22%. Splinter assumes these taxes grew with that income: $17bn rather than $11bn.</p>
                     <p>Full population: Splinter adds government transfers such as Social Security to income and subtracts refundable tax credits from taxes, which lowers the rate from 30% to 25%; the top 400 are unaffected.</p>
-                    <p>Splinter reports whole percentages: 24, 27, 35 and 38% for the top 400, 30 and 25% for the full population. Chart 1’s gaps are differences of these levels; chart 2 uses Balkir et al.’s unrounded 23.8% and 30.2%. Ranges: Balkir et al.’s sensitivity tests (share of capital gains counted, business returns) give 21.7–26.4%; Splinter’s alternative family splits give 34–44%. Neither rate counts charitable giving.</p>
+                    <p>Splinter reports whole percentages: 24, 27, 35 and 38% for the top 400, 30 and 25% for the full population. Chart 1’s gaps are differences of these levels; chart 2 uses BSYZ’s unrounded 23.8% and 30.2%. Ranges: BSYZ’s sensitivity tests (share of capital gains counted, business returns) give 21.7–26.4%; Splinter’s alternative family splits give 34–44%. Neither rate counts charitable giving.</p>
                     <p>Kinds of adjustment: a definition choice changes what counts as income or tax; the assumption is how a Forbes fortune is split across tax returns; the data gap is state income tax missing from returns since 2018.</p>
                 </details>
             </footer>
@@ -182,12 +182,12 @@
             <div class="chart-head">
                 <p class="chart-number">CC3, chart 2</p>
                 <h3 class="chart-title" id="title-figure-cc3-2">BSYZ (2025) argue that the top 400 pay less than all taxpayers; Splinter (2025) disagrees. Both report the top 400 paying less than top earners.</h3>
-                <p class="chart-subtitle">Total tax rate, %, United States, 2018–20, as measured by BSYZ (2025) and Splinter (2025)</p>
+                <p class="chart-subtitle">Total tax rate, %, United States, 2018–⁠20, as measured by BSYZ (2025) and Splinter (2025)</p>
             </div>
             <div class="chart-body" id="cc3b" data-spec="charts/cc3_dots.json" data-height="235 251"
-                role="img" aria-label="Dot plot of total tax rates in the United States, 2018–20. Balkir et al.: top 400 23.8% (range 21.7–26.4%), all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38% (range 34–44%), top earners 45%. In both studies the top 400 pay less than top earners: 21 points less in Balkir et al., 7 in Splinter."></div>
+                role="img" aria-label="Dot plot of total tax rates in the United States, 2018–20. BSYZ: top 400 23.8% (range 21.7–26.4%), all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38% (range 34–44%), top earners 45%. In both studies the top 400 pay less than top earners: 21 points less in BSYZ, 7 in Splinter."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Top earners: top labour-income earners in Balkir et al., built from statutory rates; the top 0.01% by income in Splinter. All taxpayers: Splinter adds government transfers to income and subtracts refundable credits from taxes. Whiskers: each study’s range for the top 400. Brackets: top 400 minus top earners.</p>
+                <p class="chart-key">Top earners: top labour-income earners in BSYZ, built from statutory rates; the top 0.01% by income in Splinter. All taxpayers: Splinter adds government transfers to income and subtracts refundable credits from taxes. Whiskers: each study’s range for the top 400. Brackets: top 400 minus top earners.</p>
                 <p>Sources: as chart 1.</p>
                 <p class="chart-actions">
                     <a href="data/cc3_rates.csv" download>Data (CSV)</a>
@@ -385,7 +385,7 @@
                 </p>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="50">In 1,536 pubs, food followed a similar trend to alcohol prices (for which VAT remained unchanged) rather than becoming 12.5% cheaper, relatively, when VAT on food was reduced to 5%. None of my robustness checks show any significant pass-through.</p>
+            <p class="comment" data-maxwords="50">In 1,536 pubs, food prices followed a similar trend to alcohol prices (for which VAT remained unchanged) rather than becoming 12.5% cheaper, relatively, when VAT on food was reduced to 5%. None of my robustness checks show any significant pass-through.</p>
         </section>
         <section id="cc9" aria-labelledby="cc9-title">
             <h2 id="cc9-title">CC9. Interactivity</h2>
@@ -415,7 +415,7 @@
             <div class="chart-body" id="cc9b" data-spec="charts/cc9b_middle_top.json" data-needs="data/cc9b_middle_top.csv" data-height="440 420"
                 role="img" aria-label="Chart of 38 OECD countries in a chosen year, with a year slider and a country to follow: for each country a vertical line from income tax on an average wage to the top statutory income tax rate, placed by where the top rate starts as a multiple of the average wage on a log scale, with a fitted trend line for each rate. In 2025 the fitted top rate is 45% where it starts at 1 times the average wage and 44% at 10 times; the fitted income tax on an average wage falls from 21% to 11%. Denmark: 35% and 56%, from 1.2 times; Colombia: 0% and 39%, from 52 times; the United Kingdom: 18% and 45%, from 2.2 times."></div>
             <footer class="chart-foot">
-                <p class="chart-key">Each vertical line: one OECD country in the chosen year, from income tax on an average wage (lower dot) to the top rate (upper dot), placed by the gross earnings where the top rate first applies, as a multiple of the country’s average wage (log scale); flat-rate systems sit at “Flat”, as in chart 1. Dashed lines: each rate fitted on the log of that multiple, leaving out single-rate systems. Red: the country you follow. Income tax on an average wage: income tax as a share of gross earnings, single person without children, OECD Taxing Wages. Top rate is the top statutory personal income tax rate, combining central and local rates, OECD Tax Database. Social security contributions are left out of both.</p>
+                <p class="chart-key">Each vertical line: one OECD country in the chosen year, from income tax on an average wage (lower dot) to the top rate (upper dot), placed by the gross earnings where the top rate first applies, as a multiple of the country’s average wage (log scale); flat-rate systems sit at “Flat”, as in chart 1. Dashed lines: each rate fitted on the log of that multiple, leaving out flat-rate systems. Red: the country you follow. Income tax on an average wage: income tax as a share of gross earnings, single person without children, OECD Taxing Wages. Top rate: the top statutory personal income tax rate, combining central and local rates, OECD Tax Database. Social security contributions are left out of both.</p>
                 <p>Source: OECD Tax Database and Taxing Wages, 2000–2025, via datasets/oecd-personal-income-tax (CC BY 4.0). France 2013 and Latvia 2025 are left out, as in chart 1.</p>
                 <p class="chart-actions">
                     <a href="data/cc9b_middle_top.csv" download>Data (CSV)</a>
@@ -432,7 +432,7 @@
         <figure class="chart wide" id="figure-cc10-1" aria-labelledby="title-figure-cc10-1">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 1</p>
-                    <h3 class="chart-title" id="title-figure-cc10-1">England’s council tax is highly regressive: more expensive areas pay lower rates relative to home values than cheaper ones.</h3>
+                    <h3 class="chart-title" id="title-figure-cc10-1">England’s council tax is highly regressive: more expensive areas pay lower rates relative to home values than cheaper ones</h3>
                     <p class="chart-subtitle">Bill as % of home value, by region and average home value of the area, 2026-27</p>
             </div>
             <div class="chart-body" id="cc10a" data-spec="charts/cc10a_heatmap.json" data-height="360 340" role="img" aria-label="Heatmap of council tax as a share of home value in 2026-27, by English region and by band of average home value in the area: the median runs from 1.42% in the North East’s cheapest areas to 0.20% in London’s areas averaging over £1m. Cells with fewer than five areas are blank."></div>
@@ -449,12 +449,12 @@
             </footer>
         </figure>
             <h3 class="cc-part">Machine learning</h3>
-            <p class="hypothesis" data-maxwords="25"><span class="draft">[Hypothesis]</span></p>
+            <p class="hypothesis" data-maxwords="25">Bands are based on 1991 values; I expect large cities to have a higher value than their bands suggest, lower for others, especially coastal areas.</p>
             <p class="link-row"><a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Colab notebook: predicting today’s home values from the 1991 bands</a></p>
         <figure class="chart wide" id="figure-cc10-2" aria-labelledby="title-figure-cc10-2">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 2</p>
-                    <h3 class="chart-title" id="title-figure-cc10-2"><span class="draft">[Headline]</span></h3>
+                    <h3 class="chart-title" id="title-figure-cc10-2">Half of the variation between councils is within regions; densely populated areas tend to sit further above the prediction</h3>
                     <p class="chart-subtitle">Average home value against what its council tax bands alone predict, by council; rings and figures in brackets: region averages</p>
             </div>
             <div class="chart-body" id="cc10b" data-spec="charts/cc10b_misses.json" data-height="400 430" role="img" aria-label="Strip chart of England’s 296 councils by region: each council’s average home value against the value predicted from its council tax bands alone. Inner London is furthest above (Hackney +93%), Teesside and the Lancashire coast furthest below (Middlesbrough −39%, Blackpool −36%); region averages run from −18% in the North East to +29% in London."></div>
@@ -470,7 +470,7 @@
                 </p>
             </footer>
         </figure>
-            <p class="comment" data-maxwords="25"><span class="draft">[Comment]</span></p>
+            <p class="comment" data-maxwords="25">My hypothesis holds for several big cities (London +29%) and coastal areas (13 of the 20 councils furthest below the prediction, against 28% of all).</p>
         </section>
         <footer class="page-foot">
             <p class="ai-use">Use of generative AI: Anthropic (2026) Claude [large language model], claude.ai. Used September 2026–January 2027 across all ten challenges, including the devolution dashboard, for code, debugging, data retrieval and cleaning, chart specifications and code documentation, to check and correct my drafts of this page’s text, and to draft chart notes and image descriptions.</p>

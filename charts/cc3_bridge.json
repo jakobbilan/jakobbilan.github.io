@@ -2,7 +2,7 @@
   "layer": [
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "bar",
@@ -61,7 +61,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -119,7 +119,7 @@
     },
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "rule",
@@ -147,7 +147,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -166,7 +166,7 @@
     },
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "tick",
@@ -192,7 +192,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -221,7 +221,7 @@
     },
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "text",
@@ -254,7 +254,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -273,7 +273,7 @@
     },
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "text",
@@ -306,7 +306,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -325,7 +325,7 @@
     },
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "text",
@@ -355,7 +355,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -374,7 +374,7 @@
     },
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "text",
@@ -404,7 +404,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -423,7 +423,7 @@
     },
     {
       "data": {
-        "name": "data-a7402ffb2508a91baee4f6d4a868fea2"
+        "name": "data-dba4ac92c58c5010424d690206b48b17"
       },
       "mark": {
         "type": "text",
@@ -454,7 +454,7 @@
             "paddingOuter": 0.25
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "1. Drop pure capital gains",
             "2. Split family wealth",
             "3. Add transfers to income",
@@ -471,14 +471,14 @@
     "contains": "padding",
     "type": "fit-x"
   },
-  "description": "Bridge chart. Balkir et al. estimate the top 400 pay 6 points less than all taxpayers. Splinter’s four adjustments add 3, 8, 5 and 3 points, ending at 13 points more.",
+  "description": "Bridge chart. BSYZ estimate the top 400 pay 6 points less than all taxpayers. Splinter’s four adjustments add 3, 8, 5 and 3 points, ending at 13 points more.",
   "height": {
     "step": 46
   },
   "width": "container",
   "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
   "datasets": {
-    "data-a7402ffb2508a91baee4f6d4a868fea2": [
+    "data-dba4ac92c58c5010424d690206b48b17": [
       {
         "order": 0,
         "step": "BSYZ (2025) estimate",
@@ -487,7 +487,7 @@
         "all_rate": 30,
         "gap_lo": -8.5,
         "gap_hi": -3.8,
-        "note": "Balkir et al. baseline 2018–20; whisker = Balkir et al. sensitivity range for the top-400 rate (21.7–26.4%) minus 30.2%",
+        "note": "BSYZ baseline 2018–20; whisker = BSYZ sensitivity range for the top-400 rate (21.7–26.4%) minus 30.2%",
         "gap": -6,
         "start": 0,
         "end": -6,
@@ -495,8 +495,8 @@
         "side": "left",
         "text": "−6",
         "gap_text": "−6 pp",
-        "label": "Balkir et al. (2025)",
-        "kind_label": "study estimate"
+        "label": "BSYZ (2025)",
+        "kind_label": "top 400 pay 24%"
       },
       {
         "order": 1,
@@ -591,7 +591,7 @@
         "text": "+13",
         "gap_text": "+13 pp",
         "label": "Splinter (2025)",
-        "kind_label": "study estimate"
+        "kind_label": "top 400 pay 38%"
       }
     ],
     "data-b66626b4427a4b59e1c8e80aaeb905f7": [

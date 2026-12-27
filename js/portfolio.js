@@ -96,8 +96,10 @@
         });
     }
 
+    // a GET, not a HEAD: the headless browser of GitHub's page check reports HEAD requests as failed, which
+    // turned every run red from 25 December 2026; the browser keeps the file, so the chart does not fetch it twice
     function exists(url) {
-        return fetch(url, { method: "HEAD" }).then(function (r) { return r.ok; }).catch(function () { return false; });
+        return fetch(url).then(function (r) { return r.ok; }).catch(function () { return false; });
     }
 
     // CC1: the two found charts (Economics Observatory; Richard Davies): display fixes, and one value corrected ------

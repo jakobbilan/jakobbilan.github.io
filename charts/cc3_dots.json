@@ -2,7 +2,7 @@
   "layer": [
     {
       "data": {
-        "name": "data-de770648e902c5920eeb89c840f3f0b0"
+        "name": "data-1e044fee55523940b876a53a13909cf9"
       },
       "mark": {
         "type": "rule",
@@ -48,7 +48,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -58,7 +58,7 @@
     },
     {
       "data": {
-        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
+        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
       },
       "mark": {
         "type": "rule",
@@ -83,7 +83,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -98,7 +98,7 @@
     },
     {
       "data": {
-        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
+        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
       },
       "mark": {
         "type": "tick",
@@ -121,7 +121,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -146,7 +146,7 @@
     },
     {
       "data": {
-        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
+        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
       },
       "mark": {
         "type": "point",
@@ -218,7 +218,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -234,7 +234,7 @@
     },
     {
       "data": {
-        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
+        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
       },
       "mark": {
         "type": "text",
@@ -262,7 +262,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -277,7 +277,7 @@
     },
     {
       "data": {
-        "name": "data-569912ae2e64b7983f55eeddf3c9c360"
+        "name": "data-2475498837a2d87dedde7a1a2f881bb4"
       },
       "mark": {
         "type": "text",
@@ -304,7 +304,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -319,7 +319,7 @@
     },
     {
       "data": {
-        "name": "data-47fb7eb0d06cf806fb529463c930e6b3"
+        "name": "data-54a58c3535ad29cdbafbe4da98422251"
       },
       "mark": {
         "type": "rule",
@@ -345,7 +345,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -355,7 +355,7 @@
     },
     {
       "data": {
-        "name": "data-47fb7eb0d06cf806fb529463c930e6b3"
+        "name": "data-54a58c3535ad29cdbafbe4da98422251"
       },
       "mark": {
         "type": "tick",
@@ -379,7 +379,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -401,7 +401,7 @@
     },
     {
       "data": {
-        "name": "data-47fb7eb0d06cf806fb529463c930e6b3"
+        "name": "data-54a58c3535ad29cdbafbe4da98422251"
       },
       "mark": {
         "type": "text",
@@ -428,7 +428,7 @@
             "paddingOuter": 0.1
           },
           "sort": [
-            "Balkir et al. (2025)",
+            "BSYZ (2025)",
             "Splinter (2025)"
           ],
           "title": null,
@@ -441,16 +441,16 @@
     "contains": "padding",
     "type": "fit-x"
   },
-  "description": "Dot plot. Balkir et al.: top 400 23.8%, all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38%, top earners 45%.",
+  "description": "Dot plot. BSYZ: top 400 23.8%, all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38%, top earners 45%.",
   "height": {
     "step": 72
   },
   "width": "container",
   "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
   "datasets": {
-    "data-de770648e902c5920eeb89c840f3f0b0": [
+    "data-1e044fee55523940b876a53a13909cf9": [
       {
-        "study": "Balkir et al. (2025)",
+        "study": "BSYZ (2025)",
         "lo": 23.8,
         "hi": 45.0
       },
@@ -460,9 +460,9 @@
         "hi": 45.0
       }
     ],
-    "data-569912ae2e64b7983f55eeddf3c9c360": [
+    "data-2475498837a2d87dedde7a1a2f881bb4": [
       {
-        "study": "Balkir et al. (2025)",
+        "study": "BSYZ (2025)",
         "group": "All taxpayers",
         "rate": 30.2,
         "lo": null,
@@ -472,17 +472,17 @@
         "label": "30.2"
       },
       {
-        "study": "Balkir et al. (2025)",
+        "study": "BSYZ (2025)",
         "group": "Top 400",
         "rate": 23.8,
         "lo": 21.7,
         "hi": 26.4,
         "approx": false,
-        "definition": "Top 0.0002% of tax units (367 in 2018–20); whisker = Balkir et al. sensitivity range",
+        "definition": "Top 0.0002% of tax units (367 in 2018–20); whisker = BSYZ sensitivity range",
         "label": "23.8"
       },
       {
-        "study": "Balkir et al. (2025)",
+        "study": "BSYZ (2025)",
         "group": "Top earners",
         "rate": 45.0,
         "lo": null,
@@ -508,7 +508,7 @@
         "lo": 34.0,
         "hi": 44.0,
         "approx": false,
-        "definition": "Balkir et al. adjusted in four steps; whisker = alternative family-wealth assumptions",
+        "definition": "BSYZ adjusted in four steps; whisker = alternative family-wealth assumptions",
         "label": "38"
       },
       {
@@ -522,9 +522,9 @@
         "label": "45"
       }
     ],
-    "data-47fb7eb0d06cf806fb529463c930e6b3": [
+    "data-54a58c3535ad29cdbafbe4da98422251": [
       {
-        "study": "Balkir et al. (2025)",
+        "study": "BSYZ (2025)",
         "lo": 23.8,
         "hi": 45.0,
         "gap": -21.2,
