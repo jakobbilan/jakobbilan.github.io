@@ -26,14 +26,14 @@
     </script>
     <link rel="stylesheet" href="style.css?v=20261221">
     <link rel="stylesheet" href="project/css/project.css?v=20261224">
-    <link rel="stylesheet" href="css/portfolio.css?v=20261225">
+    <link rel="stylesheet" href="css/portfolio.css?v=20261227">
     <link rel="stylesheet" href="project/css/film.css?v=20261224">
     <!-- Vega, Vega-Lite and vega-embed: the project page's pinned copies, served from this repository -->
     <script src="js/chart-theme.js?v=20261221b" defer></script>
     <script src="js/theme.js?v=20261221" defer></script>
     <script src="js/portfolio.js?v=20261227" defer></script>
 </head>
-<body class="project-page">
+<body class="project-page portfolio-page">
     <div class="progress" aria-hidden="true"></div>
     <!-- Site header, same on every page; aria-current marks Projects, the parent page -->
     <header>
@@ -205,7 +205,7 @@
             <div class="chart-head">
                 <p class="chart-number">CC4, original and replica</p>
                 <h3 class="chart-title" id="title-figure-cc4-1">Financial Times: “A shrinking share of capital taxes”, and its re-creation in Vega-Lite</h3>
-                <p class="chart-subtitle">Left, the chart as published; right, the replica, drawn at the same size and scaled alike</p>
+                <p class="chart-subtitle">Above, the chart as published; below, the replica, drawn at the same size and scaled alike</p>
             </div>
             <div class="cc4-pair">
                 <div>
@@ -249,7 +249,7 @@
         </section>
         <section id="cc5" aria-labelledby="cc5-title">
             <h2 id="cc5-title">CC5. Accessing data</h2>
-            <h3 class="part">API</h3>
+            <div class="part-head"><h3 class="part">API</h3></div>
         <figure class="chart wide" id="figure-cc5-1" aria-labelledby="title-figure-cc5-1">
             <div class="chart-head">
                 <p class="chart-number">CC5, API</p>
@@ -278,8 +278,8 @@
                 <dt>Full URL</dt>
                 <dd><a href="https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025"><code>https://api.worldbank.org/v2/country/USA;GBR;FRA;DEU;BRA;ZAF/indicator/SI.DST.10TH.10?format=json&amp;per_page=1000&amp;date=1990:2025</code></a></dd>
             </dl>
-            <h3 class="part">Scraper</h3>
-            <p class="link-row"><a class="button-link" href="https://colab.research.google.com/drive/1Hdq6PdRL7Kv3r65Rr5o3wexZfhqOa6se?usp=sharing">Colab notebook: scraping and cleaning the tax-rate table</a></p>
+            <div class="part-head"><h3 class="part">Scraper</h3>
+                <a class="button-link" href="https://colab.research.google.com/drive/1Hdq6PdRL7Kv3r65Rr5o3wexZfhqOa6se?usp=sharing">Colab notebook: scraping and cleaning the tax-rate table</a></div>
         <figure class="chart wide" id="figure-cc5-2" aria-labelledby="title-figure-cc5-2">
             <div class="chart-head">
                 <p class="chart-number">CC5, scraper</p>
@@ -428,7 +428,7 @@
         </section>
         <section id="cc10" aria-labelledby="cc10-title">
             <h2 id="cc10-title">CC10. Advanced analysis and machine learning</h2>
-            <h3 class="cc-part">Advanced analytics chart</h3>
+            <div class="part-head"><h3 class="part">Advanced analytics chart</h3></div>
         <figure class="chart wide" id="figure-cc10-1" aria-labelledby="title-figure-cc10-1">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 1</p>
@@ -448,9 +448,9 @@
                 </p>
             </footer>
         </figure>
-            <h3 class="cc-part">Machine learning</h3>
+            <div class="part-head"><h3 class="part">Machine learning</h3>
+                <a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Colab notebook: predicting today’s home values from the 1991 bands</a></div>
             <p class="hypothesis" data-maxwords="25">Bands are based on 1991 values; I expect large cities to have a higher value than their bands suggest, lower for others, especially coastal areas.</p>
-            <p class="link-row"><a class="button-link" href="https://colab.research.google.com/github/jakobbilan/jakobbilan.github.io/blob/main/notebooks/cc10_council_tax_ml.ipynb">Colab notebook: predicting today’s home values from the 1991 bands</a></p>
         <figure class="chart wide" id="figure-cc10-2" aria-labelledby="title-figure-cc10-2">
             <div class="chart-head">
                 <p class="chart-number">CC10, chart 2</p>

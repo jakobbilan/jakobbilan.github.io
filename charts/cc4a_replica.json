@@ -3,10 +3,10 @@
   "description": "Replica of the Financial Times chart 'A shrinking share of capital taxes' (Martin Sandbu, Free Lunch, 5 November 2026), drawn at the original's size of 1,020 by 533 pixels: 100% stacked horizontal bars of total tax revenue by source for eight countries in 2006 and 2019. Segment shares traced from the published image.",
   "background": "#fff1e6",
   "autosize": "none",
-  "width": 875,
+  "width": 863,
   "height": 320,
   "padding": {
-    "left": 127,
+    "left": 139,
     "top": 139,
     "right": 18,
     "bottom": 74
@@ -131,7 +131,7 @@
       },
       "mark": {
         "type": "rect",
-        "x": -127,
+        "x": -139,
         "x2": -87,
         "y": -139,
         "y2": -135,
@@ -147,7 +147,7 @@
       "mark": {
         "type": "text",
         "text": "A shrinking share of capital taxes",
-        "x": -127,
+        "x": -139,
         "y": -112,
         "align": "left",
         "baseline": "alphabetic",
@@ -166,7 +166,7 @@
       "mark": {
         "type": "text",
         "text": "Percentage share of total tax revenues by source",
-        "x": -125,
+        "x": -137,
         "y": -86,
         "align": "left",
         "baseline": "alphabetic",
@@ -182,7 +182,7 @@
           {
             "label": "Consumption taxes",
             "colour": "#225485",
-            "x": -118,
+            "x": -130,
             "y": -53
           },
           {
@@ -200,7 +200,7 @@
           {
             "label": "Capital income taxes paid by households",
             "colour": "#b5355c",
-            "x": -118,
+            "x": -130,
             "y": -35
           },
           {
@@ -248,7 +248,7 @@
           {
             "label": "Consumption taxes",
             "colour": "#225485",
-            "x": -118,
+            "x": -130,
             "y": -53
           },
           {
@@ -266,7 +266,7 @@
           {
             "label": "Capital income taxes paid by households",
             "colour": "#b5355c",
-            "x": -118,
+            "x": -130,
             "y": -35
           },
           {
@@ -319,7 +319,7 @@
       "mark": {
         "type": "text",
         "text": "Source: Luxembourg Income Study working paper 895",
-        "x": -126,
+        "x": -138,
         "y": 374,
         "align": "left",
         "baseline": "alphabetic",
@@ -338,7 +338,7 @@
       "mark": {
         "type": "text",
         "text": "Financial Times",
-        "x": -126,
+        "x": -138,
         "y": 390,
         "align": "left",
         "baseline": "alphabetic",
