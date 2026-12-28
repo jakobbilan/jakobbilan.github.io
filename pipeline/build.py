@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import checks, compute, config, facts, fetch, hexmap, read, sales, worldbank
+from . import checks, codebook, compute, config, facts, fetch, hexmap, read, sales, worldbank
 
 MSOA_NAMES_URL = "https://houseofcommonslibrary.github.io/msoanames/MSOA-Names-2.2.csv"
 
@@ -287,6 +287,13 @@ def write_outputs(tables, summary, results, geo):
         except ValueError:
             pass
     save(path, json.dumps(summary, indent=2, ensure_ascii=False))
+    # The codebook, written last and kept out of `changed`, so new wording alone never moves the data's date
+    markdown, missing = codebook.build(config.OUT_DATA, config.ROOT / "pipeline" / "dictionary.csv")
+    book = config.OUT_DATA / "codebook.md"
+    if not book.exists() or book.read_text(encoding="utf-8") != markdown:
+        book.write_text(markdown, encoding="utf-8")
+    if missing:
+        fetch.log("No definition in pipeline/dictionary.csv for: " + ", ".join(f"{f} {c}" for f, c in missing))
     return changed
 
 

@@ -83,6 +83,9 @@
                 ? "£" + Number((number / 1e6).toFixed(2)) + "m"
                 : "£" + Math.round(number / 1000) + "k";
             case "int": return Math.round(number).toLocaleString("en-GB");
+            case "million": return (number / 1e6).toFixed(1) + " million";
+            case "word": return ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                "eleven", "twelve"][Math.round(number)] || Math.round(number).toLocaleString("en-GB");
             case "thousands": return (Math.round(number / 1000) * 1000).toLocaleString("en-GB");
             case "millions": return (number / 1e6).toFixed(1) + "m";
             case "millions2": return (number / 1e6).toFixed(2) + "m";

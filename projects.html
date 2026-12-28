@@ -182,11 +182,12 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
         } catch (e) {}
     </script>
-    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="style.css?v=20261230">
     <script src="js/theme.js?v=20261221" defer></script>
 </head>
 
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
     <!-- Site header, same on every page; aria-current marks this page in the menu -->
     <header>
         <a class="site-name" href="index.html">Jakob Kilian Bilan</a>
@@ -201,7 +202,7 @@
     </header>
 
     <!-- class="research": same headings and entry layout as the research page -->
-    <main class="research">
+    <main class="research" id="content" tabindex="-1">
         <h1>Projects</h1>
 
         <section>

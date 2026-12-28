@@ -63,11 +63,12 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
         } catch (e) {}
     </script>
-    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="style.css?v=20261230">
     <script src="js/theme.js?v=20261221" defer></script>
 </head>
 
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
     <!-- Site header, same on every page; aria-current marks this page in the menu -->
     <header>
         <a class="site-name" href="index.html">Jakob Kilian Bilan</a>
@@ -82,7 +83,7 @@
     </header>
 
     <!-- Each entry: organisation | place (bold), then role | dates (italic) -->
-    <main class="cv">
+    <main class="cv" id="content" tabindex="-1">
         <!-- Page title with a grey note beneath, as on the portfolio page -->
         <hgroup>
             <h1>Short CV</h1>

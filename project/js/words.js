@@ -64,7 +64,10 @@
         });
         // the sources' own words, inside the claims (counted within chart text too)
         const quoted = count(textOf(Array.from(main.querySelectorAll(".claim blockquote, .claim q"))));
-        const placeholders = (main.textContent.match(/\[[^\]\n]{2,}\]/g) || []).length;
+        // anything left in [square brackets], except the descriptor in a reference to an AI model
+        const placeholders = (main.textContent.match(/\[[^\]\n]{2,}\]/g) || []).filter(function (match) {
+            return !/^\[large language model\]$/i.test(match);
+        }).length;
 
         const panel = document.createElement("aside");
         panel.className = "word-count";

@@ -546,3 +546,29 @@ body:not(.project-page) .research section:first-of-type h2 {
     color: var(--ink-2);
     text-wrap: pretty;
 }
+
+/* Skip link: hidden until a keyboard user tabs to it, then shown above the page */
+.skip-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1000;
+    padding: 0.5rem 0.8rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--site-sans);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transform: translateY(-300%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: none;
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+main[tabindex="-1"]:focus {
+    outline: none;
+}

@@ -15,6 +15,7 @@ GitHub Actions workflow runs every day at 04:00 UTC; a run that finds no new dat
 | `project.html` | The page |
 | `project/charts/` | One Vega-Lite specification per chart, and `theme.json`, the shared chart style |
 | `project/data/` | Tables the charts read; written by the pipeline, not edited by hand |
+| `project/data/codebook.md` | Codebook: every column of every table with its type, unit, range in the current build and definition, and the results of the checks on the build; written by `pipeline/codebook.py` from `pipeline/dictionary.csv` |
 | `project/geo/` | Council boundaries for figure 3 (with an enlarged London inset) and a hexagon layout of councils (the pipeline takes council names and regions from it), GeoJSON |
 | `project/css/`, `project/js/` | Page style; script that loads the charts and wires their controls |
 | `project/vendor/`, `project/fonts/` | Pinned Vega 5.33.1, Vega-Lite 5.23.0, vega-embed 6.29.0, and the Charis SIL, Fira Sans and Libre Franklin typefaces, with licences |
@@ -22,7 +23,7 @@ GitHub Actions workflow runs every day at 04:00 UTC; a run that finds no new dat
 | `.github/workflows/update-data.yml` | Scheduled rebuild; can also be started by hand from the Actions tab |
 | `style.css`, `js/theme.js` | Style of the regular pages; the light/dark switch, which follows the device's setting until a reader picks one and remembers the choice across the site |
 | `js/chart-theme.js` | Dark mode for the PP434 charts: the specs stay as they are, and every colour in a spec and in the project theme is moved to the dark ground by one rule (lightness mirrored between paper and ink in OKLab, hue and chroma kept, never less contrast than on white up to 4.5:1) |
-| `tests/test_pages.py`, `.github/workflows/check-pages.yml` | After every change, each page is opened in a headless browser at laptop and phone size; any error, missing chart or sideways scrolling fails the check |
+| `tests/test_pages.py`, `.github/workflows/check-pages.yml` | After every change, each page is opened in a headless browser at laptop and phone size; any error, missing chart or sideways scrolling fails the check; so does a section over its word limit, anything left in [square brackets], a page without a skip link or a published column without a definition |
 
 ### Rebuild locally
 
@@ -55,7 +56,7 @@ for at least 290 councils and matches MHCLG's published 2026-27 values (`pipelin
 at least 6,500 small areas get a value; the number of homes in England is between 24 and 27.5
 million; the flat-tax rate that raises today's total lies between 0.3% and 1.2%. Three more
 checks only warn: the replication of Mortgage Introducer's Band D ÷ price ratios, the gross bill against
-MHCLG's net figure, and the match to ONS income estimates. Results are saved in `project/data/summary.json`.
+MHCLG's net figure, and the match to ONS income estimates. Results are saved in `project/data/summary.json` and listed, with each limit, at the end of `project/data/codebook.md`.
 
 
 ### Method notes
@@ -116,3 +117,11 @@ Google Colab from its link on the page). `js/portfolio.js` loads the charts.
 Data: Open Government Licence v3.0 (HM Land Registry, Valuation Office, MHCLG, DESNZ, ONS);
 postcode data also carries Ordnance Survey and Royal Mail rights. Hexagon layout: Open
 Innovations, MIT. Photos on the project page: Dr Neil Clifton and Stephen Richards, via Geograph, CC BY-SA 2.0. Vega, Vega-Lite, vega-embed: BSD-3-Clause. Charis SIL, Fira Sans, Libre Franklin: SIL Open Font Licence 1.1.
+
+### Licence and corrections
+
+Code in this repository is under the MIT licence (`LICENSE`). Data, images, fonts and vendored libraries keep their own
+licences: the data sources are listed with theirs on the project page; images are credited where they appear; fonts and
+libraries carry their licence files in `project/fonts/` and `project/vendor/`. Found an error, or want to build on this?
+[Open an issue](https://github.com/jakobbilan/jakobbilan.github.io/issues/new).
+

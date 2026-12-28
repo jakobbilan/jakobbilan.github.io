@@ -176,11 +176,12 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
         } catch (e) {}
     </script>
-    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="style.css?v=20261230">
     <script src="js/theme.js?v=20261221" defer></script>
 </head>
 
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
     <!-- Site header, same on every page; aria-current marks this page in the menu -->
     <header>
         <a class="site-name" href="index.html">Jakob Kilian Bilan</a>
@@ -194,7 +195,7 @@
         <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
     </header>
 
-    <main class="research">
+    <main class="research" id="content" tabindex="-1">
         <h1>Research</h1>
 
         <!-- Papers and reports, newest first: title, then label | detail fields -->

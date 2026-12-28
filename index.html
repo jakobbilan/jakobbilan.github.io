@@ -116,7 +116,7 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
         } catch (e) {}
     </script>
-    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="style.css?v=20261230">
     <script src="js/theme.js?v=20261221" defer></script>
     <style>
         /* Home page only: the name in the header is also the page heading, so it keeps the header's size */
@@ -233,6 +233,7 @@
 </head>
 
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
     <!-- Site header, same on every page; on this page the name is also the main heading -->
     <header>
         <h1 class="home-name"><a class="site-name" href="index.html">Jakob Kilian Bilan</a></h1>
@@ -246,7 +247,7 @@
         <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
     </header>
 
-    <main class="home">
+    <main class="home" id="content" tabindex="-1">
         <div class="intro">
             <img class="portrait" src="Jakob_Bilan_LSE.jpg" alt="Portrait of Jakob Kilian Bilan" width="668" height="1001" fetchpriority="high" decoding="async">
             <div class="text">

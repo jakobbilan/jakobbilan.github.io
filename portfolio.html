@@ -38,7 +38,7 @@
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
         } catch (e) {}
     </script>
-    <link rel="stylesheet" href="style.css?v=20261221">
+    <link rel="stylesheet" href="style.css?v=20261230">
     <link rel="stylesheet" href="project/css/project.css?v=20261229">
     <link rel="stylesheet" href="css/portfolio.css?v=20261229">
     <link rel="stylesheet" href="project/css/film.css?v=20261229">
@@ -48,6 +48,7 @@
     <script src="js/portfolio.js?v=20261229b" defer></script>
 </head>
 <body class="project-page portfolio-page">
+<a class="skip-link" href="#top">Skip to content</a>
     <!-- Site header, same on every page; aria-current marks Projects, the parent page -->
     <header>
         <a class="site-name" href="index.html">Jakob Kilian Bilan</a>
@@ -60,7 +61,7 @@
         </nav>
         <button class="theme-toggle" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg></button>
     </header>
-    <main class="project portfolio" id="top">
+    <main class="project portfolio" id="top" tabindex="-1">
         <div class="hero">
             <p class="breadcrumb"><a href="projects.html">Projects</a> / Portfolio</p>
             <h1>Our unequal(ly taxed) world</h1>
@@ -517,6 +518,6 @@
             <p>Charts made with Vega-Lite; data prepared in Python notebooks. <a href="https://github.com/jakobbilan/jakobbilan.github.io">Code and data on GitHub</a>.</p>
         </footer>
     </main>
-    <script src="project/js/words.js?v=20261227" defer></script>
+    <script src="project/js/words.js?v=20261230" defer></script>
 </body>
 </html>

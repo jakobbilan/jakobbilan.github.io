@@ -1,0 +1,54 @@
+file,column,unit,definition
+councils.csv,(rows),,One row per council (local authority district) in England.
+councils.csv,lad,ONS code,Council code (2025 boundaries).
+councils.csv,name,,Council name.
+councils.csv,region,,Region of England.
+councils.csv,dwellings,homes,"Homes on the council tax list (Valuation Office, CTSOP)."
+councils.csv,band_d,£ a year,"Area Band D for 2026-27, including parish precepts (MHCLG, Table 9)."
+councils.csv,bill,£ a year,"Average bill per home at the council's mix of bands, before discounts and support."
+councils.csv,value,£,"Average value of a home, from standard sales in its small areas, weighted by homes."
+councils.csv,price,£,Average price in the latest month of the UK House Price Index; used only for the press ratio. Blank for the Isles of Scilly.
+councils.csv,rate_mix,share of value,Total bills ÷ total home values: the effective rate the charts use.
+councils.csv,rate_press,share of value,Band D ÷ average price: the ratio press rankings use.
+councils.csv,share_ad,share of homes,Share of homes in Bands A to D.
+councils.csv,households,households,"Households in the fuel poverty statistics (DESNZ, 2024 data)."
+councils.csv,fuel_poor,households,"Fuel-poor households (DESNZ, 2024 data)."
+councils.csv,fp_rate,share of households,Fuel-poor households ÷ households.
+councils.csv,fp_outside_ad,households,"Fuel-poor households outside Bands A to D, estimated in proportion to homes in Bands E to H in each neighbourhood (LSOA)."
+councils.csv,fp_outside_ad_min,households,Lowest possible number of fuel-poor households outside Bands A to D.
+councils.csv,fp_outside_ad_max,households,Highest possible number of fuel-poor households outside Bands A to D.
+councils.csv,sales_2m,sales,Standard sales of £2 million or more in the sales window (the surcharge's lowest threshold).
+councils.csv,sales_all,sales,Standard sales in the sales window.
+councils.csv,r_local,share of value,Flat rate that would raise the council's current total (equal to rate_mix).
+msoa.csv,(rows),,"One row per small area (middle layer super output area, MSOA)."
+msoa.csv,msoa,ONS code,Small area code (2021 boundaries).
+msoa.csv,name,,Small area name (House of Commons Library; Valuation Office name where missing).
+msoa.csv,lad,ONS code,Code of the council the area is in.
+msoa.csv,council,,Name of the council the area is in.
+msoa.csv,region,,Region of England.
+msoa.csv,dwellings,homes,Homes on the council tax list.
+msoa.csv,bill,£ a year,"Average bill per home at the area's mix of bands, before discounts and support."
+msoa.csv,value,£,"Average value of a home, from standard sales brought to one month by the House Price Index; rounded to £100."
+msoa.csv,rate,share of value,Bill ÷ value.
+msoa.csv,sales,sales,Standard sales behind the area's value.
+msoa.csv,r_local,share of value,Flat rate that would raise the current total of the area's council.
+msoa.csv,income,£ a year,"Equivalised net household income before housing costs (ONS small-area estimates), used to rank areas into fifths; rounded to £100."
+msoa.csv,income_group,fifth,"Income fifth of the area by income, 1 (lowest) to 5 (highest); each fifth holds a fifth of homes."
+msoa.csv,net_income,£ a year,"Net annual household income (ONS small-area estimates), the denominator of bill as a share of income; rounded to £100."
+msoa_bins.csv,(rows),,"One row per fortieth of England's homes, ordered by the value of their area."
+msoa_bins.csv,bin,group,"Group, from 0 (cheapest areas) to 39 (dearest)."
+msoa_bins.csv,value,£,"Median value in the group, weighted by homes."
+msoa_bins.csv,rate_p25,share of value,"25th percentile of bill ÷ value in the group, weighted by homes."
+msoa_bins.csv,rate,share of value,"Median of bill ÷ value in the group, weighted by homes."
+msoa_bins.csv,rate_p75,share of value,"75th percentile of bill ÷ value in the group, weighted by homes."
+msoa_bins.csv,dwellings,homes,Homes in the group.
+regions.csv,(rows),,One row per region (and England) and month since January 1995.
+regions.csv,region,,"Region of England, or England."
+regions.csv,code,ONS code,Region code.
+regions.csv,date,month,First day of the month.
+regions.csv,price,£,Average price in the UK House Price Index.
+regions.csv,multiple,× January 1995,Price as a multiple of January 1995.
+reference_rates.csv,(rows),,One row per reference line drawn on the charts.
+reference_rates.csv,key,,Name the charts use for the line.
+reference_rates.csv,label,,Label shown on the charts.
+reference_rates.csv,rate,share,"The line's value: a rate, or a share of homes or households (see label)."

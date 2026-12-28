@@ -151,3 +151,64 @@ def test_page_opens_cleanly(site, browser, name, size):
     if expect["ready"]:
         assert page.evaluate(f"!!document.querySelector('{expect['ready']}')"), f"{expect['ready']} never appeared"
     context.close()
+
+
+# Written text: no section over its word limit, nothing left as a placeholder --------------------------------------
+
+COUNT_JS = """() => {
+    const count = t => t.replace(/\\[[^\\]]*\\]/g, " ").split(/\\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length;
+    const prose = root => Array.from(root.querySelectorAll("p, li"))
+        .filter(e => !e.closest("table, pre, figure, .claim, details, .facts, .word-count"));
+    return Array.from(document.querySelectorAll("[data-cap], [data-maxwords]")).map(e => {
+        const parts = prose(e).length ? prose(e) : [e];
+        return {label: (e.closest("section[id]") || {}).id || e.className, cap: Number(e.dataset.cap || e.dataset.maxwords),
+                words: count(parts.map(p => p.textContent).join(" "))};
+    });
+}"""
+
+
+@pytest.mark.parametrize("name", ["project.html", "portfolio.html"])
+def test_word_limits(site, browser, name):
+    page = browser.new_page()
+    try:
+        page.goto(site + name + "?words", wait_until="load")
+        over = [r for r in page.evaluate(COUNT_JS) if r["words"] > r["cap"]]
+        assert not over, f"over the word limit: {over}"
+        if name == "project.html":
+            page.wait_for_selector("aside.word-count", timeout=10000)
+            rows = {r[0]: r[1] for r in page.eval_on_selector_all(
+                "aside.word-count tr", "rows => rows.map(r => [r.cells[0].textContent, r.cells[1].textContent])")}
+            total = rows["Written text in all"].split("/")
+            assert int(total[0]) <= int(total[1]), f"written text {rows['Written text in all']}"
+            assert rows["Placeholders left"] == "0", "placeholders left on the page (anything in [square brackets])"
+    finally:
+        page.close()
+
+
+def test_skip_links():
+    """Every page starts with a link that skips to its main content, and that content exists."""
+    import re
+    for path in sorted(ROOT.glob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        if re.search(r'<meta[^>]+name="google-site-verification"|^google', path.name):
+            continue
+        body = html[html.index("<body"):]
+        first = re.search(r"<a\b[^>]*>", body)
+        assert first and re.search(r'class="(skip|skip-link)"', first.group(0)), f"{path.name}: no skip link first"
+        target = re.search(r'href="#([^"]+)"', first.group(0)).group(1)
+        assert f'id="{target}"' in html, f"{path.name}: skip link points to a missing #{target}"
+
+
+def test_codebook_complete():
+    """Every column of every published table has a definition in pipeline/dictionary.csv, and the codebook exists."""
+    import csv
+    with open(ROOT / "pipeline" / "dictionary.csv", encoding="utf-8", newline="") as handle:
+        words = {(r["file"], r["column"]): r["definition"].strip() for r in csv.DictReader(handle)}
+    for table in sorted((ROOT / "project" / "data").glob("*.csv")):
+        with open(table, encoding="utf-8", newline="") as handle:
+            columns = next(csv.reader(handle))
+        for column in ["(rows)"] + columns:
+            assert words.get((table.name, column)), f"{table.name} {column}: no definition in pipeline/dictionary.csv"
+    book = (ROOT / "project" / "data" / "codebook.md").read_text(encoding="utf-8")
+    assert "## Checks on this build" in book
+
