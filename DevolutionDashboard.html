@@ -228,6 +228,11 @@
                         views[i] = result.view;
                         // the chart's box is an image named by its title (role="img"); the drawing is hidden from screen readers
                         result.view.container().querySelector("svg")?.setAttribute("aria-hidden", "true");
+                        // Vega gives the box its own role and name: the box stays an image named by its title
+                        const box = result.view.container();
+                        box.setAttribute("role", "img");
+                        box.removeAttribute("aria-label");
+                        box.removeAttribute("aria-roledescription");
                         years(base, SERIES[i].file);
                     })
                     .catch(err => console.error(`chart ${i + 1}`, err));

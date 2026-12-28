@@ -135,6 +135,24 @@
         return Number(element.dataset.extra) || AXIS;
     }
 
+    // Vega gives the chart's box its own role and name (from the spec); the page's description, written for the
+    // reader, is kept aside before drawing and put back after
+    function stashDescription(element) {
+        if (element.dataset.a11yStashed) return;
+        element.dataset.a11yStashed = "1";
+        element.dataset.a11yRole = element.getAttribute("role") || "";
+        element.dataset.a11yLabel = element.getAttribute("aria-label") || "";
+    }
+    function restoreDescription(element) {
+        if (!element.dataset.a11yStashed) return;
+        if (element.dataset.a11yLabel) element.setAttribute("aria-label", element.dataset.a11yLabel);
+        else element.removeAttribute("aria-label");
+        // a chart with its own controls inside keeps Vega's interactive role, so the controls stay usable
+        if (element.querySelector("input, select, button, a[href]")) return;
+        if (element.dataset.a11yRole) element.setAttribute("role", element.dataset.a11yRole);
+        element.removeAttribute("aria-roledescription");
+    }
+
     // a long axis title (over 40 characters) split onto two lines at its last comma, in every layer
     function wrapTitles(spec) {
         (function walk(o) {
@@ -240,6 +258,7 @@
                         if (Object.prototype.hasOwnProperty.call(waiting, param.name)) param.value = waiting[param.name];
                     });
                 }
+                stashDescription(element);
                 // on the narrowest phones (a chart box under 300px), a long axis title wraps at its last comma
                 if (element.clientWidth < 300) wrapTitles(spec);
                 // dark mode: the same spec and theme with their colours moved to the dark ground (js/chart-theme.js)
@@ -261,6 +280,7 @@
                 // it is hidden from screen readers, which would otherwise meet hundreds of unlabelled marks
                 const drawing = element.querySelector("svg");
                 if (drawing) drawing.setAttribute("aria-hidden", "true");
+                restoreDescription(element);
                 views.set(id, result.view);
                 document.dispatchEvent(new CustomEvent("chart:ready", { detail: { id: id } }));
                 // on the map, a click on a council makes it the reader's council for the whole page

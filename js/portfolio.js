@@ -287,6 +287,12 @@
                     // dark mode: the same spec and theme with their colours moved to the dark ground (js/chart-theme.js)
                     // a replica keeps the colours of the chart it copies (data-fixed-colours), so it can be compared
                     const dark = !!window.chartTheme && window.chartTheme.dark() && !element.hasAttribute("data-fixed-colours");
+                    // Vega gives the box its own role and name (from the spec): keep the page's description aside
+                    if (!element.dataset.a11yStashed) {
+                        element.dataset.a11yStashed = "1";
+                        element.dataset.a11yRole = element.getAttribute("role") || "";
+                        element.dataset.a11yLabel = element.getAttribute("aria-label") || "";
+                    }
                     return vegaEmbed(element, dark ? window.chartTheme.spec(spec) : spec, {
                         renderer: element.dataset.renderer || "svg",
                         actions: false,
@@ -300,6 +306,14 @@
                         // inside it is hidden from screen readers, which would otherwise meet unlabelled marks
                         const drawing = element.querySelector("svg");
                         if (drawing) drawing.setAttribute("aria-hidden", "true");
+                        // and put the page's description back; a chart with its own controls inside (a menu, a slider)
+                        // keeps Vega's interactive role, so the controls stay usable
+                        if (element.dataset.a11yLabel) element.setAttribute("aria-label", element.dataset.a11yLabel);
+                        else element.removeAttribute("aria-label");
+                        if (!element.querySelector("input, select, button, a[href]")) {
+                            if (element.dataset.a11yRole) element.setAttribute("role", element.dataset.a11yRole);
+                            element.removeAttribute("aria-roledescription");
+                        }
                         views.set(element.id, result.view);
                         document.dispatchEvent(new CustomEvent("chart:ready", { detail: { id: element.id } }));
                         // a tap on a chart's empty space hides an open tooltip
