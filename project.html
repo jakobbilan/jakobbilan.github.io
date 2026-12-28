@@ -141,8 +141,8 @@ try {
 } catch (e) {}
 </script>
 <link href="style.css?v=20261221" rel="stylesheet"/>
-<link href="project/css/project.css?v=20261224" rel="stylesheet"/>
-<link href="project/css/film.css?v=20261224" rel="stylesheet"/>
+<link href="project/css/project.css?v=20261229" rel="stylesheet"/>
+<link href="project/css/film.css?v=20261229" rel="stylesheet"/>
 <!-- Vega, Vega-Lite and vega-embed are pinned, served from this repository and loaded by the page script -->
 <script defer="" src="js/chart-theme.js?v=20261221b"></script>
 <script defer="" src="js/theme.js?v=20261221"></script>
@@ -150,7 +150,6 @@ try {
 <script defer="" src="project/js/words.js?v=20261227"></script>
 </head>
 <body class="project-page">
-<div aria-hidden="true" class="progress"></div>
 <!-- Site header, same on every page; aria-current marks Projects, the parent page -->
 <header>
 <a class="site-name" href="index.html">Jakob Kilian Bilan</a>
@@ -166,7 +165,7 @@ try {
 <main class="project" id="top">
 <div class="hero">
 <p class="breadcrumb"><a href="projects.html">Projects</a> / Project</p>
-<h1>England’s council tax is stuck in 1991</h1>
+<h1>England’s council&nbsp;tax is stuck in 1991</h1>
 <div class="byline">
 <p>PP434 data project, 2026/27</p>
 <p>Data updated <time data-format="date" data-stat="built" datetime="2026-12-16T15:08Z">16 December 2026</time></p>
@@ -207,7 +206,7 @@ try {
 <p>I also test four recent claims:</p>
 <ol class="claims-list">
 <li><a href="https://www.mpamag.com/uk/news/general/council-tax-by-town-full-2026-rankings-vs-house-value/583878">Mortgage Introducer (2026)</a> claims that council tax is about 15 times larger in Burnley than in Westminster, relative to home value (<a href="#claim-1">figure 3</a>);</li>
-<li>the <a href="https://www.gov.uk/government/consultations/high-value-council-tax-surcharge/outcome/high-value-council-tax-surcharge-summary-of-responses-and-government-response">UK government</a> argues that its surcharge from April 2028 on homes worth £2m or more addresses the largest inequalities in council tax (<a href="#claim-2">figure 4</a>);</li>
+<li>the <a href="https://www.gov.uk/government/consultations/high-value-council-tax-surcharge/outcome/high-value-council-tax-surcharge-summary-of-responses-and-government-response">UK government</a> argues that its surcharge from April 2028 on homes worth £2m or more addresses the largest inequalities in council&nbsp;tax (<a href="#claim-2">figure 4</a>);</li>
 <li>the <a href="https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills">energy department</a> claims that its £100 payment to households in Bands A–D reaches 83% of <q cite="https://www.gov.uk/government/news/what-the-autumn-budget-2026-means-for-your-energy-bills">fuel stressed</q> households (<a href="#claim-3">figure 5</a>);</li>
 <li><a href="https://www.lbc.co.uk/article/mansion-tax-broken-property-tax-system-budget-opinion-5HjdkRL_2/">Fairer Share</a> proposes a 0.48% yearly tax on current value, replacing council tax and stamp duty, under which it claims that <q cite="https://www.lbc.co.uk/article/mansion-tax-broken-property-tax-system-budget-opinion-5HjdkRL_2/">77% of households would pay less</q> (<a href="#claim-4">figure 6</a>).</li>
 </ol>
@@ -231,15 +230,12 @@ try {
 <footer class="chart-foot">
 <p class="chart-source">Source: HM Land Registry, UK House Price Index (to <span data-format="month" data-stat="price_month">October 2026</span>).</p>
 <p class="chart-source">Dates marked on the chart (Wales’s revaluation in 2005; England’s, due in 2007 and cancelled in 2006): Council Tax (New Valuation Lists for England) Act 2006; <a href="https://www.gov.wales/council-tax-reform">Welsh Government</a>; <a href="https://ifs.org.uk/publications/how-would-going-ahead-welsh-governments-council-tax-reforms-affect-different-places">IFS (2026)</a>.</p>
-<details class="chart-notes">
-<summary>Downloads</summary>
 <p class="chart-actions">
 <a download="" href="project/data/regions.csv">Data (CSV)</a>
 <a href="project/charts/02-regions.vl.json">Chart specification</a>
-<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-1">Method notes</a>
 <button data-save="chart-2" type="button">Save image</button>
+<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-1">Method notes</a>
 </p>
-</details>
 </footer>
 </figure>
 </section>
@@ -247,7 +243,7 @@ try {
 <figure aria-labelledby="title-2" class="chart wide" id="figure-2">
 <div class="chart-head">
 <p class="chart-number">Figure 2</p>
-<h3 class="chart-title" id="title-2">In the cheapest areas, council tax stands at <span data-format="pct2" data-stat="facts.fig1.cheap_rate">1.48%</span> of home value a year. In the most expensive, it is just <span data-format="pct2" data-stat="facts.fig1.dear_rate">0.27%</span>.</h3>
+<h3 class="chart-title" id="title-2">In the cheapest areas, council tax stands at <span data-format="pct2" data-stat="facts.fig1.cheap_rate">1.48%</span> of home value a year. <br class="title-break">In the most expensive, it is just <span data-format="pct2" data-stat="facts.fig1.dear_rate">0.27%</span>.</h3>
 <p class="chart-subtitle">Bill as % of home value, <span data-format="int" data-stat="england.msoas">6,856</span> small areas, 2026-27; log scales</p>
 </div>
 <div class="controls">
@@ -261,16 +257,13 @@ try {
 <footer class="chart-foot">
 <p class="chart-key">Dots: small areas. Line: median by home value; shading: middle half of areas.</p>
 <p class="chart-source">Sources: Valuation Office (Council Tax stock of properties, 2026); MHCLG (Council Tax levels 2026-27, Table 9); HM Land Registry (Price Paid Data, UK House Price Index); ONS (postcode lookup).</p>
-<details class="chart-notes">
-<summary>Downloads</summary>
 <p class="chart-actions">
 <a download="" href="project/data/msoa.csv">Data (CSV)</a>
 <a download="" href="project/data/msoa_bins.csv">Median line (CSV)</a>
 <a href="project/charts/01-staircase.vl.json">Chart specification</a>
-<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-2">Method notes</a>
 <button data-save="chart-1" type="button">Save image</button>
+<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-2">Method notes</a>
 </p>
-</details>
 </footer>
 </figure>
 </section>
@@ -306,15 +299,14 @@ try {
 <p class="chart-key">Actual bills: each council’s average bill, across its mix of bands, ÷ its average home value. Band D ÷ price: the Band D bill ÷ the average house price, the measure Mortgage Introducer used.</p>
 <p class="chart-key">Map: London’s boroughs are repeated, enlarged, in the box; click a council to follow it through the page.</p>
 <p class="chart-source">Sources: Valuation Office (Council Tax stock of properties, 2026); MHCLG (Council Tax levels 2026-27, Table 9); HM Land Registry (Price Paid Data, UK House Price Index); ONS (postcode lookup).</p>
-<details class="chart-notes">
-<summary>Downloads</summary>
 <p class="chart-actions">
 <a download="" href="project/data/councils.csv">Data (CSV)</a>
-<a href="project/charts/03-councils.vl.json">Chart specification</a>
+<a href="project/charts/03-map.vl.json">Map specification</a>
+<a href="project/charts/03-councils.vl.json">Region chart specification</a>
+<button data-save="chart-3m" type="button">Save map</button>
+<button data-save="chart-3" type="button">Save region chart</button>
 <a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-3">Method notes</a>
-<button data-save="chart-3" type="button">Save image</button>
 </p>
-</details>
 </footer>
 </figure>
 </section>
@@ -322,7 +314,7 @@ try {
 <figure aria-labelledby="title-4" class="chart wide" id="figure-4">
 <div class="chart-head">
 <p class="chart-number">Figure 4</p>
-<h3 class="chart-title" id="title-4">Even with the 2028 surcharge, Burnley’s average home is taxed <span data-format="dec1" data-stat="facts.fig4.compare_vs_top">12.6</span> times as heavily as a £10m Westminster home.</h3>
+<h3 class="chart-title" id="title-4">Even with the 2028 surcharge, Burnley’s average home <br class="title-break">is taxed <span data-format="dec1" data-stat="facts.fig4.compare_vs_top">12.6</span> times as heavily as a £10m Westminster home.</h3>
 <p class="chart-subtitle">Band H bill as % of value, with the 2028 surcharge</p>
 </div>
 <div class="controls">
@@ -336,15 +328,12 @@ try {
 <div aria-label="Line chart: council tax on a Band H home falls as a share of value as the value rises, with and without the 2028 surcharge." class="chart-body" data-height="380 300" data-spec="project/charts/04a-surcharge.vl.json" id="chart-4a" role="img"></div>
 <footer class="chart-foot">
 <p class="chart-source">Sources: HM Treasury (High Value Council Tax Surcharge, 28 October 2026); MHCLG (Table 9); HM Land Registry (Price Paid Data).</p>
-<details class="chart-notes">
-<summary>Downloads</summary>
 <p class="chart-actions">
 <a download="" href="project/data/councils.csv">Data (CSV)</a>
-<a href="project/charts/04a-surcharge.vl.json">Rate chart specification</a>
+<a href="project/charts/04a-surcharge.vl.json">Chart specification</a>
+<button data-save="chart-4a" type="button">Save image</button>
 <a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-4">Method notes</a>
-<button data-save="chart-4a" type="button">Save rate chart</button>
 </p>
-</details>
 </footer>
 </figure>
 </section>
@@ -374,15 +363,12 @@ try {
 <footer class="chart-foot">
 <p class="chart-key">Circles sized by fuel-poor households; dashed lines: England.</p>
 <p class="chart-source">Sources: DESNZ (Sub-regional fuel poverty, 2026, 2024 data; Annual fuel poverty statistics, 2026; Household Energy Payment, 28 October 2026); Valuation Office (Council Tax stock of properties, 2026).</p>
-<details class="chart-notes">
-<summary>Downloads</summary>
 <p class="chart-actions">
 <a download="" href="project/data/councils.csv">Data (CSV)</a>
 <a href="project/charts/05-energy-payment.vl.json">Chart specification</a>
-<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-5">Method notes</a>
 <button data-save="chart-5" type="button">Save image</button>
+<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-5">Method notes</a>
 </p>
-</details>
 </footer>
 </figure>
 </section>
@@ -390,7 +376,7 @@ try {
 <figure aria-labelledby="title-6" class="chart wide" id="figure-6">
 <div class="chart-head">
 <p class="chart-number">Figure 6</p>
-<h3 class="chart-title" id="title-6">If bills followed home values, at the same total raised, <span data-format="pct0" data-stat="facts.fig6.neutral_less">66%</span> of homes would be in areas taxed less.</h3>
+<h3 class="chart-title" id="title-6">If bills followed home values, at the same total raised, <br class="title-break"><span data-format="pct0" data-stat="facts.fig6.neutral_less">66%</span> of homes would be in areas taxed less.</h3>
 <p class="chart-subtitle">A tax on current value that raises today’s total: the average change in a home’s bill, by region; bill as a share of household income, by income of the area</p>
 </div>
 <!-- The reform: how steeply bills rise with value (slider), and whose total it raises (buttons) -->
@@ -417,7 +403,7 @@ try {
 <button aria-pressed="false" data-value="fairer" type="button">Fairer Share’s 0.48%</button>
 </div>
 </div>
-<!-- Map by council, and the same flat tax by income: both follow the slider and the revenue switch -->
+<!-- Change by region, and the same flat tax by income: both follow the slider and the revenue switch -->
 <div class="chart-pair">
 <div>
 <p class="panel-title">By region</p>
@@ -432,17 +418,14 @@ try {
 <footer class="chart-foot">
 <p class="chart-key">Slider: the bill for a home worth twice as much, as a multiple, with the total raised unchanged. Marks: today’s slope; the slope at which the bill takes the same share of income in the poorest and richest fifths of areas; a bill in proportion to value.</p>
 <p class="chart-source">Sources: as figures 2 and 3; ONS (Income estimates for small areas, <span data-stat="sources.income.year">financial year ending 2023</span>).</p>
-<details class="chart-notes">
-<summary>Downloads</summary>
 <p class="chart-actions">
 <a download="" href="project/data/msoa.csv">Data (CSV)</a>
-<a href="project/charts/06-regions.vl.json">Map specification</a>
+<a href="project/charts/06-regions.vl.json">Region chart specification</a>
 <a href="project/charts/06b-income.vl.json">Income chart specification</a>
-<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-6">Method notes</a>
-<button data-save="chart-6" type="button">Save map</button>
+<button data-save="chart-6" type="button">Save region chart</button>
 <button data-save="chart-6b" type="button">Save income chart</button>
+<a href="https://github.com/jakobbilan/jakobbilan.github.io/blob/main/README.md#figure-6">Method notes</a>
 </p>
-</details>
 </footer>
 </figure>
 </section>

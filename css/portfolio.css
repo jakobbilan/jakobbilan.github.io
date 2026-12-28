@@ -259,22 +259,6 @@
     display: none !important;
 }
 
-/* Figure widths. The project's wide column (72rem) suits maps and two-panel figures; single charts read better
-   narrower, so most figures stop at 58rem and slope or tall charts at 44rem, all centred on the page */
-.portfolio .chart.wide {
-    justify-self: center;
-    width: 100%;
-    max-width: 58rem;
-}
-
-.portfolio .chart.wide.size-s {
-    max-width: 44rem;
-}
-
-.portfolio .chart.wide.size-l {
-    max-width: none;
-}
-
 /* CC4: the FT's chart and the replica side by side, drawn at the same size and scaled alike */
 .cc4-pair {
     display: grid;
@@ -313,25 +297,6 @@
     padding-bottom: 0.1rem;
 }
 
-/* Figure labels in sentence case, without the accent bar from project.css */
-.chart::before {
-    content: none;
-}
-
-.chart-number {
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-/* No reading-progress line, and the current section in the contents bar marked in ink */
-.progress {
-    display: none;
-}
-
-.contents a[aria-current="true"] {
-    border-bottom-color: var(--ink);
-}
-
 
 /* Dark: the select arrow in a lighter grey (colours in project/css/project.css) */
 @media (prefers-color-scheme: dark) {
@@ -344,75 +309,17 @@ html.themed[data-theme="dark"] .chart-body .vega-bindings select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23979591' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 
-/* ---- The portfolio page (portfolio.html; the dashboard keeps the project's grid) -------------------------------
-   One frame, one left edge, one way of showing each kind of thing:
-   - a challenge: heading with its rule across the frame; at most one opening line; its figures; the brief's own
-     texts (hypothesis, comment, explanation) as labelled notes;
-   - a figure: label, title, subtitle, controls, chart; under it credits and sources, one row of links (data,
-     notebook, specification, image) and the notes on the chart, folded under "Notes" by js/portfolio.js. */
-.portfolio-page {
-    --frame: 58rem;
-}
-
-body.portfolio-page > header {   /* outranks body.project-page > header in project.css */
-    max-width: var(--frame);
-}
-
-.portfolio-page main.portfolio {
-    grid-template-columns:
-        [full-start] minmax(var(--gutter), 1fr)
-        [wide-start content-start] min(var(--frame), calc(100% - 2 * var(--gutter)))
-        [content-end wide-end] minmax(var(--gutter), 1fr) [full-end];
-}
-
-/* Type: headings in the serif, everything about a chart in the sans, labels all alike */
-.portfolio-page .hero > p,
-.portfolio-page main.portfolio > section > p {
-    max-width: var(--measure);
-}
-
-.portfolio-page .chart-number,
-.portfolio-page .note-label {
-    margin: 0 0 0.35rem;
-    font: 600 0.8125rem/1.3 var(--sans);
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--ink-3);
-}
-
-/* Rhythm: 5rem before a challenge, 3rem between the blocks in it */
-.portfolio-page main.portfolio > section > h2 {
-    margin: 5rem 0 1.5rem;
-}
-
-.portfolio-page main.portfolio > section:first-of-type > h2 {
-    margin-top: 3rem;
-}
-
-.portfolio-page main.portfolio > section > .chart {
-    margin: 3rem 0 0;
-}
-
-.portfolio-page main.portfolio > section > h2 + .chart,
-.portfolio-page main.portfolio > section > h2 + .note {
-    margin-top: 0;
-}
-
+/* ---- The portfolio page (portfolio.html) ----------------------------------------------------------------------
+   The frame, headings, figure labels and footers are the project page's (project/css/project.css). Here:
+   - a challenge: at most one opening line; its figures; the brief's own texts (hypothesis, comment, explanation)
+     as labelled notes;
+   - a figure: under it, the notes on the chart, folded under "Notes" by js/portfolio.js. */
 .portfolio-page main.portfolio > section > .lead {
     margin: 0 0 0.25rem;
 }
 
-/* Figures fill the frame, so every rule has one width; compact charts (scatters, slopes, the Scotland map) keep a
-   44rem drawing under a full-width heading and footer */
-.portfolio-page .chart.wide,
-.portfolio-page .chart.wide.size-s,
-.portfolio-page .chart.wide.size-l {
-    justify-self: stretch;
-    width: auto;
-    max-width: none;
-}
-
-.portfolio-page .chart.wide.size-s .chart-body {
+/* Compact charts (scatters, slopes, the Scotland map) keep a 44rem drawing under a full-width heading and footer */
+.portfolio-page .chart.size-s .chart-body {
     max-width: 44rem;
 }
 
@@ -424,23 +331,7 @@ body.portfolio-page > header {   /* outranks body.project-page > header in proje
     align-items: flex-start;
 }
 
-/* Footer: credits and sources, then the row of links, then the notes */
-.portfolio-page .chart-foot {
-    margin-top: 1.25rem;
-    padding-top: 0.75rem;
-}
-
-.portfolio-page .chart-foot > p {
-    margin: 0 0 0.2rem;
-    max-width: var(--measure);
-}
-
-.portfolio-page .chart-foot > .chart-actions {
-    max-width: none;
-    margin: 0.55rem 0 0;
-    gap: 0.35rem 1.25rem;
-}
-
+/* Footer: after the row of links, the notes */
 .portfolio-page .chart-actions .notes-toggle::after {
     content: "+";
     display: inline-block;
@@ -539,24 +430,6 @@ html.themed[data-theme="dark"] .portfolio-page .dash-preview .dark {
 .portfolio-page .cc4-pair {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
-}
-
-/* The page's footer text keeps the reading measure */
-.portfolio-page .page-foot p {
-    max-width: var(--measure);
-}
-
-/* The challenge links start at the frame's left edge and may use the window to its right, so all ten fit from about
-   1,120 px; narrower windows scroll the bar, and its right edge fades to show there is more */
-.portfolio-page .contents ol {
-    flex: 1 1 auto;   /* the bar is a flex row (style.css: nav), so the list would otherwise shrink to its links */
-    max-width: none;
-    margin: 0;
-    padding: 0 2.25rem 0 max(var(--gutter), calc((100% - var(--frame)) / 2));
-    gap: 0.25rem 0.9rem;
-    font-size: 0.8125rem;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
 }
 
 /* Printed, every chart's notes are shown and the links that only work on screen are not */

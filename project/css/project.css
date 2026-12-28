@@ -90,7 +90,7 @@
 
     --gutter: 1.25rem;
     --measure: 41rem;
-    --wide: 72rem;
+    --frame: 58rem;
     --nav-h: 2.75rem;
 }
 
@@ -195,34 +195,22 @@ body.project-page {
     -webkit-text-size-adjust: 100%;
 }
 
-/* Site header from style.css, held to the width of the charts */
+/* Site header from style.css, held to the page's frame */
 body.project-page > header {
-    max-width: var(--wide);
+    max-width: var(--frame);
     margin: 0 auto 2.5rem;
     padding: 1.5rem var(--gutter) 0;
     box-sizing: content-box;
 }
 
-/* Reading progress, a hairline across the top of the window */
-.progress {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 30;
-    height: 3px;
-    background: var(--red);
-    transform-origin: 0 50%;
-    transform: scaleX(var(--progress, 0));
-}
-
-/* Page grid: text in a reading column, charts in a wider one, both centred */
+/* Page grid: one frame, so the header, the opening, every heading and its rule, every figure and the page's foot
+   share one left edge and one width. Text keeps its reading measure inside the frame, aligned left */
 .project {
     display: grid;
     grid-template-columns:
         [full-start] minmax(var(--gutter), 1fr)
-        [wide-start] minmax(0, calc((var(--wide) - var(--measure)) / 2))
-        [content-start] min(var(--measure), calc(100% - 2 * var(--gutter)))
-        [content-end] minmax(0, calc((var(--wide) - var(--measure)) / 2))
-        [wide-end] minmax(var(--gutter), 1fr) [full-end];
+        [wide-start content-start] min(var(--frame), calc(100% - 2 * var(--gutter)))
+        [content-end wide-end] minmax(var(--gutter), 1fr) [full-end];
 }
 
 .project > *,
@@ -255,6 +243,12 @@ body.project-page > header {
 
 .project .full {
     grid-column: full;
+}
+
+.hero > p,
+.project > section > :is(p, ol, ul, details),
+.page-foot > p {
+    max-width: var(--measure);
 }
 
 /* Opening */
@@ -399,7 +393,9 @@ body.project-page > header {
     grid-template-columns: minmax(0, 1fr);
 }
 
-/* Section links, pinned under the top edge once the reader passes the opening */
+/* Section links, pinned under the top edge once the reader passes the opening. The links start at the frame's left
+   edge and may use the window to its right; a window too narrow for them all scrolls the bar, and its right edge
+   fades to show there is more */
 .contents {
     position: sticky;
     top: 0;
@@ -414,18 +410,21 @@ body.project-page > header {
 
 .contents ol {
     display: flex;
-    gap: 0.25rem 1.4rem;
-    max-width: var(--wide);
+    flex: 1 1 auto;   /* the bar is a flex row (style.css: nav), so the list would otherwise shrink to its links */
+    gap: 0.25rem 0.9rem;
+    max-width: none;
     height: var(--nav-h);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
+    margin: 0;
+    padding: 0 2.25rem 0 max(var(--gutter), calc((100% - var(--frame)) / 2));
     box-sizing: border-box;
     align-items: center;
     overflow-x: auto;
     scrollbar-width: none;
     list-style: none;
-    font: 500 0.875rem/1 var(--sans);
+    font: 500 0.8125rem/1 var(--sans);
     white-space: nowrap;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
 }
 
 .contents ol::-webkit-scrollbar {
@@ -446,28 +445,36 @@ body.project-page > header {
 
 .contents a[aria-current="true"] {
     color: var(--ink);
-    border-bottom-color: var(--red);
+    border-bottom-color: var(--ink);
 }
 
 .contents .figure-link {
     font-variant-numeric: tabular-nums;
 }
 
-/* Text sections */
+/* Sections: each heading carries a rule across the frame; 5rem before it, 3rem for the first */
 .project h2 {
-    margin: 4.5rem 0 1rem;
+    margin: 5rem 0 1.5rem;
     padding-top: 1.1rem;
     border-top: 1px solid var(--ink);
     font: 700 1.7rem/1.2 var(--serif);
     letter-spacing: -0.005em;
+    text-wrap: balance;
 }
 
-#aims-title {
-    margin-top: 2.5rem;
+.project > section:first-of-type > h2 {
+    margin-top: 3rem;
 }
 
+/* No paragraph, list item, subtitle or source line ends in a single word where the browser can avoid it. Only the
+   style is set (text-wrap-style), never whether text wraps, so the contents bar's links stay on one line */
 .project p {
     margin: 0 0 1.1rem;
+    text-wrap-style: pretty;
+}
+
+.project li {
+    text-wrap-style: pretty;
 }
 
 .project section > p:last-child {
@@ -491,18 +498,15 @@ body.project-page > header {
     border-radius: 2px;
 }
 
-/* Figures */
+/* Figures: each fills the frame; 3rem between figures, and none between a heading and the figure it opens */
 .chart {
-    margin: 3.25rem 0 1rem;
+    margin: 3rem 0 0;
 }
 
-.chart::before {
-    content: "";
-    display: block;
-    width: 2.25rem;
-    height: 0.3rem;
-    margin-bottom: 0.9rem;
-    background: var(--red);
+.project h2 + .chart,
+.project h2 + .note,
+.project h2 + section > .chart:first-child {
+    margin-top: 0;
 }
 
 /* A figure's heading may run wider than the text column: up to about 80 characters fit on one line, and longer
@@ -512,11 +516,11 @@ body.project-page > header {
     margin: 0 0 1rem;
 }
 
-.chart-number {
+/* Labels: on figures, and on the portfolio's notes; plain text, as in a report (.project outranks .project p) */
+.project .chart-number,
+.project .note-label {
     margin: 0 0 0.35rem;
-    font: 600 0.75rem/1.3 var(--sans);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 0.875rem/1.3 var(--sans);
     color: var(--ink-3);
 }
 
@@ -525,6 +529,19 @@ body.project-page > header {
     font: 700 clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem)/1.25 var(--sans);
     letter-spacing: -0.01em;
     text-wrap: balance;
+}
+
+/* A title of two clauses breaks between them where the frame has its full width; narrower, the title is balanced
+   like any other */
+@media (max-width: 60.5rem) {
+    .title-break {
+        display: none;
+    }
+}
+
+/* A word that must not break at its hyphen */
+.nobr {
+    white-space: nowrap;
 }
 
 .chart-subtitle {
@@ -572,16 +589,23 @@ body.project-page > header {
     color: var(--ink);
 }
 
+/* Under each figure: its key, credits and sources at the reading measure, then one row of links */
 .chart-foot {
-    margin-top: 1rem;
+    margin-top: 1.25rem;
     padding-top: 0.75rem;
     border-top: 1px solid var(--grid);
     font: 0.8125rem/1.5 var(--sans);
     color: var(--ink-3);
 }
 
-.chart-foot p {
-    margin: 0 0 0.4rem;
+.chart-foot > p {
+    margin: 0 0 0.2rem;
+    max-width: var(--measure);
+}
+
+.chart-foot > .chart-actions {
+    max-width: none;
+    margin: 0.55rem 0 0;
 }
 
 .chart-key {
@@ -591,7 +615,7 @@ body.project-page > header {
 .chart-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 1.1rem;
+    gap: 0.35rem 1.25rem;
 }
 
 .chart-actions a,
@@ -611,51 +635,6 @@ body.project-page > header {
 .chart-actions button:hover {
     color: var(--ink);
     text-decoration-color: currentColor;
-}
-
-.chart-notes {
-    margin-top: 0.5rem;
-}
-
-.chart-notes summary {
-    display: inline-flex;
-    gap: 0.4rem;
-    align-items: center;
-    font-weight: 500;
-    color: var(--ink-2);
-    cursor: pointer;
-    list-style: none;
-}
-
-.chart-notes summary::-webkit-details-marker {
-    display: none;
-}
-
-.chart-notes summary::before {
-    content: "+";
-    display: inline-grid;
-    place-items: center;
-    width: 1.05rem;
-    height: 1.05rem;
-    border: 1px solid var(--rule);
-    border-radius: 50%;
-    font-size: 0.8rem;
-    line-height: 1;
-}
-
-.chart-notes[open] summary::before {
-    content: "–";
-}
-
-.chart-notes > :not(summary) {
-    margin-top: 0.6rem;
-    color: var(--ink-2);
-}
-
-/* Key, sources and notes keep one reading width, so each footer reads as one block */
-.chart-foot > p:not(.chart-actions),
-.chart-notes > :not(summary) {
-    max-width: var(--measure);
 }
 
 /* Controls above charts */
@@ -1128,7 +1107,6 @@ body.project-page > header {
 }
 
 @media print {
-    .progress,
     .contents,
     .controls,
     .chart-actions {
@@ -1302,10 +1280,11 @@ body.project-page > header {
 }
 
 
-/* Figure 3: the map and the strip share the width evenly; on a phone they stack, map first */
+/* Figure 3: the map and the strip side by side, the strip a little wider so that its labels clear the dashed
+   England line; on a phone they stack, map first */
 @media (min-width: 62.01rem) {
     #figure-3 .chart-pair {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 0.93fr) minmax(0, 1fr);
         gap: 2rem;
     }
 }
@@ -1342,13 +1321,6 @@ body.project-page > header {
 
 .project section > .claims-list:last-child {
     margin-bottom: 0;
-}
-
-/* The page's two parts, the evidence (figures 1 and 2) and the four claims (figures 3 to 6): each heading sits
-   close to the figure or claim that opens its part */
-#evidence-title + section > .chart:first-child,
-#claims-title + section > .claim:first-child {
-    margin-top: 1.5rem;
 }
 
 /* Citation of generative AI use, required by the course's AI policy */
