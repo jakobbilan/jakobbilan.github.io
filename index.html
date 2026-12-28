@@ -161,14 +161,82 @@
             max-width: 29rem;
         }
 
-        /* Recent work: each title with a grey line on what it is, as on the Projects page (.works in style.css) */
+        /* Recent work: each title with a grey line on what it is, as on the Projects page (.works in style.css), and
+           a small preview of the page in the portrait's column, its top level with the tallest letters of the title.
+           The preview opens the page too; keyboards and screen readers skip it and reach the page by its title */
         .home .works {
             font-size: 1rem;
             line-height: 1.55;
         }
 
+        .home .works li {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 9.7rem;
+            grid-template-rows: auto 1fr;
+            column-gap: 2.5rem;
+        }
+
         .home .works li + li {
-            margin-top: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .home .works li > a:not(.preview) {
+            grid-column: 1;
+            grid-row: 1;
+            justify-self: start;
+        }
+
+        .home .works li > span {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .home .works .preview {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-self: start;
+            display: block;
+            margin-top: 0.4rem;
+            border: 1px solid var(--rule);
+            overflow: hidden;
+        }
+
+        .home .works .preview img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Pointing at a preview darkens its frame and its title's underline, as pointing at a link does */
+        .home .works .preview:hover {
+            border-color: var(--rule-strong);
+        }
+
+        .home .works .preview:hover + a {
+            text-decoration-color: currentColor;
+        }
+
+        /* Each preview in the page's light or dark, as the portfolio's dashboard preview */
+        .home .works .preview .dark {
+            display: none;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html.themed:not([data-theme="light"]) .home .works .preview .light {
+                display: none;
+            }
+
+            html.themed:not([data-theme="light"]) .home .works .preview .dark {
+                display: block;
+            }
+        }
+
+        html.themed[data-theme="dark"] .home .works .preview .light {
+            display: none;
+        }
+
+        html.themed[data-theme="dark"] .home .works .preview .dark {
+            display: block;
         }
 
         /* Bottom note: copyright left, contacts right, mirroring the header */
@@ -228,6 +296,12 @@
             .intro .text {
                 max-width: none;
             }
+
+            /* Recent work: the preview stays beside its title, narrower as the screen narrows */
+            .home .works li {
+                grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 28vw, 9.7rem);
+                column-gap: 1.25rem;
+            }
         }
     </style>
 </head>
@@ -260,18 +334,34 @@
             <h2>Recent work</h2>
             <ul class="works">
                 <li>
+                    <a class="preview" href="broadest-shoulders.html" tabindex="-1" aria-hidden="true">
+                        <img class="light" src="assets/previews/broadest-shoulders-light.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                        <img class="dark" src="assets/previews/broadest-shoulders-dark.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                    </a>
                     <a href="broadest-shoulders.html">The Broadest Shoulders</a>
-                    <span>A scrolling visualisation of Zohran Mamdani’s case for taxing New York’s richest residents, checked against tax returns, migration data and a century of top tax rates</span>
+                    <span>A scrolling visualisation of Mamdani’s case for taxing New York’s richest, checked against the data</span>
                 </li>
                 <li>
+                    <a class="preview" href="project.html" tabindex="-1" aria-hidden="true">
+                        <img class="light" src="assets/previews/project-light.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                        <img class="dark" src="assets/previews/project-dark.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                    </a>
                     <a href="project.html">The ’90s are over: why England’s council tax needs reforming</a>
-                    <span>Data science project: an interactive comparison of what every small area in England pays with what its homes are worth today</span>
+                    <span>Data science project: an interactive comparison of council tax with what homes are worth today</span>
                 </li>
                 <li>
+                    <a class="preview" href="portfolio.html" tabindex="-1" aria-hidden="true">
+                        <img class="light" src="assets/previews/portfolio-light.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                        <img class="dark" src="assets/previews/portfolio-dark.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                    </a>
                     <a href="portfolio.html">Data science portfolio</a>
                     <span>Ten charting challenges on tax and inequality</span>
                 </li>
                 <li>
+                    <a class="preview" href="https://jakobbilan.github.io/clean-field-contract/" tabindex="-1" aria-hidden="true">
+                        <img class="light" src="assets/previews/clean-field-contract-light.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                        <img class="dark" src="assets/previews/clean-field-contract-dark.webp" alt="" width="320" height="200" loading="lazy" decoding="async">
+                    </a>
                     <a href="https://jakobbilan.github.io/clean-field-contract/">The Clean Field Contract</a>
                     <span>A team proposal to pay Punjab’s farmers for paddy fields left unburnt</span>
                 </li>
