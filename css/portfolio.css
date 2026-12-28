@@ -425,11 +425,30 @@ html.themed[data-theme="dark"] .portfolio-page .dash-preview .dark {
     display: block;
 }
 
-/* CC4: in the frame, the FT's chart and the replica one above the other, each near its own size (1,020 px), so their
-   labels can be read; side by side they would be drawn at less than half */
-.portfolio-page .cc4-pair {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+/* CC4: the FT's chart and the replica side by side in the page's frame, so the figure keeps the width of every other
+   figure; on narrower screens one above the other. The subtitle names the panels to match: left and right, or above
+   and below */
+.portfolio-page .cc4-stack {
+    display: none;
+}
+
+@media (max-width: 62rem) {
+    .portfolio-page .cc4-pair {
+        gap: 1.75rem;
+    }
+
+    .portfolio-page .cc4-side {
+        display: none;
+    }
+
+    .portfolio-page .cc4-stack {
+        display: inline;
+    }
+}
+
+/* The replica has no controls: its empty controls row would push it 1rem below the screenshot */
+.cc4-pair .vega-bindings:empty {
+    display: none;
 }
 
 /* Printed, every chart's notes are shown and the links that only work on screen are not */

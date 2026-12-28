@@ -171,7 +171,7 @@ try {
 <h1>The ’90s are over: why England’s council&nbsp;tax needs reforming</h1>
 <div class="byline">
 <p>PP434 data project, 2026/27</p>
-<p>Data updated <time data-format="date" data-stat="built" datetime="2026-12-16T15:08Z">16 December 2026</time></p>
+<p>Data updated <time data-format="date" data-stat="built" datetime="2026-12-27T10:59Z">27 December 2026</time></p>
 <p><a href="https://github.com/jakobbilan/jakobbilan.github.io/tree/main/pipeline">Code and data on GitHub</a></p>
 </div>
 </div>
@@ -458,7 +458,7 @@ python -m pipeline.build</code></pre>
 </details>
 </section><section aria-labelledby="tools-title" data-cap="200" data-cap-label="Tools" id="tools">
 <h2 id="tools-title">Tools</h2>
-<p>I used Python (pandas; DuckDB for the 1.9 million sales), pytest for <a href="https://github.com/jakobbilan/jakobbilan.github.io/tree/main/pipeline/tests">38 automated tests</a>, Vega-Lite for charts and GitHub Actions for daily updates.</p>
+<p>I used Python (pandas; DuckDB for the 1.9 million sales), pytest for <a href="https://github.com/jakobbilan/jakobbilan.github.io/tree/main/pipeline/tests">39 automated tests</a>, Vega-Lite for charts and GitHub Actions for daily updates.</p>
 <p>I ran into several challenges with this project: file addresses on GOV.UK change yearly, so the pipeline finds them through its Content API. Placing sales in small areas by postcode was hard since postcodes are created and retired and some cross area boundaries. Keeping retired postcodes and using ONS’s latest best-fit lookup, which matches each postcode with one area, solved this. At first, the slider of figure 6 was sluggish and jumped because every movement re-measured the charts. I now have it load the data once and just adjust what is displayed. I had several issues with the mobile version of the project, such as labels colliding or running off the edge, which I was able to fix in several rounds of trial and error.</p>
 </section><footer class="page-foot">
 <p class="ai-use">Use of generative AI: Anthropic (2026) Claude [large language model], claude.ai. Used September 2026–January 2027 for code, debugging, data retrieval and cleaning, chart specifications and code documentation.</p>

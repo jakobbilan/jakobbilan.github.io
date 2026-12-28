@@ -470,31 +470,55 @@
         {
           "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.3p')",
           "as": "label"
+        },
+        {
+          "calculate": "datum.x >= 545000 && datum.y >= 468000",
+          "as": "inset"
+        },
+        {
+          "calculate": "datum.inset ? 704475 : datum.x",
+          "as": "lx"
+        },
+        {
+          "calculate": "datum.inset ? 468000 : datum.y",
+          "as": "ly"
+        },
+        {
+          "calculate": "datum.inset && indexof(pair, datum.lad) < 0",
+          "as": "second"
         }
       ],
       "mark": {
         "type": "text",
-        "fontSize": 12,
+        "fontSize": {
+          "expr": "datum.inset ? (width < 340 ? 10 : width < 420 ? 11 : 12) : 12"
+        },
         "fontWeight": 700,
         "align": {
-          "expr": "datum.x > 600000 ? 'right' : 'left'"
+          "expr": "datum.inset ? 'right' : datum.x > 600000 ? 'right' : 'left'"
         },
         "dx": {
-          "expr": "datum.x > 600000 ? -7 : 7"
+          "expr": "datum.inset ? -2 : datum.x > 600000 ? -7 : 7"
         },
         "interactive": false,
         "stroke": "#ffffff",
         "strokeWidth": 3.5,
         "strokeJoin": "round",
-        "color": "#ffffff"
+        "color": "#ffffff",
+        "baseline": {
+          "expr": "datum.inset ? 'top' : 'middle'"
+        },
+        "dy": {
+          "expr": "datum.inset ? (datum.second ? (width < 340 ? 15 : 21) : (width < 340 ? 3 : 6)) : 0"
+        }
       },
       "encoding": {
         "longitude": {
-          "field": "x",
+          "field": "lx",
           "type": "quantitative"
         },
         "latitude": {
-          "field": "y",
+          "field": "ly",
           "type": "quantitative"
         },
         "text": {
@@ -543,28 +567,52 @@
         {
           "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.3p')",
           "as": "label"
+        },
+        {
+          "calculate": "datum.x >= 545000 && datum.y >= 468000",
+          "as": "inset"
+        },
+        {
+          "calculate": "datum.inset ? 704475 : datum.x",
+          "as": "lx"
+        },
+        {
+          "calculate": "datum.inset ? 468000 : datum.y",
+          "as": "ly"
+        },
+        {
+          "calculate": "datum.inset && indexof(pair, datum.lad) < 0",
+          "as": "second"
         }
       ],
       "mark": {
         "type": "text",
-        "fontSize": 12,
+        "fontSize": {
+          "expr": "datum.inset ? (width < 340 ? 10 : width < 420 ? 11 : 12) : 12"
+        },
         "fontWeight": 700,
         "align": {
-          "expr": "datum.x > 600000 ? 'right' : 'left'"
+          "expr": "datum.inset ? 'right' : datum.x > 600000 ? 'right' : 'left'"
         },
         "dx": {
-          "expr": "datum.x > 600000 ? -7 : 7"
+          "expr": "datum.inset ? -2 : datum.x > 600000 ? -7 : 7"
         },
         "interactive": false,
-        "color": "#16191d"
+        "color": "#16191d",
+        "baseline": {
+          "expr": "datum.inset ? 'top' : 'middle'"
+        },
+        "dy": {
+          "expr": "datum.inset ? (datum.second ? (width < 340 ? 15 : 21) : (width < 340 ? 3 : 6)) : 0"
+        }
       },
       "encoding": {
         "longitude": {
-          "field": "x",
+          "field": "lx",
           "type": "quantitative"
         },
         "latitude": {
-          "field": "y",
+          "field": "ly",
           "type": "quantitative"
         },
         "text": {
