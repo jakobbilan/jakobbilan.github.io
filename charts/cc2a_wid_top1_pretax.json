@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Line chart of the share of pre-tax national income received by the top 1% in the United States, the United Kingdom and France since 1900 (World Inequality Database via Our World in Data). Labels sit at the latest year of each line. A scroll position can draw it year by year (cut).",
+  "description": "Line chart of the share of pre-tax national income received by the top 1% in the United States, the United Kingdom and France since 1900 (World Inequality Database via Our World in Data). Lines break at years without an estimate; a year with no estimate on either side is a dot. Labels sit at the latest year of each line. A scroll position can draw it year by year (cut).",
   "width": "container",
   "height": 300,
   "data": {
@@ -93,9 +93,22 @@
     {
       "mark": {
         "type": "line",
-        "strokeWidth": 2.6
+        "strokeWidth": 2.6,
+        "invalid": "break-paths-show-domains"
       },
       "transform": [
+        {
+          "impute": "share",
+          "key": "year",
+          "groupby": [
+            "country"
+          ],
+          "keyvals": {
+            "start": 1900,
+            "stop": 2026
+          },
+          "value": null
+        },
         {
           "filter": "datum.year <= cut"
         }
@@ -400,6 +413,45 @@
             "argmax": "year"
           }
         }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.year <= cut"
+        },
+        {
+          "window": [
+            {
+              "op": "lag",
+              "field": "year",
+              "as": "prev"
+            },
+            {
+              "op": "lead",
+              "field": "year",
+              "as": "next"
+            }
+          ],
+          "groupby": [
+            "country"
+          ],
+          "sort": [
+            {
+              "field": "year",
+              "order": "ascending"
+            }
+          ]
+        },
+        {
+          "filter": "(!isValid(datum.prev) || datum.year - datum.prev > 1) && (!isValid(datum.next) || datum.next - datum.year > 1)"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 20,
+        "opacity": 1
       }
     }
   ],

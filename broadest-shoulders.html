@@ -1374,7 +1374,7 @@ html:not(.js) .reel {
         <!-- To and for -->
         <section class="scene" id="tofor" data-chapter="Introduction" data-lead="0.6" data-tail="0.2">
             <div class="frame">
-                <div class="beat kinetic" data-step="8.6" data-phases="1.6 1.6 0.8 0.8 0.8 3.0" aria-label="Tax the rich to cut our costs, for universal child care, for higher wages, for homes people can afford, for free and faster buses">
+                <div class="beat kinetic" data-step="8.6" data-phases="1.6 1.6 0.8 0.8 0.8 3.0" role="img" aria-label="Tax the rich to cut our costs, for universal child care, for higher wages, for homes people can afford, for free and faster buses">
                     <p class="k-tax" aria-hidden="true">Tax the rich</p>
                     <p class="k-line k-to" aria-hidden="true"><span class="k-word">to</span><span class="k-obj"><span>cut our costs</span></span></p>
                     <p class="k-line k-for" aria-hidden="true"><span class="k-word">for</span><span class="k-obj"><span>universal child care</span><span>higher wages</span><span>homes people can afford</span><span>free, faster buses</span></span></p>
@@ -2589,10 +2589,18 @@ function readScenes() {
             span: el.dataset.span ? el.dataset.span.split(' ').map(Number) : null,
             phases: el.dataset.phases ? el.dataset.phases.split(' ').map(Number) : null,
             words: $$('[data-words]', el).flatMap(splitWords),
-            counts: $$('[data-count]', el).map((c) => ({
-                el: c, to: Number(c.dataset.count), dec: Number(c.dataset.decimals || 0),
-                pre: c.dataset.prefix || '', suf: c.dataset.suffix || '', last: ''
-            })),
+            counts: $$('[data-count]', el).map((c) => {
+                // the number counts up on screen and rests at zero out of view; screen readers get the real figure
+                const real = document.createElement('span');
+                real.className = 'sr-only';
+                real.textContent = c.textContent;
+                c.after(real);
+                c.setAttribute('aria-hidden', 'true');
+                return {
+                    el: c, to: Number(c.dataset.count), dec: Number(c.dataset.decimals || 0),
+                    pre: c.dataset.prefix || '', suf: c.dataset.suffix || '', last: ''
+                };
+            }),
             timed: [], drift: el.matches('.lower, .title, .center-block, .card, .panel'),
             text: el.matches('.still') ? [] : el.matches('.panel') ? $$('.copy > *', el)
                 : el.matches('.legend, .cue, .k-note') ? [el] : el.matches('.kinetic') ? $$('p', el) : [...el.children],

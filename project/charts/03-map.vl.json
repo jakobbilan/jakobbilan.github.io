@@ -134,13 +134,13 @@
             "field": "rate_mix",
             "type": "quantitative",
             "title": "Bill as share of value",
-            "format": ".2%"
+            "format": ".3p"
           },
           {
             "field": "rate_press",
             "type": "quantitative",
             "title": "Band D bill ÷ average price",
-            "format": ".2%"
+            "format": ".3p"
           }
         ]
       }
@@ -248,13 +248,13 @@
             "field": "rate_mix",
             "type": "quantitative",
             "title": "Bill as share of value",
-            "format": ".2%"
+            "format": ".3p"
           },
           {
             "field": "rate_press",
             "type": "quantitative",
             "title": "Band D bill ÷ average price",
-            "format": ".2%"
+            "format": ".3p"
           }
         ]
       }
@@ -468,7 +468,7 @@
           }
         },
         {
-          "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.2%')",
+          "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.3p')",
           "as": "label"
         }
       ],
@@ -541,7 +541,7 @@
           }
         },
         {
-          "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.2%')",
+          "calculate": "datum.name + ' ' + format(measure == 'press' ? datum.rate_press : datum.rate_mix, '.3p')",
           "as": "label"
         }
       ],

@@ -114,7 +114,10 @@
       "mark": {
         "type": "text",
         "fontSize": 12,
-        "fontWeight": 600
+        "fontWeight": 600,
+        "opacity": {
+          "expr": "bandwidth('x') < 24 ? 0 : 1"
+        }
       },
       "encoding": {
         "text": {
@@ -169,7 +172,7 @@
       ],
       [
         "layer.0.encoding.color.legend.gradientLength",
-        170
+        140
       ],
       [
         "layer.0.encoding.color.legend.titleOrient",

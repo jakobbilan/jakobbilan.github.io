@@ -115,4 +115,4 @@ Google Colab from its link on the page). `js/portfolio.js` loads the charts.
 
 Data: Open Government Licence v3.0 (HM Land Registry, Valuation Office, MHCLG, DESNZ, ONS);
 postcode data also carries Ordnance Survey and Royal Mail rights. Hexagon layout: Open
-Innovations, MIT. World outline (CC1): world-atlas 1.1.4, BSD-3-Clause, from Natural Earth (public domain). Vega, Vega-Lite, vega-embed: BSD-3-Clause. Charis SIL, Fira Sans, Libre Franklin: SIL Open Font Licence 1.1.
+Innovations, MIT. Photos on the project page: Dr Neil Clifton and Stephen Richards, via Geograph, CC BY-SA 2.0. Vega, Vega-Lite, vega-embed: BSD-3-Clause. Charis SIL, Fira Sans, Libre Franklin: SIL Open Font Licence 1.1.

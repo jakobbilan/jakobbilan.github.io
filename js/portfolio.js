@@ -110,6 +110,9 @@
         gatsby: function (s) {
             const out = Object.assign({}, s);
             delete out.title;
+            // the file names Vega-Lite 4.17; the page draws it with Vega-Lite 5, as it does every chart, so it says so
+            // and the browser shows no version notice
+            out.$schema = "https://vega.github.io/schema/vega-lite/v5.json";
             out.width = "container";
             out.transform = [
                 { calculate: "toNumber(datum.inequality)", as: "inequality" },
@@ -124,6 +127,21 @@
                     encoding: Object.assign({}, l.encoding, { tooltip: { field: "card", type: "nominal" } })
                 });
             });
+            // on a phone the axis titles, each set in one line, are wider than the chart: two lines each, same words
+            if (narrow.matches) {
+                out.layer = out.layer.map(function (l) {
+                    const y = l.encoding && l.encoding.y;
+                    const title = y && y.axis && y.axis.title;
+                    if (typeof title !== "string" || title.indexOf(" (") < 0) return l;
+                    const split = function (t) { const cut = t.indexOf(" ("); return [t.slice(0, cut), t.slice(cut + 1)]; };
+                    const enc = Object.assign({}, l.encoding, { y: Object.assign({}, y, { axis: Object.assign({}, y.axis, { title: split(title) }) }) });
+                    const x = l.encoding.x;
+                    if (x && x.axis && typeof x.axis.title === "string" && x.axis.title.indexOf(" (") > 0) {
+                        enc.x = Object.assign({}, x, { axis: Object.assign({}, x.axis, { title: split(x.axis.title), titleBaseline: "bottom", titleY: -5 }) });
+                    }
+                    return Object.assign({}, l, { encoding: enc });
+                });
+            }
             return JSON.parse(JSON.stringify(out).replace(/\u27a1\ufe0f?/g, "\u2192"));
         },
         // Full width, title in the page. Each series' colour comes from the data (percentiles as an ordered blue
@@ -184,7 +202,7 @@
             if (!o || typeof o !== "object") return;
             if (o.legend && typeof o.legend === "object") Object.assign(o.legend, meta.compactLegend);
             Object.values(o).forEach(walk);
-        })(spec.layer || spec.encoding || spec);
+        })([spec.encoding, spec.layer]);
         (meta.compactSet || []).forEach(function (entry) { setPath(spec, entry[0], entry[1]); });
         if (meta.compactDropLayers && spec.layer) {
             spec.layer = spec.layer.filter(function (_, i) { return !meta.compactDropLayers.includes(i); });
@@ -275,6 +293,10 @@
                         tooltip: { theme: "custom" }
                     }).then(function (result) {
                         element.style.minHeight = "";
+                        // the chart's box is an image with its own description (role="img", aria-label); the drawing
+                        // inside it is hidden from screen readers, which would otherwise meet unlabelled marks
+                        const drawing = element.querySelector("svg");
+                        if (drawing) drawing.setAttribute("aria-hidden", "true");
                         views.set(element.id, result.view);
                         document.dispatchEvent(new CustomEvent("chart:ready", { detail: { id: element.id } }));
                         // a tap on a chart's empty space hides an open tooltip

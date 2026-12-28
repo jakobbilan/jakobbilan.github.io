@@ -7,6 +7,17 @@
     <meta name="description" content="PP434 portfolio, CC6: Greater Manchester among England's strategic authorities, six indicators.">
     <meta name="author" content="Jakob Kilian Bilan">
     <link rel="canonical" href="https://jakobbilan.github.io/DevolutionDashboard.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jakob Kilian Bilan">
+    <meta property="og:title" content="Devolution dashboard">
+    <meta property="og:description" content="PP434 portfolio, CC6: Greater Manchester among England’s strategic authorities, six indicators.">
+    <meta property="og:url" content="https://jakobbilan.github.io/DevolutionDashboard.html">
+    <meta property="og:image" content="https://jakobbilan.github.io/assets/social/site-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jakob Kilian Bilan: economic policy, LSE and Sciences Po">
+    <meta property="og:locale" content="en_GB">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
@@ -133,7 +144,7 @@
             { file: "employment_rate.json",      title: "Employment rate, ages 16 to 64",        unit: "% of residents aged 16 to 64" },
             { file: "life_expectancy_male.json", title: "Male life expectancy at birth",         unit: "Years, three-year average" },
             { file: "old_age_dependency.json",   title: "People aged 65+ per 100 aged 16 to 64", unit: "Old-age dependency ratio" },
-            { file: "emissions_per_head.json",   title: "Greenhouse gas emissions per resident", unit: "Tonnes of CO2 equivalent" }
+            { file: "emissions_per_head.json",   title: "Greenhouse gas emissions per resident", unit: "Tonnes of CO₂ equivalent" }
         ];
 
         // 3. A TEMPLATE CHART, the same for every series except the data link. Its look (fonts, axes, colours)
@@ -213,7 +224,12 @@
                 // in dark mode the same spec and theme, with their colours moved to the dark ground (js/chart-theme.js)
                 const draw = () => vegaEmbed(`#c${i + 1}`, chartTheme.dark() ? chartTheme.spec(spec) : spec,
                                              Object.assign({ config: chartTheme.dark() ? chartTheme.config(theme) : theme }, OPTIONS))
-                    .then(result => { views[i] = result.view; years(base, SERIES[i].file); })
+                    .then(result => {
+                        views[i] = result.view;
+                        // the chart's box is an image named by its title (role="img"); the drawing is hidden from screen readers
+                        result.view.container().querySelector("svg")?.setAttribute("aria-hidden", "true");
+                        years(base, SERIES[i].file);
+                    })
                     .catch(err => console.error(`chart ${i + 1}`, err));
                 draws[i] = draw;
                 // phones show one chart at a time, so each is drawn as it comes near; wide screens draw all six

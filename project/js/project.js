@@ -75,6 +75,8 @@
             case "pct1": return (100 * number).toFixed(1) + "%";
             case "pct2": return (100 * number).toFixed(2) + "%";
             case "pct3": return (100 * number).toFixed(3) + "%";
+            // three significant figures: a council's rate (1.21%, 0.155%), as the charts' labels show it
+            case "pcts": return (100 * number).toPrecision(3) + "%";
             case "gbp100": return "£" + (Math.round(number / 100) * 100).toLocaleString("en-GB");
             case "gbp": return "£" + Math.round(number).toLocaleString("en-GB");
             case "gbpk": return number >= 1e6
@@ -131,6 +133,25 @@
 
     function extraFor(element) {
         return Number(element.dataset.extra) || AXIS;
+    }
+
+    // a long axis title (over 40 characters) split onto two lines at its last comma, in every layer
+    function wrapTitles(spec) {
+        (function walk(o) {
+            if (!o || typeof o !== "object") return;
+            ["x", "y"].forEach(function (channel) {
+                const enc = o.encoding && o.encoding[channel];
+                if (!enc) return;
+                [enc, enc.axis].forEach(function (host) {
+                    const title = host && host.title;
+                    if (typeof title !== "string" || title.length <= 40 || title.lastIndexOf(", ") < 0) return;
+                    const cut = title.lastIndexOf(", ");
+                    host.title = [title.slice(0, cut + 1), title.slice(cut + 2)];
+                });
+            });
+            (o.layer || []).forEach(walk);
+        })(spec);
+        return spec;
     }
 
     function baseHeight(element) {
@@ -219,6 +240,8 @@
                         if (Object.prototype.hasOwnProperty.call(waiting, param.name)) param.value = waiting[param.name];
                     });
                 }
+                // on the narrowest phones (a chart box under 300px), a long axis title wraps at its last comma
+                if (element.clientWidth < 300) wrapTitles(spec);
                 // dark mode: the same spec and theme with their colours moved to the dark ground (js/chart-theme.js)
                 const dark = !!window.chartTheme && window.chartTheme.dark();
                 return vegaEmbed(element, dark ? window.chartTheme.spec(spec) : spec, {
@@ -234,6 +257,10 @@
                 // the pinned figure is sized exactly; other charts keep their reserved space, so a chart that
                 // finishes loading while the reader jumps past it does not move the page
                 if (element.dataset.fit === "scrolly") element.style.minHeight = "";
+                // the chart's box is an image with its own description (role="img", aria-label); the drawing inside
+                // it is hidden from screen readers, which would otherwise meet hundreds of unlabelled marks
+                const drawing = element.querySelector("svg");
+                if (drawing) drawing.setAttribute("aria-hidden", "true");
                 views.set(id, result.view);
                 document.dispatchEvent(new CustomEvent("chart:ready", { detail: { id: id } }));
                 // on the map, a click on a council makes it the reader's council for the whole page
@@ -709,7 +736,7 @@
         box.className = "council-readout";
         box.innerHTML = "";
         box.appendChild(element("b", null, council.name));
-        box.appendChild(document.createTextNode(": " + formatValue(council.rate_mix, "pct2") + " of home value a year, " +
+        box.appendChild(document.createTextNode(": " + formatValue(council.rate_mix, "pcts") + " of home value a year, " +
             place + " of " + ranked.length + " (England " + formatValue(summary.england.rate_mix, "pct2") + ")."));
         const nearby = ((neighbourMap && neighbourMap[chosen]) || []).map(councilRow)
             .filter(function (row) { return row && isFinite(row.rate_mix); })
@@ -718,7 +745,7 @@
             .sort(function (x, y) { return y.rate_mix - x.rate_mix; });
         if (nearby.length) {
             box.appendChild(document.createTextNode(" Next door: " + nearby.map(function (row) {
-                return row.name + " " + formatValue(row.rate_mix, "pct2");
+                return row.name + " " + formatValue(row.rate_mix, "pcts");
             }).join(", ") + "."));
         }
         box.hidden = false;
@@ -989,6 +1016,8 @@
             });
             return out;
         }
+        // the regions' order, largest rise first in the opening view; kept through every reform and slider position
+        let regionOrder = null;
         // the councils' results, summed by region: the average change in a home's bill, and the share of homes paying less
         function byRegion(shares) {
             const sums = {};
@@ -1004,7 +1033,8 @@
                 const r = sums[key];
                 const change = r.change / r.homes;
                 // when each council keeps its total, each region's change is zero up to rounding: show it as zero
-                return { region: r.region, change: Math.abs(change) < 0.5 ? 0 : change, less: r.less / r.homes };
+                return { region: r.region, change: Math.abs(change) < 0.5 ? 0 : change, less: r.less / r.homes,
+                         order: regionOrder && key in regionOrder ? regionOrder[key] : 0 };
             });
         }
 
@@ -1013,6 +1043,11 @@
         function fixScale(rows) {
             if (scaled) return;
             scaled = true;
+            const opening = {};
+            reform(rows, 1, "national").councils.forEach(function (row) { opening[row.lad] = row; });
+            regionOrder = {};
+            byRegion(opening).sort(function (x, y) { return y.change - x.change; })
+                .forEach(function (r, i) { regionOrder[r.region] = i; });
             let low = 0, high = 0;
             ["national", "fairer", "local"].forEach(function (option) {
                 for (let i = 0; i <= 5; i++) {

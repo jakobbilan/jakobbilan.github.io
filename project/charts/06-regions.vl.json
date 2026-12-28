@@ -15,47 +15,56 @@
       {
         "region": "London",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 0
       },
       {
         "region": "South East",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 1
       },
       {
         "region": "East of England",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 2
       },
       {
         "region": "South West",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 3
       },
       {
         "region": "West Midlands",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 4
       },
       {
         "region": "East Midlands",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 5
       },
       {
         "region": "North West",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 6
       },
       {
         "region": "Yorkshire and The Humber",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 7
       },
       {
         "region": "North East",
         "change": 0,
-        "less": 0
+        "less": 0,
+        "order": 8
       }
     ]
   },
@@ -88,17 +97,11 @@
       "field": "region",
       "type": "nominal",
       "title": null,
-      "sort": [
-        "London",
-        "South East",
-        "East of England",
-        "South West",
-        "West Midlands",
-        "East Midlands",
-        "North West",
-        "Yorkshire and The Humber",
-        "North East"
-      ],
+      "sort": {
+        "field": "order",
+        "op": "min",
+        "order": "ascending"
+      },
       "axis": {
         "domain": false,
         "ticks": false,
