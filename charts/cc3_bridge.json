@@ -472,9 +472,7 @@
     "type": "fit-x"
   },
   "description": "Bridge chart. BSYZ estimate the top 400 pay 6 points less than all taxpayers. Splinter’s four adjustments add 3, 8, 5 and 3 points, ending at 13 points more.",
-  "height": {
-    "step": 46
-  },
+  "height": 294.4,
   "width": "container",
   "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
   "datasets": {

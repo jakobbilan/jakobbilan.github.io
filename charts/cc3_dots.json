@@ -442,9 +442,7 @@
     "type": "fit-x"
   },
   "description": "Dot plot. BSYZ: top 400 23.8%, all taxpayers 30.2%, top earners about 45%. Splinter: all taxpayers 25%, top 400 38%, top earners 45%.",
-  "height": {
-    "step": 72
-  },
+  "height": 158.4,
   "width": "container",
   "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json",
   "datasets": {

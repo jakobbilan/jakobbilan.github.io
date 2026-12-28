@@ -277,7 +277,10 @@
                 .then(function (spec) { return withFallback(element, spec); })
                 .then(function (spec) {
                     const single = !spec.hconcat && !spec.vconcat && !spec.concat;
-                    if (height && single && (typeof spec.height === "number" || spec.height === undefined)) spec.height = height;
+                    // a box marked data-height-placeholder only reserves space while loading: its chart keeps the height
+                    // its own file sets (CC3's charts: rows a fixed distance apart)
+                    if (height && single && !element.hasAttribute("data-height-placeholder") &&
+                        (typeof spec.height === "number" || spec.height === undefined)) spec.height = height;
                     const below = spec.usermeta && spec.usermeta.compactBelow;
                     if (narrow.matches || (below && element.clientWidth < below)) spec = compact(spec);
                     spec = layoutConcat(spec, element.clientWidth);
