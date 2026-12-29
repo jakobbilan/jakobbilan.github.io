@@ -6,7 +6,8 @@ Personal website: plain HTML and CSS, served by GitHub Pages.
 
 `project.html` compares what each home in England pays in council tax with what it is worth today.
 Every number on the page is rebuilt from official open data by the code in `pipeline/`, which a
-GitHub Actions workflow runs every day at 04:00 UTC; a run that finds no new data changes no file and makes no commit.
+GitHub Actions workflow is scheduled for 04:00 UTC every day (GitHub starts scheduled runs when it has capacity,
+often some hours later); a run that finds no new data changes no file and makes no commit.
 
 ### Layout
 

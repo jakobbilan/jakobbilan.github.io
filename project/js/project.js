@@ -1153,8 +1153,16 @@
             redraw();
         }
 
+        // The slider moves in steps of 0.01, but the marks (today's slope, equal share) fall between steps. A drag or
+        // key press that lands within half a step of a mark takes the mark's exact value, so the readout and the charts
+        // show the same numbers as the text, as a click on the mark does.
         input.addEventListener("input", function () {
-            pinned = null;
+            const value = Number(input.value);
+            const half = (Number(input.step) || 0.01) / 2 + 1e-9;
+            const near = [marks.theta_today, marks.theta_equal, 1].filter(function (x) {
+                return isFinite(x) && Math.abs(value - x) <= half;
+            });
+            pinned = near.length ? near[0] : null;
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(update);
         });
